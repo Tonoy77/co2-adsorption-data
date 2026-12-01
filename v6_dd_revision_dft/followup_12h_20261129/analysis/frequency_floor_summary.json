@@ -1,0 +1,41 @@
+{
+  "summaries": [
+    {
+      "floor_cm1": 25,
+      "max_absolute_selectivity_shift": 1.7227893409147015,
+      "mean_absolute_shift": 0.30276581289139753,
+      "baseline_hit_count_including_flagged_hessians": 15,
+      "favorable_triplets_with_no_projected_imaginary_modes": 11,
+      "triplets_with_imaginary_modes": 17,
+      "policy": "Sensitivity calculation on real retained modes; imaginary modes are explicitly flagged and not certified by the floor"
+    },
+    {
+      "floor_cm1": 50,
+      "max_absolute_selectivity_shift": 0.0,
+      "mean_absolute_shift": 0.0,
+      "baseline_hit_count_including_flagged_hessians": 15,
+      "favorable_triplets_with_no_projected_imaginary_modes": 11,
+      "triplets_with_imaginary_modes": 17,
+      "policy": "Sensitivity calculation on real retained modes; imaginary modes are explicitly flagged and not certified by the floor"
+    },
+    {
+      "floor_cm1": 75,
+      "max_absolute_selectivity_shift": 2.025270837270284,
+      "mean_absolute_shift": 0.5097723680800109,
+      "baseline_hit_count_including_flagged_hessians": 15,
+      "favorable_triplets_with_no_projected_imaginary_modes": 11,
+      "triplets_with_imaginary_modes": 17,
+      "policy": "Sensitivity calculation on real retained modes; imaginary modes are explicitly flagged and not certified by the floor"
+    },
+    {
+      "floor_cm1": 100,
+      "max_absolute_selectivity_shift": 3.4725569487559937,
+      "mean_absolute_shift": 0.9517957554730211,
+      "baseline_hit_count_including_flagged_hessians": 15,
+      "favorable_triplets_with_no_projected_imaginary_modes": 11,
+      "triplets_with_imaginary_modes": 17,
+      "policy": "Sensitivity calculation on real retained modes; imaginary modes are explicitly flagged and not certified by the floor"
+    }
+  ],
+  "baseline_reproduction_mismatches": []
+}

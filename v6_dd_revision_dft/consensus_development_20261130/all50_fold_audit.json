@@ -1,0 +1,3995 @@
+[
+  {
+    "held_out_oxide": "Al2O3",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      45
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": true,
+      "inner_joint_MAE": 12.85190616108871
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.4840353260869559,
+        0.2500000000000005,
+        0.25,
+        0.01596467391304361
+      ],
+      "offsets": [
+        -4.609361413043477,
+        -3.0280264945652227
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.504113778300955
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.621431836434194
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.484965986394558
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.484965986394558
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.297637836900648
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.009340844935998
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.578401360544238
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.578401360544197
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.504741628142808
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.42878000762383
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.066836734693878
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.066836734693878
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.039177323893353
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.85190616108871
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.414931972789136
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.440748299319742
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.021292517006804,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.140000000000011,
+            -3.1600000000000037
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.628775510204083
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.021292517006804
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.249666775456708
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.170408163265304,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            1.8900000000000006,
+            -4.11999999999999
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.222108843537413
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.170408163265304
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.265036703236067
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "affine",
+        "inner_joint_MAE": 13.724835196458463,
+        "fit": {
+          "weights": [
+            1.0130930375847196
+          ],
+          "offsets": [
+            -3.7288770794824586,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.092721088435374
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.762108843537415
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.724835196458463
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.197619047619046,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -6.590000000000003,
+            -0.5699999999999932
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.626462585034014
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.197619047619046
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.23672975862903
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 20.710680272108842,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 20.710680272108842
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.04183673469388
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.352934898085806
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 23.513537414965985,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 23.513537414965985
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 24.01544217687075
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 24.209875664452145
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "CeO2",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      36,
+      37,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      10,
+      11,
+      18,
+      19,
+      20,
+      21,
+      26,
+      31,
+      32,
+      38
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 0.0,
+      "offsets": true,
+      "inner_joint_MAE": 11.14726958801148
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.4385728396023305,
+        0.11506670652679002,
+        0.4463604538708795,
+        0.0
+      ],
+      "offsets": [
+        -6.879330643920433,
+        -1.2773645395334867
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.037743983496217
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.839691109865024
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.620999999999999
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.620999999999999
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.353491973124708
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.366945077029953
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.896500000000003
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.89650000000001
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.315654488812195
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.117347841145174
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.957500000000001
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.957500000000001
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.14726958801148
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.29879100348632
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.669250000000005
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.669250000000002
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 11.642083333333334,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.11,
+            -2.110000000000003
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.615083333333336
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 11.642083333333334
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 11.926875508846507
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.56575,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -0.0,
+            -3.440000000000003
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.667750000000002
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.56575
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.656623424419092
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 11.607750000000001,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -6.590000000000003,
+            -0.8499999999999943
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 12.593083333333334
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 11.607750000000001
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 11.613771436239134
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 11.759916666666665,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.670000000000002,
+            -0.5699999999999932
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.351583333333334
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 11.759916666666665
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 11.844262662606173
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 21.213083333333334,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.27,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 21.298083333333334
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.213083333333334
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 22.192804925508096
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 22.95508333333333,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 22.95508333333333
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 23.398916666666665
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 23.836303820917625
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "MACE fixed",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "Cr2O3",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      49,
+      50
+    ],
+    "test_ranks": [
+      36,
+      46,
+      47,
+      48
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": true,
+      "inner_joint_MAE": 12.480353701072847
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.4768722466960353,
+        0.24999999999999983,
+        0.25,
+        0.02312775330396476
+      ],
+      "offsets": [
+        -4.398193832599121,
+        -3.2767070484581438
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.573257835462778
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.137977949853115
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.834166666666667
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.834166666666667
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.896005377834808
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.82830894439438
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.01721014492754
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.993731884057965
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.083485064911471
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.08077120976144
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.453985507246374
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.453985507246374
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.542508183037592
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.480353701072847
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.871195652173919
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.87119565217391
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 12.341231884057972,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.11,
+            -4.240000000000009
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.16108695652174
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 12.341231884057972
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 12.421503757074092
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.927463768115942,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            3.039999999999999,
+            -5.07
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.982971014492755
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.927463768115942
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.967814829874305
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.193985507246376,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -4.380000000000003,
+            -1.2599999999999998
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.536304347826086
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.193985507246376
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.279605051095087
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "affine",
+        "inner_joint_MAE": 13.783901477778782,
+        "fit": {
+          "weights": [
+            0.9552479815455593
+          ],
+          "offsets": [
+            -8.947079584775096,
+            -3.441737024221453
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.104855072463767
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.887753623188406
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.783901477778782
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 19.453985507246376,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 19.453985507246376
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 19.751521739130435
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 19.971161565725527
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 22.439637681159425,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 22.439637681159425
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 22.75557971014493
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 22.85434993590924
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "Fe2O3",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      7
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": true,
+      "inner_joint_MAE": 11.21968308637492
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.4706088173547934,
+        0.25000000000000017,
+        0.25,
+        0.029391182645206484
+      ],
+      "offsets": [
+        -4.341509797060766,
+        -3.1635794261720136
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.746707307425815
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.906314744647595
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.642074829931973
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.642074829931973
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.431290891019044
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.349112312825982
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.736870748299333
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.739013605442233
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.805090938348847
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 11.678068264772993
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.086734693877549
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 12.086734693877549
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.307328628234046
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 11.21968308637492
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.460646258503418
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.460646258503402
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 11.309727891156465,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.140000000000011,
+            -3.1600000000000037
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 12.929863945578232
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 11.309727891156465
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 11.70945396244447
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.320068027210883,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            2.569999999999993,
+            -3.4399999999999977
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.37312925170068
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.320068027210883
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.39739756880367
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "affine",
+        "inner_joint_MAE": 11.975619189158023,
+        "fit": {
+          "weights": [
+            1.0028105677346826
+          ],
+          "offsets": [
+            -4.566076447442377,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 12.280884353741497
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 11.985102040816326
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 11.975619189158023
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 12.532993197278909,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -5.1299999999999955,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 12.814625850340137
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 12.532993197278909
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 12.540550714103041
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 19.010680272108843,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 19.010680272108843
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 19.18428571428571
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 19.730051730735127
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 21.130680272108844,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 21.130680272108844
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.680068027210883
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.910831969884153
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "MgO",
+    "train_ranks": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      40,
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      3,
+      4,
+      24,
+      25,
+      28,
+      35,
+      41,
+      43
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": false,
+      "inner_joint_MAE": 14.312512752127986
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.3057455540355673,
+        0.25,
+        0.4442544459644328,
+        0.0
+      ],
+      "offsets": [
+        0.0,
+        0.0
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.850943161094923
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.942475565860443
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.44063492063492
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.44063492063492
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.461043302515783
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.046201621190741
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.051825396825398
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.051825396825407
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.913632137588982
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.312512752127986
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 15.138452380952382
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 15.138452380952382
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.614724018407074
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.48856882413555
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.671479304802089
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.6670634920635
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "affine",
+        "inner_joint_MAE": 13.926729967098717,
+        "fit": {
+          "weights": [
+            1.1286901184373344
+          ],
+          "offsets": [
+            -2.161191444228386,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.640476190476189
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.077301587301587
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.926729967098717
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 16.060952380952383,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 16.060952380952383
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 16.13285714285714
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 16.269637995375874
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.646666666666667,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -3.010000000000005,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.723809523809527
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.646666666666667
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.850146149714904
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 15.158095238095237,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.158095238095237
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.192857142857147
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.419743698764462
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 21.181269841269838,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 21.181269841269838
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.459365079365075
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.896296683537543
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 24.122698412698416,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 24.122698412698416
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 24.81142857142857
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 25.134590733123154
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "affine"
+  },
+  {
+    "held_out_oxide": "NiO",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      22,
+      37
+    ],
+    "ensemble_choice": {
+      "policy": "fixed",
+      "regularization": 15.0,
+      "offsets": false,
+      "inner_joint_MAE": 13.196215277777776
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "offsets": [
+        0.0,
+        0.0
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.157401110499684
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.559066073088049
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.196215277777776
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.196215277777776
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.277478907200717
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.640645665759758
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.476319444444423
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.476319444444444
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.480640485407832
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.46164422106069
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.790208333333332
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.790208333333332
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.23608474405053
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.30813521785052
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.201944444444438
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.201944444444445
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.307847222222222,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.090000000000003,
+            -3.799999999999997
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.727569444444446
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.307847222222222
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.862278021881863
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.332430555555556,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            3.039999999999999,
+            -5.07
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.635763888888889
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.332430555555556
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.387508806036395
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.349375,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -4.240000000000002,
+            -0.5699999999999932
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 13.678263888888887
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.349375
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.401130519037773
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "affine",
+        "inner_joint_MAE": 13.895889031068966,
+        "fit": {
+          "weights": [
+            0.9737485732920268
+          ],
+          "offsets": [
+            -7.278141203326271,
+            -1.4230833197456398
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.223125000000001
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.000347222222222
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.895889031068966
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 19.968541666666667,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 19.968541666666667
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 20.317430555555557
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 20.70423568310296
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 22.660069444444446,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 22.660069444444446
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 23.20618055555555
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 23.444011211904495
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "SiO2",
+    "train_ranks": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      2,
+      39,
+      40
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": true,
+      "inner_joint_MAE": 13.023389703371604
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.47287257991895526,
+        0.25,
+        0.25,
+        0.027127420081044736
+      ],
+      "offsets": [
+        -4.361996848266547,
+        -3.266127870328664
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.685915835718824
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.790118599765343
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.601205673758866
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.601205673758866
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.501459483875939
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.233066299456805
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.809609929077999
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.809609929078025
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.717851846730408
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.594075611569197
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.060531914893614
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.060531914893614
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.123465826558794
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.023389703371604
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.475248226950352
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.475248226950352
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.284680851063833,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.090000000000003,
+            -4.130000000000003
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.749787234042554
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.284680851063833
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.643253062735045
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.309078014184399,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            3.4499999999999957,
+            -4.660000000000004
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.551773049645389
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.309078014184399
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.484439255886587
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.851347517730494,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -3.7300000000000115,
+            -0.30000000000001137
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.124397163120566
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.851347517730494
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.895567506896796
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "affine",
+        "inner_joint_MAE": 14.358733900835581,
+        "fit": {
+          "weights": [
+            0.9737485732920268
+          ],
+          "offsets": [
+            -7.278141203326271,
+            -1.4230833197456398
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.578297872340427
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.465673758865245
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.358733900835581
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 20.93503546099291,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -6.829999999999998,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 20.965673758865247
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 20.93503546099291
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.718109324768182
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 23.820283687943256,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 23.820283687943256
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 24.432624113475175
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 24.846100242507422
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "SnO2",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      27,
+      34
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 1.0,
+      "offsets": true,
+      "inner_joint_MAE": 12.84886549368629
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.47687224669603856,
+        0.25,
+        0.25,
+        0.02312775330396145
+      ],
+      "offsets": [
+        -4.398193832599212,
+        -3.447312775330602
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.620080870411995
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.612377198291101
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.634861111111112
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.634861111111112
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.492990259511066
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.107560862902638
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.762881944444445
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.762881944444482
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.60704379010109
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.620202005757143
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.222881944444444
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.222881944444444
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.059668369173052
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.84886549368629
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.62447916666674
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.624479166666669
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.156319444444447,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.090000000000003,
+            -4.240000000000009
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.728680555555556
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.156319444444447
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.3584942411581
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.307430555555555,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            2.9499999999999957,
+            -5.160000000000004
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.724513888888888
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.307430555555555
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.583630804203262
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.642152777777776,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -4.279999999999994,
+            -0.8499999999999943
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.038263888888892
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.642152777777776
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.67136901585502
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "affine",
+        "inner_joint_MAE": 14.231245125196345,
+        "fit": {
+          "weights": [
+            0.9868483978957441
+          ],
+          "offsets": [
+            -7.142154471544668,
+            -1.7038020086082923
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.557847222222222
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.293125000000003
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.231245125196345
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 21.016041666666666,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 21.016041666666666
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.063819444444444
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.635724193200904
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 24.090902777777774,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 24.090902777777774
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 24.66479166666667
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 24.993875668749634
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "TiO2",
+    "train_ranks": [
+      2,
+      3,
+      4,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      1,
+      5,
+      6,
+      8,
+      15,
+      16,
+      17,
+      30,
+      33
+    ],
+    "ensemble_choice": {
+      "policy": "fixed",
+      "regularization": 15.0,
+      "offsets": false,
+      "inner_joint_MAE": 13.821097560975609
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "offsets": [
+        0.0,
+        0.0
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 15.376512886483235
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.343764660922647
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.821097560975609
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.821097560975609
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.696394405829517
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.172089115176343
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.252235772357716
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.251382113821142
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.571516488252014
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.224941377867259
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.792154471544713
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.792154471544713
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.270703906529766
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.001251523724918
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.364888340022656
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 15.362926829268293
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.24731707317073,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -7.890000000000004,
+            -4.240000000000009
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.971219512195123
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.24731707317073
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.58101597622634
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.58211382113821,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            1.8900000000000006,
+            -5.609999999999999
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.861463414634144
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.58211382113821
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.774776261070437
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.495934959349594,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -3.75,
+            -0.8499999999999943
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.608780487804879
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.495934959349594
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.661866952424536
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 14.648617886178862,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.648617886178862
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.688943089430891
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.734174232125511
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 20.90341463414634,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 20.90341463414634
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.855772357723577
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.6927077187378
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 24.820162601626013,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 24.820162601626013
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 25.86081300813008
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 26.120478891759912
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "ZnO",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "test_ranks": [
+      23,
+      29,
+      42,
+      44
+    ],
+    "ensemble_choice": {
+      "policy": "recorded",
+      "regularization": 0.0,
+      "offsets": true,
+      "inner_joint_MAE": 12.863970418221971
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.6573970773414666,
+        0.16187127608570712,
+        0.1807316465728263,
+        0.0
+      ],
+      "offsets": [
+        -5.2124750929617365,
+        -2.083031444372221
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.364516520403399
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.495469319847954
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.602898550724637
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.602898550724637
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.17809402634081
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.108852650438171
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.864130434782593
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 13.864130434782641
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.29281145365874
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.30405385596822
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.969999999999997
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.969999999999997
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.863970418221971
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 12.881821708152598
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.385434782608685
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.38543478260869
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 12.635579710144928,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -8.090000000000003,
+            -2.260000000000007
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.213115942028985
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 12.635579710144928
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 13.080582549839791
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 15.575144927536233,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.575144927536233
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.5786231884058
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.845681199844925
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.953985507246376,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -4.649999999999999,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.378478260869565
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.953985507246376
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.073326408112708
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.554710144927538,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -7.500000000000011,
+            -0.30000000000001137
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.123695652173911
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.554710144927538
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.581642529502957
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 21.327898550724637,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 21.327898550724637
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 21.73949275362319
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 21.980466832411828
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 23.417898550724637,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 23.417898550724637
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 24.037608695652175
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 24.134324263614772
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  },
+  {
+    "held_out_oxide": "ZrO2",
+    "train_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "test_ranks": [
+      9,
+      12,
+      13,
+      14,
+      49,
+      50
+    ],
+    "ensemble_choice": {
+      "policy": "fixed",
+      "regularization": 15.0,
+      "offsets": false,
+      "inner_joint_MAE": 13.83128787878788
+    },
+    "ensemble_fit": {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "offsets": [
+        0.0,
+        0.0
+      ]
+    },
+    "inner_ensemble_candidates": [
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.727390274218676
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.347449645933319
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.83128787878788
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 13.83128787878788
+      },
+      {
+        "policy": "fixed",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.276107152319007
+      },
+      {
+        "policy": "fixed",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.684756677158786
+      },
+      {
+        "policy": "fixed",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.456060606060639
+      },
+      {
+        "policy": "fixed",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.456060606060591
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.114208909030959
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.044223490412996
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.4792803030303
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": false,
+        "inner_joint_MAE": 14.4792803030303
+      },
+      {
+        "policy": "recorded",
+        "regularization": 0.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.151934341465198
+      },
+      {
+        "policy": "recorded",
+        "regularization": 1.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.015938369234307
+      },
+      {
+        "policy": "recorded",
+        "regularization": 5.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.879621212121215
+      },
+      {
+        "policy": "recorded",
+        "regularization": 15.0,
+        "offsets": true,
+        "inner_joint_MAE": 14.879621212121213
+      }
+    ],
+    "single_choices": [
+      {
+        "model": "SevenNet",
+        "calibration": "offset",
+        "inner_joint_MAE": 13.754469696969695,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -7.230000000000004,
+            -3.1600000000000037
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "SevenNet",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.805681818181817
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "offset",
+            "inner_joint_MAE": 13.754469696969695
+          },
+          {
+            "model": "SevenNet",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.447905350725609
+          }
+        ]
+      },
+      {
+        "model": "Orb recorded",
+        "calibration": "affine",
+        "inner_joint_MAE": 16.070672224945703,
+        "fit": {
+          "weights": [
+            0.9227945394057588
+          ],
+          "offsets": [
+            -0.0,
+            -8.11129402317311
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "Orb recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 16.579772727272726
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 16.2825
+          },
+          {
+            "model": "Orb recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 16.070672224945703
+          }
+        ]
+      },
+      {
+        "model": "MACE fixed",
+        "calibration": "offset",
+        "inner_joint_MAE": 14.839015151515149,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -4.240000000000002,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 14.960378787878788
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 14.839015151515149
+          },
+          {
+            "model": "MACE fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 14.855286833686023
+          }
+        ]
+      },
+      {
+        "model": "MACE recorded",
+        "calibration": "offset",
+        "inner_joint_MAE": 15.23825757575758,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            -6.629999999999999,
+            -0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "MACE recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 15.554772727272727
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 15.23825757575758
+          },
+          {
+            "model": "MACE recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 15.342214027130002
+          }
+        ]
+      },
+      {
+        "model": "UMA fixed",
+        "calibration": "raw",
+        "inner_joint_MAE": 19.77340909090909,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA fixed",
+            "calibration": "raw",
+            "inner_joint_MAE": 19.77340909090909
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "offset",
+            "inner_joint_MAE": 19.99022727272727
+          },
+          {
+            "model": "UMA fixed",
+            "calibration": "affine",
+            "inner_joint_MAE": 19.893938090318986
+          }
+        ]
+      },
+      {
+        "model": "UMA recorded",
+        "calibration": "raw",
+        "inner_joint_MAE": 22.894772727272724,
+        "fit": {
+          "weights": [
+            1.0
+          ],
+          "offsets": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration_candidates": [
+          {
+            "model": "UMA recorded",
+            "calibration": "raw",
+            "inner_joint_MAE": 22.894772727272724
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "offset",
+            "inner_joint_MAE": 22.950530303030302
+          },
+          {
+            "model": "UMA recorded",
+            "calibration": "affine",
+            "inner_joint_MAE": 23.547969860696057
+          }
+        ]
+      }
+    ],
+    "selected_single_model": "SevenNet",
+    "selected_single_calibration": "offset"
+  }
+]

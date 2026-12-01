@@ -1,0 +1,108 @@
+{
+  "computed_utc": "2026-11-29T06:40:56.481433+00:00",
+  "rows": [
+    {
+      "label": "Bare ZnO(10-10)",
+      "prefix": "bare_zno",
+      "E_host_eV": -208.31877002,
+      "E_co2_eV": -232.29594733,
+      "E_h2o_eV": -223.26084838,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -96.41290321999801,
+      "dE_H2O_kJ_mol": -68.88198744256998,
+      "ddE_kJ_mol": -27.530915777428035,
+      "sources": [
+        "v6_dd_revision_dft/results/bare_zno_host/OUTCAR",
+        "v6_dd_revision_dft/results/bare_zno_co2/OUTCAR",
+        "v6_dd_revision_dft/results/bare_zno_h2o/OUTCAR"
+      ]
+    },
+    {
+      "label": "Bare ZrO₂-t(101)",
+      "prefix": "bare_zro2",
+      "E_host_eV": -455.53625647,
+      "E_co2_eV": -479.27980846,
+      "E_h2o_eV": -470.42290536,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -73.87149413220324,
+      "dE_H2O_kJ_mol": -63.53385840077829,
+      "ddE_kJ_mol": -10.337635731424946,
+      "sources": [
+        "v6_dd_revision_dft/results/bare_zro2_host/OUTCAR",
+        "v6_dd_revision_dft/results/bare_zro2_co2/OUTCAR",
+        "v6_dd_revision_dft/results/bare_zro2_h2o/OUTCAR"
+      ]
+    },
+    {
+      "label": "Bare Cr₂O₃(0001), AFM-init.",
+      "prefix": "bare_cr2o3_afm",
+      "E_host_eV": -225.19064685,
+      "E_co2_eV": -249.3121417,
+      "E_h2o_eV": -240.42728185,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -110.3374243621603,
+      "dE_H2O_kJ_mol": -97.30237321996161,
+      "ddE_kJ_mol": -13.035051142198697,
+      "sources": [
+        "v6_dd_revision_dft/results/bare_cr2o3_afm_host/OUTCAR",
+        "v6_dd_revision_dft/results/bare_cr2o3_afm_co2/OUTCAR",
+        "v6_dd_revision_dft/results/bare_cr2o3_afm_h2o/OUTCAR"
+      ]
+    },
+    {
+      "label": "R36 Cr₂O₃/Sarcosine, AFM-init.",
+      "prefix": "r36_afm",
+      "E_host_eV": -300.77057413,
+      "E_co2_eV": -324.72522154,
+      "E_h2o_eV": -315.59467886,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -94.2390990595285,
+      "dE_H2O_kJ_mol": -57.49926635992877,
+      "ddE_kJ_mol": -36.73983269959973,
+      "sources": [
+        "v6_dd_revision_dft/results/r36_afm_host/OUTCAR",
+        "v6_dd_revision_dft/results/r36_afm_co2/OUTCAR",
+        "v6_dd_revision_dft/results/r36_afm_h2o/OUTCAR"
+      ]
+    },
+    {
+      "label": "R48 Cr₂O₃/Dopamine, AFM-init.",
+      "prefix": "r48_afm",
+      "E_host_eV": -360.85718026,
+      "E_co2_eV": -385.27974342,
+      "E_h2o_eV": -376.19899222,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -139.38609057300104,
+      "dE_H2O_kJ_mol": -107.45040375864632,
+      "ddE_kJ_mol": -31.935686814354725,
+      "sources": [
+        "v6_dd_revision_dft/results/r48_afm_host/OUTCAR",
+        "v6_dd_revision_dft/results/r48_afm_co2/OUTCAR",
+        "v6_dd_revision_dft/results/r48_afm_h2o/OUTCAR"
+      ]
+    },
+    {
+      "label": "R46 Cr₂O₃/MDEA, AFM-init.",
+      "prefix": "r46_afm",
+      "E_host_eV": -340.6608693,
+      "E_co2_eV": -364.92205034,
+      "E_h2o_eV": -355.91804587,
+      "gas_co2_eV": -22.97792765,
+      "gas_h2o_eV": -14.22816663,
+      "dE_CO2_kJ_mol": -123.81508831016653,
+      "dE_H2O_kJ_mol": -99.28433276388319,
+      "ddE_kJ_mol": -24.530755546283345,
+      "sources": [
+        "v6_dd_revision_dft/results/r46_afm_host/OUTCAR",
+        "v6_dd_revision_dft/results/r46_afm_co2/OUTCAR",
+        "v6_dd_revision_dft/results/r46_afm_h2o/OUTCAR"
+      ]
+    }
+  ],
+  "pending": []
+}

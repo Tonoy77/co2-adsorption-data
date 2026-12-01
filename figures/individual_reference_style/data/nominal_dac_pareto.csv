@@ -1,0 +1,16 @@
+Rank,System_ID,dH_CO2,ddG_DAC,abs_dH_CO2,nondominated
+47,Cr2O3-a(0001)_t30__F12_EDA,-155.12,-42.36,155.12,True
+29,ZnO(10-10)_s48__F46_DBN_Amidine,-112.36,-32.53,112.36,True
+23,ZnO(10-10)_s48__F16_Piperazine,-108.45,-26.63,108.45,True
+49,ZrO2-t(101)_s48__F21_MEA,-102.11,-26.39,102.11,True
+50,ZrO2-t(101)_s48__F15_DETA,-95.44,-25.55,95.44,True
+36,Cr2O3-a(0001)_t30__F33_Sarcosine,-94.07,-24.07,94.07,True
+12,ZrO2-t(101)_s48__F12_EDA,-93.91,-22.9,93.91,True
+48,Cr2O3-a(0001)_t30__F49_Dopamine,-133.62,-17.49,133.62,False
+14,"ZrO2-t(101)_s48__F14_1,4-DAB",-94.47,-16.96,94.47,False
+9,ZrO2-t(101)_s48__F02_M-OH,-83.46,-13.22,83.46,True
+3,MgO(100)_t32__F04_Pair_2xMeNH2,-83.1,-12.57,83.1,True
+2,"SiO2-crist(001)-OH__F14_1,4-DAB",-69.37,-5.77,69.37,True
+44,ZnO(10-10)_s48__F39_AminoPrPhosphonate,-118.38,-5.43,118.38,False
+13,ZrO2-t(101)_s48__F33_Sarcosine,-82.41,-4.7,82.41,False
+10,CeO2(111)_t24__F15_DETA,-75.68,-4.29,75.68,False

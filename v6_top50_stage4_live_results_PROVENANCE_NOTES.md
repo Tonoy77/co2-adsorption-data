@@ -1,0 +1,14 @@
+# Provenance Notes for `v6_top50_stage4_live_results.csv`
+
+## Rank 7 (`Fe2O3-a(0001)_t30__F06_Pair_2xMEA`) `H2O_Steps` Correction
+- **Invalid earlier value:** A previous update wrote `H2O_Steps = 367` manually as an unverified hand estimate (`160 + 200 + 7`). That hand-typed number violated the project NO FABRICATED DATA rule and has been replaced.
+- **Corrected value (`H2O_Steps = 7`):** Parsed directly from the canonical final `OUTCAR` at `v6_top50_stage4_dft_results/Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/h2o/OUTCAR` (7 complete `TOTAL-FORCE` ionic blocks from the final `IBRION=1` RMM-DIIS continuation segment).
+- **Continuation history & limitation:** Earlier relaxation segments for `Rank_07 / h2o` (the 200-step `IBRION=3` segment and 120-step `IBRION=2` segment) are backed up on `azure_westus2` under `bak_step200/` and `bak_cg120/`; the cumulative multi-restart step sum was not reconstructed across restarts locally.
+- **`Node` column note:** `Node` reads `node3` (from original deployment), whereas the final `Rank_07` `co2` and `h2o` relaxations ran and converged on `azure_westus2`.
+- **`H2O` adsorption chemistry note:** Comparing `v6_top50_stage4_decks/Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/h2o/POSCAR` against `v6_top50_stage4_dft_results/Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/h2o/CONTCAR` shows genuine DFT dissociative/proton-transfer adsorption (`dE_H2O = -206.67 kJ/mol`, `ddE = +150.08 kJ/mol`), not intact molecular water physisorption.
+
+## Rank 23 (`ZnO(10-10)_s48__F16_Piperazine`) `H2O` Saddle-Escape Continuation (`Option 1 Suite A`)
+- **Pre-fix state (backed up under `backups/pre_option1_rank23_fix/`):** Original Stage-4 (`18` steps, `Fmax = 0.0299 eV/A`, `TOTEN = -313.89565 eV`, `dE_H2O = -49.07 kJ/mol`, `ddE = -63.19 kJ/mol`) exhibited a `278.48i cm^-1` imaginary mode (plus `7.07i cm^-1`) in Stage-5A `IBRION=5`.
+- **Saddle escape & re-relaxation (`azure_eastus`, `rank23_h2o_plus`):** Perturbed along `+0.15 A` of the `278.48i cm^-1` eigenvector, relaxed `120` `IBRION=2` CG steps followed by `7` `IBRION=1` RMM-DIIS continuation steps (`127` total post-saddle ionic steps; `7` ionic force blocks in canonical final `OUTCAR`), reaching `Fmax = 0.0185 eV/A` (`EDIFFG = -0.02`, `REQ_ACC = 1`) and `TOTEN = -314.107479 eV` (`-20.44 kJ/mol` deeper).
+- **Independent confirmation (`azure_westus2`, `rank23_h2o_minus`):** The opposite `-0.15 A` branch relaxed to the same minimum (`E0 = -314.10602 eV` at step `91`).
+- **Corrected CSV values:** `H2O_Steps = 7` (from canonical final `IBRION=1` `OUTCAR`), `H2O_Fmax_eVA = 0.0185`, `dE_H2O_Stage4_kJ = -69.51`, `ddE_Selectivity_Stage4_kJ = -42.75`. Stage-5A `IBRION=5` re-run (`rank23_h2o_vib_fixed`, `37` displacements, `EDIFF = 1E-06`) confirmed `18` real modes (`47.29–3768.25 cm^-1`) and `0` imaginary modes. Stage-5B PDOS + Bader re-run (`rank23_h2o_pdos_fixed`) matched to `0.0000` vacuum charge (`NELECT = 476.0000`).

@@ -1,0 +1,833 @@
+{
+  "status": "complete",
+  "ended_utc": "2026-12-01T12:14:02.945057+00:00",
+  "force_gate_eV_A": 0.03,
+  "results": [
+    {
+      "collected_utc": "2026-12-01T07:00:57.704865+00:00",
+      "node": "azure_eastus2_8c",
+      "archive_sha256": "f64acb03249c82f7f0decfdabe03eaf10a78d8d0238c54451cecfb5bcb677566",
+      "remote_status": "complete",
+      "local_audits": {
+        "relax_01": {
+          "audited_utc": "2026-12-01T07:00:57.308832+00:00",
+          "normal_completion": true,
+          "ionic_target_converged": true,
+          "ionic_steps": 1,
+          "scf_steps_all_converged": true,
+          "scf_steps": [
+            {
+              "step": 1,
+              "iterations": 11,
+              "dE_eV": -1.6844e-09,
+              "d_eps_eV": -2.4599e-09,
+              "converged": true,
+              "moment_muB": -0.0
+            }
+          ],
+          "final_TOTEN_eV": -360.8664225,
+          "final_movable_Fmax_eV_A": 0.018201148754955,
+          "force_gate_eV_A": 0.03,
+          "final_net_moment_muB": -0.0,
+          "expected_net_moment_muB": -0.0,
+          "local_moment_blocks": 2,
+          "local_moment_sign_changes": [],
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "fatal_errors": [],
+          "OUTCAR_sha256": "772fb06073bfbb5ee134f4606d07380011c2b7d51756d4ecac35323ac9e4b169",
+          "accepted_for_vibration_restart": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0,
+          "mask_matches_original_relaxation": true,
+          "EDIFF_markers": 1,
+          "scf_tolerance_eV": 1e-08,
+          "accepted": true
+        },
+        "verify_01": {
+          "audited_utc": "2026-12-01T07:00:57.376896+00:00",
+          "normal_completion": true,
+          "ionic_target_converged": false,
+          "ionic_steps": 1,
+          "scf_steps_all_converged": true,
+          "scf_steps": [
+            {
+              "step": 1,
+              "iterations": 43,
+              "dE_eV": -3.5972e-08,
+              "d_eps_eV": -6.966e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            }
+          ],
+          "final_TOTEN_eV": -360.86642274,
+          "final_movable_Fmax_eV_A": 0.01816432473283827,
+          "force_gate_eV_A": 0.03,
+          "final_net_moment_muB": -0.0,
+          "expected_net_moment_muB": -0.0,
+          "local_moment_blocks": 2,
+          "local_moment_sign_changes": [],
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "fatal_errors": [],
+          "OUTCAR_sha256": "828608fd32da65fc0975a25297cce8bcec332873fe229347a266cdd157beb3d2",
+          "accepted_for_vibration_restart": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0,
+          "mask_matches_original_relaxation": true,
+          "EDIFF_markers": 1,
+          "scf_tolerance_eV": 1e-07,
+          "accepted": true
+        },
+        "vib": {
+          "audited_utc": "2026-12-01T07:00:57.671507+00:00",
+          "normal_completion": true,
+          "steps": [
+            {
+              "step": 1,
+              "iterations": 11,
+              "dE_eV": 4.8592e-08,
+              "d_eps_eV": -4.1839e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 2,
+              "iterations": 15,
+              "dE_eV": 2.3563e-08,
+              "d_eps_eV": -6.4814e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 3,
+              "iterations": 20,
+              "dE_eV": -6.2591e-08,
+              "d_eps_eV": -2.0358e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 4,
+              "iterations": 28,
+              "dE_eV": 1.1969e-09,
+              "d_eps_eV": -4.9702e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 5,
+              "iterations": 20,
+              "dE_eV": 2.1104e-08,
+              "d_eps_eV": -8.8402e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 6,
+              "iterations": 18,
+              "dE_eV": 6.9769e-08,
+              "d_eps_eV": -6.4199e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 7,
+              "iterations": 19,
+              "dE_eV": -2.4531e-08,
+              "d_eps_eV": -2.207e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 8,
+              "iterations": 14,
+              "dE_eV": -2.5109e-08,
+              "d_eps_eV": -8.1157e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 9,
+              "iterations": 20,
+              "dE_eV": -6.5131e-08,
+              "d_eps_eV": -2.0623e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 10,
+              "iterations": 21,
+              "dE_eV": 5.5312e-08,
+              "d_eps_eV": -1.8159e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 11,
+              "iterations": 25,
+              "dE_eV": -1.3439e-08,
+              "d_eps_eV": -2.9504e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 12,
+              "iterations": 18,
+              "dE_eV": 4.5529e-08,
+              "d_eps_eV": -5.5881e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 13,
+              "iterations": 19,
+              "dE_eV": -4.1498e-08,
+              "d_eps_eV": -2.215e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 14,
+              "iterations": 16,
+              "dE_eV": 3.845e-08,
+              "d_eps_eV": -5.4935e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 15,
+              "iterations": 14,
+              "dE_eV": -1.0699e-08,
+              "d_eps_eV": -4.9678e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 16,
+              "iterations": 14,
+              "dE_eV": 2.7183e-08,
+              "d_eps_eV": -5.1387e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 17,
+              "iterations": 15,
+              "dE_eV": 6.4174e-09,
+              "d_eps_eV": -3.3563e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 18,
+              "iterations": 15,
+              "dE_eV": 1.003e-08,
+              "d_eps_eV": -7.8023e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            },
+            {
+              "step": 19,
+              "iterations": 15,
+              "dE_eV": -6.7157e-09,
+              "d_eps_eV": -8.9288e-08,
+              "converged": true,
+              "moment_muB": -0.0
+            }
+          ],
+          "expected_steps": 19,
+          "EDIFF_markers": 19,
+          "modes": {
+            "1": {
+              "imaginary": false,
+              "cm1": 3522.453597
+            },
+            "2": {
+              "imaginary": false,
+              "cm1": 1195.587609
+            },
+            "3": {
+              "imaginary": false,
+              "cm1": 624.217246
+            },
+            "4": {
+              "imaginary": false,
+              "cm1": 622.626479
+            },
+            "5": {
+              "imaginary": false,
+              "cm1": 499.10824
+            },
+            "6": {
+              "imaginary": false,
+              "cm1": 461.385426
+            },
+            "7": {
+              "imaginary": false,
+              "cm1": 456.841712
+            },
+            "8": {
+              "imaginary": false,
+              "cm1": 333.285307
+            },
+            "9": {
+              "imaginary": false,
+              "cm1": 326.71423
+            }
+          },
+          "expected_modes": 9,
+          "imaginary_cm1": [],
+          "equilibrium_TOTEN_eV": -360.86642251,
+          "ionic_energy_records": 19,
+          "equilibrium_minus_parent_TOTEN_eV": 2.3000001192485797e-07,
+          "equilibrium_movable_Fmax_eV_A": 0.018256137625467222,
+          "parent_movable_Fmax_eV_A": 0.01816432473283827,
+          "maximum_net_moment_change_muB": 0.0,
+          "maximum_displaced_energy_change_eV": 0.00462504000000763,
+          "fatal_errors": [],
+          "numerical_hessian_valid": true,
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "OUTCAR_sha256": "f50634baf9e144b1c73f15fb5d40f4cc9f9c96739aa785041d8aef83bf99ab9a",
+          "local_moment_blocks": 20,
+          "local_moment_sign_changes": [],
+          "accepted_for_free_energy": true,
+          "force_gate_eV_A": 0.03,
+          "matched_vibration_mask_preserved": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0
+        }
+      },
+      "accepted_locally": true,
+      "local_results_directory": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_eastus2_8c/recovery_target003_20261201/results"
+    },
+    {
+      "collected_utc": "2026-12-01T12:14:02.932704+00:00",
+      "node": "azure_southindia_8c",
+      "archive_sha256": "3d97d3c3998de006ea2f301d737a46a2207a33b8e0920f582c15a96c3fde4a45",
+      "remote_status": "complete",
+      "local_audits": {
+        "relax_01": {
+          "audited_utc": "2026-12-01T12:14:01.746948+00:00",
+          "normal_completion": true,
+          "ionic_target_converged": true,
+          "ionic_steps": 7,
+          "scf_steps_all_converged": true,
+          "scf_steps": [
+            {
+              "step": 1,
+              "iterations": 67,
+              "dE_eV": -5.2387e-09,
+              "d_eps_eV": -3.3641e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 2,
+              "iterations": 14,
+              "dE_eV": -6.7776e-09,
+              "d_eps_eV": -4.9789e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 3,
+              "iterations": 15,
+              "dE_eV": -6.0463e-09,
+              "d_eps_eV": -1.0518e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 4,
+              "iterations": 19,
+              "dE_eV": -4.351e-09,
+              "d_eps_eV": -1.2826e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 5,
+              "iterations": 19,
+              "dE_eV": -9.8371e-09,
+              "d_eps_eV": -1.8006e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 6,
+              "iterations": 29,
+              "dE_eV": -9.9935e-09,
+              "d_eps_eV": -1.984e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 7,
+              "iterations": 20,
+              "dE_eV": -5.1223e-09,
+              "d_eps_eV": -1.7843e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            }
+          ],
+          "final_TOTEN_eV": -305.84656863,
+          "final_movable_Fmax_eV_A": 0.02724526197341475,
+          "force_gate_eV_A": 0.03,
+          "final_net_moment_muB": 2.0,
+          "expected_net_moment_muB": 2.0,
+          "local_moment_blocks": 8,
+          "local_moment_sign_changes": [],
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "fatal_errors": [],
+          "OUTCAR_sha256": "220e806a9c8391749de6b75d88e83b4e6c865429a3d7bc2538f93ab5775aadd6",
+          "accepted_for_vibration_restart": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0,
+          "mask_matches_original_relaxation": true,
+          "EDIFF_markers": 7,
+          "scf_tolerance_eV": 1e-08,
+          "accepted": true
+        },
+        "verify_01": {
+          "audited_utc": "2026-12-01T12:14:01.973218+00:00",
+          "normal_completion": true,
+          "ionic_target_converged": false,
+          "ionic_steps": 1,
+          "scf_steps_all_converged": true,
+          "scf_steps": [
+            {
+              "step": 1,
+              "iterations": 106,
+              "dE_eV": -3.0963e-08,
+              "d_eps_eV": -8.7465e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            }
+          ],
+          "final_TOTEN_eV": -305.84656801,
+          "final_movable_Fmax_eV_A": 0.027248230291158363,
+          "force_gate_eV_A": 0.03,
+          "final_net_moment_muB": 2.0,
+          "expected_net_moment_muB": 2.0,
+          "local_moment_blocks": 2,
+          "local_moment_sign_changes": [],
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "fatal_errors": [],
+          "OUTCAR_sha256": "047bcf3b319a710f043a7b3820b635c68d8054d8b1bc1d2b23772236ba111a33",
+          "accepted_for_vibration_restart": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0,
+          "mask_matches_original_relaxation": true,
+          "EDIFF_markers": 1,
+          "scf_tolerance_eV": 1e-07,
+          "accepted": true
+        },
+        "vib": {
+          "audited_utc": "2026-12-01T12:14:02.852052+00:00",
+          "normal_completion": true,
+          "steps": [
+            {
+              "step": 1,
+              "iterations": 10,
+              "dE_eV": 7.7023e-08,
+              "d_eps_eV": -3.134e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 2,
+              "iterations": 26,
+              "dE_eV": 1.8812e-08,
+              "d_eps_eV": -5.6254e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 3,
+              "iterations": 35,
+              "dE_eV": 6.6273e-08,
+              "d_eps_eV": -4.99e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 4,
+              "iterations": 20,
+              "dE_eV": -4.3332e-08,
+              "d_eps_eV": -5.3103e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 5,
+              "iterations": 22,
+              "dE_eV": -6.5578e-08,
+              "d_eps_eV": -3.9805e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 6,
+              "iterations": 21,
+              "dE_eV": -8.248e-08,
+              "d_eps_eV": -6.151e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 7,
+              "iterations": 26,
+              "dE_eV": -1.8648e-08,
+              "d_eps_eV": -9.9376e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 8,
+              "iterations": 21,
+              "dE_eV": -8.4317e-08,
+              "d_eps_eV": -1.8921e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 9,
+              "iterations": 26,
+              "dE_eV": -3.8406e-08,
+              "d_eps_eV": -5.8534e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 10,
+              "iterations": 20,
+              "dE_eV": -1.4465e-08,
+              "d_eps_eV": -2.4086e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 11,
+              "iterations": 60,
+              "dE_eV": -1.0281e-08,
+              "d_eps_eV": -3.0028e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 12,
+              "iterations": 29,
+              "dE_eV": -1.2929e-08,
+              "d_eps_eV": -5.528e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 13,
+              "iterations": 28,
+              "dE_eV": -4.6628e-08,
+              "d_eps_eV": -2.5307e-09,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 14,
+              "iterations": 62,
+              "dE_eV": 4.4052e-08,
+              "d_eps_eV": -5.8489e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 15,
+              "iterations": 32,
+              "dE_eV": -5.111e-08,
+              "d_eps_eV": -4.5823e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 16,
+              "iterations": 20,
+              "dE_eV": -7.5855e-08,
+              "d_eps_eV": -4.7193e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 17,
+              "iterations": 20,
+              "dE_eV": -8.2608e-08,
+              "d_eps_eV": -8.0699e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 18,
+              "iterations": 21,
+              "dE_eV": -4.6282e-08,
+              "d_eps_eV": -9.8594e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 19,
+              "iterations": 24,
+              "dE_eV": -7.2683e-08,
+              "d_eps_eV": -4.6141e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 20,
+              "iterations": 20,
+              "dE_eV": -6.389e-08,
+              "d_eps_eV": -1.1556e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 21,
+              "iterations": 21,
+              "dE_eV": 3.8257e-08,
+              "d_eps_eV": -4.0162e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 22,
+              "iterations": 18,
+              "dE_eV": -4.9014e-08,
+              "d_eps_eV": -1.6549e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 23,
+              "iterations": 20,
+              "dE_eV": -3.8413e-08,
+              "d_eps_eV": -2.791e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 24,
+              "iterations": 19,
+              "dE_eV": 9.9171e-08,
+              "d_eps_eV": -5.4184e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 25,
+              "iterations": 17,
+              "dE_eV": 9.2525e-08,
+              "d_eps_eV": -3.1509e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 26,
+              "iterations": 18,
+              "dE_eV": 2.9802e-08,
+              "d_eps_eV": -7.2491e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 27,
+              "iterations": 13,
+              "dE_eV": 1.3388e-08,
+              "d_eps_eV": -6.6969e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 28,
+              "iterations": 12,
+              "dE_eV": -5.8943e-08,
+              "d_eps_eV": -4.6191e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 29,
+              "iterations": 17,
+              "dE_eV": -4.0349e-08,
+              "d_eps_eV": -5.171e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 30,
+              "iterations": 18,
+              "dE_eV": -6.556e-08,
+              "d_eps_eV": -4.8523e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 31,
+              "iterations": 18,
+              "dE_eV": -7.7867e-08,
+              "d_eps_eV": -8.1876e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 32,
+              "iterations": 16,
+              "dE_eV": -7.8282e-08,
+              "d_eps_eV": -5.2461e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 33,
+              "iterations": 19,
+              "dE_eV": -4.4631e-08,
+              "d_eps_eV": -3.4886e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 34,
+              "iterations": 16,
+              "dE_eV": -3.8297e-08,
+              "d_eps_eV": -7.4658e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 35,
+              "iterations": 14,
+              "dE_eV": -8.2215e-08,
+              "d_eps_eV": -8.5055e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 36,
+              "iterations": 12,
+              "dE_eV": 5.8171e-09,
+              "d_eps_eV": -3.7329e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            },
+            {
+              "step": 37,
+              "iterations": 13,
+              "dE_eV": -9.8757e-08,
+              "d_eps_eV": -4.8939e-08,
+              "converged": true,
+              "moment_muB": 2.0
+            }
+          ],
+          "expected_steps": 37,
+          "EDIFF_markers": 37,
+          "modes": {
+            "1": {
+              "imaginary": false,
+              "cm1": 3700.002382
+            },
+            "2": {
+              "imaginary": false,
+              "cm1": 2258.278971
+            },
+            "3": {
+              "imaginary": false,
+              "cm1": 1607.161944
+            },
+            "4": {
+              "imaginary": false,
+              "cm1": 1159.054076
+            },
+            "5": {
+              "imaginary": false,
+              "cm1": 681.623797
+            },
+            "6": {
+              "imaginary": false,
+              "cm1": 654.124942
+            },
+            "7": {
+              "imaginary": false,
+              "cm1": 636.596787
+            },
+            "8": {
+              "imaginary": false,
+              "cm1": 590.115312
+            },
+            "9": {
+              "imaginary": false,
+              "cm1": 508.490981
+            },
+            "10": {
+              "imaginary": false,
+              "cm1": 472.61806
+            },
+            "11": {
+              "imaginary": false,
+              "cm1": 440.9261
+            },
+            "12": {
+              "imaginary": false,
+              "cm1": 415.583966
+            },
+            "13": {
+              "imaginary": false,
+              "cm1": 358.188571
+            },
+            "14": {
+              "imaginary": false,
+              "cm1": 324.189629
+            },
+            "15": {
+              "imaginary": false,
+              "cm1": 297.429736
+            },
+            "16": {
+              "imaginary": false,
+              "cm1": 239.752813
+            },
+            "17": {
+              "imaginary": false,
+              "cm1": 221.719561
+            },
+            "18": {
+              "imaginary": false,
+              "cm1": 134.487404
+            }
+          },
+          "expected_modes": 18,
+          "imaginary_cm1": [],
+          "equilibrium_TOTEN_eV": -305.84656807,
+          "ionic_energy_records": 37,
+          "equilibrium_minus_parent_TOTEN_eV": -5.999999075356754e-08,
+          "equilibrium_movable_Fmax_eV_A": 0.02746477939106739,
+          "parent_movable_Fmax_eV_A": 0.027248230291158363,
+          "maximum_net_moment_change_muB": 0.0,
+          "maximum_displaced_energy_change_eV": 0.004910059999986061,
+          "fatal_errors": [],
+          "numerical_hessian_valid": true,
+          "geometry_force_acceptable": true,
+          "magnetic_branch_consistent": true,
+          "OUTCAR_sha256": "097a87c199a8cd820cc5409fbc6a6602bc6c4fcb0499454188519815c00af381",
+          "local_moment_blocks": 38,
+          "local_moment_sign_changes": [],
+          "accepted_for_free_energy": true,
+          "force_gate_eV_A": 0.03,
+          "matched_vibration_mask_preserved": true,
+          "cell_preserved": true,
+          "max_fixed_atom_displacement_A": 0.0
+        }
+      },
+      "accepted_locally": true,
+      "local_results_directory": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_southindia_8c/recovery_seed003_20261201/results"
+    }
+  ]
+}

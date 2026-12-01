@@ -1,0 +1,52 @@
+[
+  {
+    "quantity": "Consensus MAE minus comparator MAE; negative favors consensus",
+    "comparator": "MACE fixed r2SCAN",
+    "mean_difference_kJ_mol": -0.8123404255319153,
+    "paired_bootstrap95": [
+      -2.905797872340424,
+      1.3062872340425415
+    ],
+    "scope": "Conditional selected clean47 cohort; iid paired resampling, not whole-library validation"
+  },
+  {
+    "quantity": "Consensus MAE minus comparator MAE; negative favors consensus",
+    "comparator": "SevenNet ODAC23",
+    "mean_difference_kJ_mol": -1.378723404255321,
+    "paired_bootstrap95": [
+      -3.4653510638297895,
+      0.8123457446808486
+    ],
+    "scope": "Conditional selected clean47 cohort; iid paired resampling, not whole-library validation"
+  },
+  {
+    "quantity": "Consensus MAE minus comparator MAE; negative favors consensus",
+    "comparator": "Orb recorded dispersion policy",
+    "mean_difference_kJ_mol": 0.5561702127659579,
+    "paired_bootstrap95": [
+      -2.1327765957446796,
+      3.249579787234043
+    ],
+    "scope": "Conditional selected clean47 cohort; iid paired resampling, not whole-library validation"
+  },
+  {
+    "quantity": "Consensus MAE minus comparator MAE; negative favors consensus",
+    "comparator": "Four-model fixed heads",
+    "mean_difference_kJ_mol": 0.7835638297872332,
+    "paired_bootstrap95": [
+      -0.34777260638298,
+      2.09244813829787
+    ],
+    "scope": "Conditional selected clean47 cohort; iid paired resampling, not whole-library validation"
+  },
+  {
+    "quantity": "Consensus MAE minus comparator MAE; negative favors consensus",
+    "comparator": "Three-model selected MACE",
+    "mean_difference_kJ_mol": 1.5402127659574458,
+    "paired_bootstrap95": [
+      -0.18340602836879635,
+      3.377104609929076
+    ],
+    "scope": "Conditional selected clean47 cohort; iid paired resampling, not whole-library validation"
+  }
+]

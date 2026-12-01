@@ -1,0 +1,15 @@
+{
+  "purpose": "Stage-5 IBRION=5 Vibrational ZPE & DAC Free-Energy Formulation Spec (Critique #2)",
+  "T_K": 298.15,
+  "p_CO2_DAC_bar": 0.0004,
+  "p_H2O_50pct_RH_bar": 0.015845,
+  "slab_low_freq_floor_cm1": 50.0,
+  "unit_test_chemical_potential_verification": {
+    "note": "Exact formula validation using Stage-4 relaxed Gas CONTCAR moments of inertia and textbook experimental fundamental modes for unit-check only; real Stage-5 DFT ZPE/TS pending OUTCAR completion.",
+    "dmu_CO2_1bar_to_400ppm_kJ": -19.396,
+    "dmu_H2O_1bar_to_50RH_kJ": -10.275,
+    "pure_dilution_selectivity_offset_kJ": 9.121,
+    "Gas_CO2_1bar_S_total_J_molK": 213.975,
+    "Gas_H2O_1bar_S_total_J_molK": 189.041
+  }
+}

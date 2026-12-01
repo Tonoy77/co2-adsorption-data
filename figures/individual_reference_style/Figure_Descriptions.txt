@@ -1,0 +1,191 @@
+CO₂ ADSORPTION FIGURE DESCRIPTIONS
+=================================
+
+Standalone PNGs at 600 dpi. Small panels are 8.5 × 11 cm. Large panels are 17 × 11 cm.
+Ticks and in-panel annotations use regular 8 pt Arial. Axis labels use 12 pt Arial and legends use 7 pt Arial.
+White backgrounds, neutral guides, and data-specific accent colours follow the Word reference.
+Panel titles are listed below. Supporting CSV files are in data. Calculated results trace to archived outputs.
+Figures 4b and 7d use archived baseline values. Figure 7a uses four archived frequency-floor recalculations.
+Heatmaps use the Inferno thermal scale. Each group occupies at most six slots. The Spearman matrix occupies two.
+Metallic ball-and-stick renders use consistent periodic images. Atom colours identify elements.
+Bonds in the drawings are displayed by an interatomic distance cutoff. See the calculation captions for quantitative bond evidence.
+
+FIGURE 1   Screening selection and library
+Files in fig1/
+
+n = 1,000 library interfaces, 409 scored interfaces, 50 DFT triplets and 15 nominal DAC candidates.
+(a) Archived recorded-consensus electronic energies for all 409 scored interfaces. Blue circles
+mark the strict pool (47), orange diamonds the 12 added by widening, and gray dots the other 350
+scored cases. Black rings with white outlines identify the 50 DFT picks. Dotted blue and dashed
+orange lines show the strict and widened energy bounds, respectively. Eligibility also requires a
+modifier, the recorded readiness flag and CO₂ spread ≤28 (strict) or ≤35 (wide) kJ mol⁻¹. The
+original ranking and per-support caps select 50 from the widened 59. These are historical selection
+rules, not DFT validation results. (b) Values below −130 kJ mol⁻¹ saturate. (c) Readiness is the
+historical 253-entry record, with 29 entries outside water coverage; these coverage pools are not a
+serial funnel. (d) Histograms use common 20 kJ mol⁻¹ bins and separate denominators.
+
+Figure_1a.png  Archived screening selection map
+Figure_1b.png  Initial MACE r²SCAN CO₂ adsorption energies
+Figure_1c.png  Exact pool intersections
+Figure_1d.png  Initial CO₂ binding distribution
+
+FIGURE 2   MLIP accuracy and failure modes
+Files in fig2/
+
+n = 50, with 47- and 46-case sensitivity subsets in (f). (c) Selectivity parity uses retrospective
+three-model consensus and retains R07, R20, R37 and R46. (d) Markers identify the evaluated
+reference targets. (e) Signed CO₂ errors and descriptive linear fits show the strong-binding trend.
+(f) The clean subset excludes R20/R37/R46. The 46-case subset also excludes R07. (g) Archived MLIP
+and DFT structures for R07 and R20. (i) CO₂ error across supports.
+
+Figure_2c.png  ΔΔE consensus parity
+Figure_2d.png  Typical and worst joint error
+Figure_2e.png  CO₂ error at strong binding
+Figure_2f.png  Effect of exclusions
+Figure_2g.png  Archived MLIP winners and DFT-relaxed structures
+Figure_2i_01.png  CO₂ error across supports
+
+FIGURE 3   Screening recovery and model ablation
+Files in fig3/
+
+n = 50 workflow-selected DFT triplets. The figure assesses conditional screening recovery within
+this set.
+(a) Recovery uses increasingly favourable electronic ΔΔE; the exact random band uses a
+hypergeometric distribution. (b) DFT electronic ΔΔE < 0 defines positives, distinct from DAC hits.
+Legend numbers are average precision. (c) The 15 thermochemical hits are marked on the electronic
+ranks. (d) Five equal-count bins (10 each); σ guides are empirical coverage checks, not calibrated
+intervals. (e) Best pair, selected retrospectively on these 50: MACE r²SCAN + Orb-v3.
+
+Figure_3a.png  DFT top-N recovery
+Figure_3b.png  Electronic-selectivity classification
+Figure_3c.png  Rank agreement and DAC hits
+Figure_3d.png  Spread and error by bins
+Figure_3e.png  Single-model and pair ablation
+
+FIGURE 4   Adsorption energetics across the 50 DFT triplets
+Files in fig4/
+
+n = 50 baseline triplets in (a,b), 47 protocol-controlled cases in (c,d), and 15 DAC candidates in
+(e).
+(a) Motif classes exclude R20/R37/R46 from the motif colouring; those triplets are flagged. (b) DAC
+requires ΔG(CO₂) < 0 and ΔG(CO₂) < ΔG(H₂O). The shaded region shows both criteria. Points are
+archived baseline free energies, with protocol flags shown separately. (c,d) Raw points, medians
+and group sizes. (e) Electronic energy, ΔH−ΔE and ΔG−ΔH are additive under DAC conditions.
+
+Figure_4a.png  Electronic competition by motif
+Figure_4b.png  DAC free-energy decision window
+Figure_4c.png  DAC selectivity by motif
+Figure_4d_01.png  Support
+Figure_4d_02.png  Modifier class
+Figure_4e.png  Free-energy decomposition of the 15 DAC candidates
+
+FIGURE 5   Five leads: structures and adsorption thermodynamics
+Files in fig5/
+
+n = 5 baseline leads. R23 uses the relaxed H₂O geometry obtained after saddle escape. R47 is FM in
+(a–d) and AFM-initialized in (e).
+(a) Metallic ball-and-stick views of the DFT-relaxed local neighbourhoods. Nitrogen is blue, oxygen
+is red and amber outlines identify adsorbate atoms. (b) Calculated free energies use separate host
++ gas references and are connected only as visual guides. (c) Site-matched RRHO at 400 ppm, capped
+at 500 K. (d) Directly labelled DFT geometries: O–C–O angle versus the shortest carbonate-carbon to
+host-oxygen distance, C–Oₛ. Free energies appear in (b); enthalpies remain in the source
+thermochemistry table and Figure 7d. (e) Electronic ΔΔE for common terraces, paired by the relevant
+treatment for Cr₂O₃.
+
+Figure_5a.png  Relaxed adsorbate and modifier neighbourhoods
+Figure_5b.png  Adsorption free-energy levels
+Figure_5c.png  CO₂ free energy at 400 ppm
+Figure_5d.png  Lead adsorption geometries
+Figure_5e.png  Bare and functionalized electronic selectivity
+
+FIGURE 6   Electronic bonding and antibonding in the five leads
+Files in fig6/
+
+Five CO₂ traces use a common energy scale and display all available bond channels. R47 uses the FM
+branch. A second M–O adsorption channel was unavailable for R49 and R50. (b) Spin-summed integrated
+COOP values from ICOOPLIST. Gas-phase, H₂O and AFM COOP were unavailable.
+
+Figure_6a_01.png  R47 (FM)
+Figure_6a_02.png  R29
+Figure_6a_03.png  R23
+Figure_6a_04.png  R49
+Figure_6a_05.png  R50
+Figure_6b.png  Integrated COOP at E_F
+
+FIGURE 7   Robustness and selectivity–enthalpy trade-offs
+Files in fig7/
+
+n = 15 baseline DAC candidates in (a,d); two R47 electronic branches in (c).
+(a) Ranks are computed from archived matched Hessian free energies at 25, 50, 75 and 100 cm⁻¹. The
+matched subspace uses up to three host atoms. R03 has two shared host atoms. More negative ΔΔG
+ranks first within the fixed set of 15 baseline candidates. All 15 meet both DAC criteria at every
+tested floor. (b) Signed electronic shifts and free-energy sensitivity ranges. (c) Cr d PDOS and
+local moments for the archived FM and AFM-initialized branches. (d) The nominal Pareto set
+minimizes |ΔH(CO₂)| and ΔΔG among the 15 DAC candidates. No calibrated joint error model is
+available.
+
+Figure_7a.png  Selectivity ranks across archived frequency floors
+Figure_7b.png  Sensitivity to calculation protocol
+Figure_7c_01.png  R47 Cr d spin-projected DOS
+Figure_7c_02.png  R47 local Cr moments
+Figure_7d.png  Selectivity–enthalpy Pareto comparison
+
+FIGURE S1   Numerical and thermochemical checks
+Files in figS1/
+
+n = 50 for paired baseline thermochemistry and mode checks, five CO₂ states for the projected
+spectra and one ZnO/DBN case for the temperature–humidity map. (a) R03 is the unmatched-Hessian
+outlier. (c) The floor applies to retained real modes. (d) Zero-point shifts. (e) Counts of
+projected imaginary modes. (g) Gaussian-smoothed projected normal-mode density. (h) RRHO and ideal-
+gas T–RH map at 400 ppm. The white point marks 298.15 K and 50% RH; no legend is needed.
+
+Figure_S1a.png  Raw versus site-matched Hessians
+Figure_S1c.png  Sensitivity to soft-mode floor
+Figure_S1d.png  Zero-point corrections
+Figure_S1e.png  Projected imaginary-mode counts
+Figure_S1g.png  Projected adsorbate vibrations
+Figure_S1h.png  ZnO/DBN conditions at 400 ppm CO₂
+
+FIGURE S2   Electronic descriptors and screened library
+Files in figS2/
+
+The Bader-charge and geometry panels retain the 50-triplet context. The modifier gallery shows all
+50 library identities. Exact energies and identities are retained in data/full_50_triplets.csv. (h)
+Spearman’s ρ on 47 complete protocol-controlled cases, with identical rows for every descriptor
+pair. Values and full-precision references are provided as CSV.
+
+Figure_S2b_01.png  Bader charge and binding
+Figure_S2c.png  Geometric activation
+Figure_S2h.png  Spearman correlations between descriptors and adsorption
+Figure_S2e.png  The 50 modifier identities
+
+ARCHIVE AND CALCULATION STATUS
+
+2h   Original checkpoint / matched single points
+The exact archived model checkpoint needed for fixed-geometry comparisons was not found locally.
+
+6a   Gas CO₂ reference and second M–O channel
+No gas COOP. The per-lead missing metal–oxygen projections are listed in the caption and retained
+as missing in the CSV.
+
+6c   All-50 ICOHP versus binding
+No all-50 LOBSTER analysis. The five-lead occupied negative-overlap descriptor is available in
+bond_resolved_coop.csv.
+
+6d / 6e   H₂O and charge-density-difference maps
+No matching water COOP or charge-density-difference isosurfaces were located.
+
+6 R47   AFM COOP
+FM spin-resolved Cr–O is plotted. AFM-initialized Cr PDOS and local moments are shown in 7c.
+
+4b / 7a / 7d   Uncertainty and sensitivity
+The decision map and Pareto set use baseline values. Rank sensitivity is limited to the four
+archived frequency floors. The archive does not provide calibrated joint free-energy or enthalpy
+errors.
+
+7e   Alternative functional DFT
+No comparable r²SCAN/HSE DFT series for the prescribed cohort was located.
+
+S1f   Matched slab-thickness convergence
+Vacuum and projector sensitivities appear in Figure 7b. A matched slab-thickness series was not
+found.

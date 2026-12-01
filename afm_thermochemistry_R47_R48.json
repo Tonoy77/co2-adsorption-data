@@ -1,0 +1,252 @@
+{
+  "basis": "AFM-initialized, 298.15 K, 400 ppm CO2, p(H2O) 0.015845 bar, 50 cm^-1 retained-real-mode floor",
+  "scope": "R47 and R48 matched partial Hessians; separate from the original baseline cohort",
+  "systems": {
+    "R47": {
+      "states": {
+        "host": {
+          "electronic_eV": -290.56434753,
+          "real_cm1": [
+            659.379212,
+            623.104313,
+            601.601221,
+            470.435902,
+            446.449199,
+            422.38704,
+            346.471263,
+            324.314007,
+            313.430971
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 19,
+          "equilibrium_movable_Fmax_eV_A": 0.022381386797962276,
+          "source_type": "prior accepted state",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_vibrations_20261129/results/azure_canadacentral_8c/runs/r47_afm_host/OUTCAR",
+          "vibrational_sha256": "df4981da920dfe0f51e9d4c9ff334ce2fc5b93554a7ada7998bf40d753ff9964",
+          "electronic_OUTCAR": "v6_option1_reviewer_validation/wave1_results/rank47_afm_host/OUTCAR",
+          "electronic_sha256": "d47d5174ac6ad6b2f0149fa6e259a0fb9e83a2e98de14bd003faa88d2767788e",
+          "selected_host_indices": [
+            20,
+            24,
+            25
+          ]
+        },
+        "co2": {
+          "electronic_eV": -314.91471426,
+          "real_cm1": [
+            1509.94272,
+            1275.452275,
+            1026.014404,
+            796.011753,
+            736.379739,
+            711.225649,
+            646.342255,
+            624.85556,
+            513.310795,
+            415.948995,
+            396.985926,
+            335.474525,
+            298.077583,
+            280.086902,
+            238.898162,
+            228.779927,
+            215.577942,
+            150.147668
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 37,
+          "equilibrium_movable_Fmax_eV_A": 0.022814570322493472,
+          "source_type": "prior accepted state",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_vibrations_20261129/results/azure_eastus2_8c/runs/r47_afm_co2/OUTCAR",
+          "vibrational_sha256": "762328e265aa47ebf5fcb6a9391354a11df68b6b70af4fbf4261bf5b68afe906",
+          "electronic_OUTCAR": "v6_option1_reviewer_validation/wave1_results/rank47_afm_co2/OUTCAR",
+          "electronic_sha256": "f85e2c340f3c211f938558ec78a65d29673d1f141a3d9147cc364495d5b178ab",
+          "selected_host_indices": [
+            20,
+            24,
+            25
+          ]
+        },
+        "h2o": {
+          "electronic_eV": -305.84656801,
+          "real_cm1": [
+            3700.002382,
+            2258.278971,
+            1607.161944,
+            1159.054076,
+            681.623797,
+            654.124942,
+            636.596787,
+            590.115312,
+            508.490981,
+            472.61806,
+            440.9261,
+            415.583966,
+            358.188571,
+            324.189629,
+            297.429736,
+            239.752813,
+            221.719561,
+            134.487404
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 37,
+          "equilibrium_movable_Fmax_eV_A": 0.02746477939106739,
+          "source_type": "repair",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_southindia_8c/recovery_seed003_20261201/results/runs/vib/OUTCAR",
+          "vibrational_sha256": "097a87c199a8cd820cc5409fbc6a6602bc6c4fcb0499454188519815c00af381",
+          "electronic_OUTCAR": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_southindia_8c/recovery_seed003_20261201/results/runs/verify_01/OUTCAR",
+          "electronic_sha256": "047bcf3b319a710f043a7b3820b635c68d8054d8b1bc1d2b23772236ba111a33",
+          "selected_host_indices": [
+            20,
+            24,
+            25
+          ]
+        }
+      },
+      "adsorption": {
+        "co2": {
+          "dE_elec_kJ": -132.42,
+          "dZPE_kJ": 7.44,
+          "dH_corr_kJ": 4.52,
+          "dH_ads_kJ": -127.91,
+          "dG_corr_kJ": 76.25,
+          "dG_ads_kJ": -56.17
+        },
+        "h2o": {
+          "dE_elec_kJ": -101.7,
+          "dZPE_kJ": 7.99,
+          "dH_corr_kJ": 3.52,
+          "dH_ads_kJ": -98.18,
+          "dG_corr_kJ": 60.51,
+          "dG_ads_kJ": -41.19
+        }
+      },
+      "ddG_kJ_mol": -14.98,
+      "meets_both_DAC_criteria": true
+    },
+    "R48": {
+      "states": {
+        "host": {
+          "electronic_eV": -360.86642274,
+          "real_cm1": [
+            3522.453597,
+            1195.587609,
+            624.217246,
+            622.626479,
+            499.10824,
+            461.385426,
+            456.841712,
+            333.285307,
+            326.71423
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 19,
+          "equilibrium_movable_Fmax_eV_A": 0.018256137625467222,
+          "source_type": "repair",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_eastus2_8c/recovery_target003_20261201/results/runs/vib/OUTCAR",
+          "vibrational_sha256": "f50634baf9e144b1c73f15fb5d40f4cc9f9c96739aa785041d8aef83bf99ab9a",
+          "electronic_OUTCAR": "v6_dd_revision_dft/afm_fullmask_convergence_20261201/azure_eastus2_8c/recovery_target003_20261201/results/runs/verify_01/OUTCAR",
+          "electronic_sha256": "828608fd32da65fc0975a25297cce8bcec332873fe229347a266cdd157beb3d2",
+          "selected_host_indices": [
+            19,
+            25,
+            50
+          ]
+        },
+        "co2": {
+          "electronic_eV": -385.27974342,
+          "real_cm1": [
+            3113.87226,
+            1494.441544,
+            1311.745398,
+            1273.049506,
+            1047.326901,
+            799.472793,
+            746.244134,
+            707.594092,
+            655.470595,
+            567.313216,
+            454.020791,
+            402.563697,
+            327.673677,
+            313.859342,
+            264.12988,
+            247.488151,
+            220.087143,
+            156.440096
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 37,
+          "equilibrium_movable_Fmax_eV_A": 0.021238656007384272,
+          "source_type": "prior accepted state",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_vibrations_20261129/results/azure_eastus2_8c/runs/r48_afm_co2/OUTCAR",
+          "vibrational_sha256": "1504c14696e1115d0e6cfe23cf86b79009d49a7a1dcf5b25ddcef4b1b71a1bf5",
+          "electronic_OUTCAR": "v6_dd_revision_dft/results/r48_afm_co2/OUTCAR",
+          "electronic_sha256": "f722c3abd0d5b125c14ab9dd5397405f31f664539de900b04e5f3e0dac393c27",
+          "selected_host_indices": [
+            19,
+            25,
+            50
+          ]
+        },
+        "h2o": {
+          "electronic_eV": -376.19899222,
+          "real_cm1": [
+            3685.579815,
+            3380.52814,
+            2734.598878,
+            1629.423812,
+            1252.651789,
+            1005.465449,
+            653.210467,
+            607.679802,
+            601.881106,
+            599.816531,
+            501.931382,
+            467.225673,
+            422.740085,
+            357.236933,
+            321.153632,
+            288.730222,
+            203.727189,
+            162.163954
+          ],
+          "imaginary_modes": 0,
+          "force_evaluations": 37,
+          "equilibrium_movable_Fmax_eV_A": 0.023359461487799757,
+          "source_type": "prior accepted state",
+          "vibrational_OUTCAR": "v6_dd_revision_dft/afm_vibrations_20261129/results/azure_eastus2_8c/runs/r48_afm_h2o/OUTCAR",
+          "vibrational_sha256": "e41ae684df55b8295723cf61411a05f5f67fac8c52915e36dd72535fa2ba41e5",
+          "electronic_OUTCAR": "v6_dd_revision_dft/results/r48_afm_h2o/OUTCAR",
+          "electronic_sha256": "1d169cdd59b9d65fc64a3e6f3dbea02f935eae94b4e857a59d5830942921c7d6",
+          "selected_host_indices": [
+            19,
+            25,
+            50
+          ]
+        }
+      },
+      "adsorption": {
+        "co2": {
+          "dE_elec_kJ": -138.49,
+          "dZPE_kJ": 6.65,
+          "dH_corr_kJ": 3.27,
+          "dH_ads_kJ": -135.23,
+          "dG_corr_kJ": 76.02,
+          "dG_ads_kJ": -62.48
+        },
+        "h2o": {
+          "dE_elec_kJ": -106.56,
+          "dZPE_kJ": 10.02,
+          "dH_corr_kJ": 5.25,
+          "dH_ads_kJ": -101.31,
+          "dG_corr_kJ": 63.07,
+          "dG_ads_kJ": -43.49
+        }
+      },
+      "ddG_kJ_mol": -18.99,
+      "meets_both_DAC_criteria": true
+    }
+  }
+}

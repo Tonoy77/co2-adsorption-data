@@ -1,0 +1,239 @@
+# Reference-figure data provenance audit
+
+Status: **PASS**
+
+Checks passed: 192/192. Hashed input files: 993.
+
+Local-file consistency and raw-output reconstruction; not external authentication of original calculations.
+
+## Scope
+
+- screening_rows: 1000
+- DFT_triplets: 50
+- screening_scored: 409
+- strict_pool: 47
+- wide_pool: 59
+- full_triplet_energy_cells: 250
+- baseline_DAC_candidates: 15
+- archived_floor_rank_cells: 60
+- nominal_Pareto_candidates: 10
+- DFT_stage4_states_including_gases: 152
+- lead_ranks: [47, 29, 23, 49, 50]
+- frequency_floor_rows: 200
+- hessian_subspace_rows: 155
+- COOP_channels: 23
+- correlation_rows: 47
+- PNG_exports: 47
+
+## Explicit model assumptions
+
+- Figures 4b and 7d use archived baseline thermochemistry. Figure 7a shows sensitivity to four archived real-mode frequency floors.
+- Calibrated joint free-energy and enthalpy errors were unavailable. The DAC classifications and Pareto membership apply to the evaluated reference protocol.
+- Figure 3's random-selection range is an analytical hypergeometric reference within the DFT-selected 50.
+- S1g is Gaussian-smoothed projected normal-mode density, not calculated IR intensity.
+- S1h and 5c are RRHO/ideal-gas evaluations using archived Hessians, a 50 cm^-1 real-mode floor, and specified gas pressures.
+- S2e shows deterministic modifier-builder starting conformers, not additional DFT-relaxed geometries.
+
+## Limits
+
+- Archived MLIP records were checked; model checkpoints were not rerun or independently authenticated.
+- Raw Hessian reconstructions use the project's existing projection and thermochemistry routines.
+- Missing gas, water and AFM COOP channels were not inferred or filled.
+- AFM, vacuum, projector and R29 control energies were checked against raw files; agreement does not independently establish convergence or physical accuracy.
+
+## Checks
+
+- PASS: Baseline identities and complete 50-case rank coverage
+- PASS: Canonical baseline: N_Mod
+- PASS: Canonical baseline: N_Slab
+- PASS: Canonical baseline: N_Total_CO2
+- PASS: Canonical baseline: d_Anchor_A
+- PASS: Canonical baseline: E_Graft_MH1_r2s_kJ
+- PASS: Canonical baseline: Angle_OCO_deg
+- PASS: Canonical baseline: d_C_Site_A
+- PASS: Canonical baseline: dE_CO2_MH1_r2scan_kJ
+- PASS: Canonical baseline: dE_CO2_MH1_omatD3_kJ
+- PASS: Canonical baseline: dE_CO2_MH1_omol_kJ
+- PASS: Canonical baseline: dE_CO2_ModBest_r2s_kJ
+- PASS: Canonical baseline: Shift_CO2_vs_Bare_kJ
+- PASS: Canonical baseline: dE_H2O_MH1_r2scan_kJ
+- PASS: Canonical baseline: dE_H2O_MH1_omatD3_kJ
+- PASS: Canonical baseline: ddE_MH1_r2scan_kJ
+- PASS: Canonical baseline: fmax_Host_eVA
+- PASS: Canonical baseline: fmax_CO2_eVA
+- PASS: Canonical baseline: fmax_H2O_eVA
+- PASS: Canonical baseline: Fold_Host_kJ
+- PASS: Canonical baseline: H2O_Evaluated
+- PASS: Canonical baseline: Ready_For_4Lab_Score
+- PASS: Canonical baseline: Wall_Time_s
+- PASS: Canonical baseline: dE_CO2_7Net_i12_odac23_kJ
+- PASS: Canonical baseline: dE_H2O_7Net_i12_odac23_kJ
+- PASS: Canonical baseline: dE_CO2_UMA_omat_kJ
+- PASS: Canonical baseline: dE_H2O_UMA_omat_kJ
+- PASS: Canonical baseline: ddE_UMA_omatD3_kJ
+- PASS: Canonical baseline: dE_CO2_UMA_omol_kJ
+- PASS: Canonical baseline: dE_CO2_Orb_v3_D3_kJ
+- PASS: Canonical baseline: dE_H2O_Orb_v3_noD3_kJ
+- PASS: Canonical baseline: dE_CO2_Top2_7Net_UMA_kJ
+- PASS: Canonical baseline: dE_H2O_Top2_7Net_UMA_kJ
+- PASS: Canonical baseline: dE_CO2_SuperCons4_kJ
+- PASS: Canonical baseline: Spread_4Lab_CO2_kJ
+- PASS: Canonical baseline: dE_H2O_SuperCons4_kJ
+- PASS: Canonical baseline: ddE_Selectivity_SuperCons4_kJ
+- PASS: Canonical baseline: dE_CO2_Top2_7NetUMA_kJ
+- PASS: Canonical baseline: ddE_Selectivity_Top2_kJ
+- PASS: Canonical baseline: Final_Rank_Score
+- PASS: Canonical baseline: Host_Acc
+- PASS: Canonical baseline: Host_Steps
+- PASS: Canonical baseline: Host_Fmax_eVA
+- PASS: Canonical baseline: CO2_Acc
+- PASS: Canonical baseline: CO2_Steps
+- PASS: Canonical baseline: CO2_Fmax_eVA
+- PASS: Canonical baseline: H2O_Acc
+- PASS: Canonical baseline: H2O_Steps
+- PASS: Canonical baseline: H2O_Fmax_eVA
+- PASS: Canonical baseline: Conv_Criterion_eVA
+- PASS: Canonical baseline: dE_CO2_Stage4_kJ
+- PASS: Canonical baseline: dE_H2O_Stage4_kJ
+- PASS: Canonical baseline: ddE_Selectivity_Stage4_kJ
+- PASS: Canonical baseline: dE_CO2_5A
+- PASS: Canonical baseline: dZPE_CO2
+- PASS: Canonical baseline: dH_corr_CO2
+- PASS: Canonical baseline: dG_corr_CO2
+- PASS: Canonical baseline: dH_CO2
+- PASS: Canonical baseline: dG_CO2
+- PASS: Canonical baseline: dE_H2O_5A
+- PASS: Canonical baseline: dZPE_H2O
+- PASS: Canonical baseline: dH_corr_H2O
+- PASS: Canonical baseline: dG_corr_H2O
+- PASS: Canonical baseline: dH_H2O
+- PASS: Canonical baseline: dG_H2O
+- PASS: Canonical baseline: ddG_DAC
+- PASS: Canonical baseline: TS_CO2_corr
+- PASS: Canonical baseline: TS_H2O_corr
+- PASS: Canonical baseline: co2_dmin_A
+- PASS: Canonical baseline: Clean_Hamiltonian
+- PASS: Motif assignments and protocol flags retain the archived classifications
+- PASS: All 1,000 screening heatmap energies match archived worker records
+- PASS: Screening and readiness counts
+- PASS: Scored master predictions match archived Stage-2 scores
+- PASS: Figure 1a covers all 409 scored cases with disjoint 350/47/12 categories
+- PASS: Figure 1a DFT selections reproduce the archived selection order and support caps
+- PASS: Figure 1a selection scores reproduce the archived scores
+- PASS: DAC selection and lead ordering derive from baseline criteria
+- PASS: Top-five source: ddG_DAC
+- PASS: Top-five source: dG_CO2
+- PASS: Top-five source: dG_H2O
+- PASS: Selected-case model inputs match the screening master by System_ID
+- PASS: Archived model predictions: Raw MACE fixed
+- PASS: Model reference energies: Raw MACE fixed
+- PASS: Archived model predictions: Raw SevenNet
+- PASS: Model reference energies: Raw SevenNet
+- PASS: Archived model predictions: Raw Orb recorded
+- PASS: Model reference energies: Raw Orb recorded
+- PASS: Archived model predictions: Raw UMA fixed
+- PASS: Model reference energies: Raw UMA fixed
+- PASS: Archived model predictions: Original consensus
+- PASS: Model reference energies: Original consensus
+- PASS: Three-model mean reproduced from its archived constituents
+- PASS: R01 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R02 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R03 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R04 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R05 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R06 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R07 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R08 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R09 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R10 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R11 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R12 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R13 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R14 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R15 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R16 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R17 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R18 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R19 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R20 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R21 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R22 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R23 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R24 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R25 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R26 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R27 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R28 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R29 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R30 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R31 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R32 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R33 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R34 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R35 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R36 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R37 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R38 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R39 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R40 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R41 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R42 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R43 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R44 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R45 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R46 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R47 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R48 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R49 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: R50 thermochemistry JSON reproduced from raw Hessians and energies
+- PASS: All 150 DFT adsorption/selectivity energy entries versus final raw TOTEN
+- PASS: All 50 DFT geometries: C-O lengths, elongations and O-C-O angles
+- PASS: All 100 adsorption thermochemistry records versus raw Hessian reconstruction
+- PASS: All frequency-floor values, shared host-atom counts, and projected imaginary-mode counts
+- PASS: All archived Hessian-subspace sensitivity values
+- PASS: All 50 CO2 net Bader charges versus raw ACF.dat and OUTCAR ZVAL
+- PASS: All 50 electronic descriptors reproduced from raw DOSCAR projections
+- PASS: Spearman matrix uses identical 47 complete protocol-controlled rows
+- PASS: Exported Spearman matrix versus descriptor recomputation
+- PASS: Exported 50-triplet CSV energies and descriptors
+- PASS: Full triplet CSV retains 250 finite archived energies and all 50 identities
+- PASS: COOP missing channels remain absent rather than filled
+- PASS: R23 COOP average agrees with the recorded bond channels
+- PASS: R23 COOP descriptors versus raw COOPCAR and ICOOPLIST
+- PASS: R23 rounded COOP distances match the associated geometry
+- PASS: R29 COOP average agrees with the recorded bond channels
+- PASS: R29 COOP descriptors versus raw COOPCAR and ICOOPLIST
+- PASS: R29 rounded COOP distances match the associated geometry
+- PASS: R47 COOP average agrees with the recorded bond channels
+- PASS: R47 COOP descriptors versus raw COOPCAR and ICOOPLIST
+- PASS: R47 rounded COOP distances match the associated geometry
+- PASS: R49 COOP average agrees with the recorded bond channels
+- PASS: R49 COOP descriptors versus raw COOPCAR and ICOOPLIST
+- PASS: R49 rounded COOP distances match the associated geometry
+- PASS: R50 COOP average agrees with the recorded bond channels
+- PASS: R50 COOP descriptors versus raw COOPCAR and ICOOPLIST
+- PASS: R50 rounded COOP distances match the associated geometry
+- PASS: Bare-support selectivity: bare_zno
+- PASS: Bare-support selectivity: bare_zro2
+- PASS: Bare-support selectivity: bare_cr2o3_afm
+- PASS: R23 saddle-escape electronic selectivity shift versus raw OUTCARs
+- PASS: R47 AFM selectivity and FM-to-AFM shift versus raw OUTCARs
+- PASS: Rank_23 vac6 numerical sensitivity versus raw OUTCARs
+- PASS: Rank_47 vac6 numerical sensitivity versus raw OUTCARs
+- PASS: Rank_48 vac6 numerical sensitivity versus raw OUTCARs
+- PASS: Rank_23 lrealF numerical sensitivity versus raw OUTCARs
+- PASS: Rank_47 lrealF numerical sensitivity versus raw OUTCARs
+- PASS: R29 reference selectivity versus its matched raw references
+- PASS: R29 cutoff600 selectivity versus its matched raw references
+- PASS: R29 denser_k selectivity versus its matched raw references
+- PASS: Figure 4b: 50 paired free-energy points and selectivity versus raw Hessians
+- PASS: Figure 4b: DAC criteria select the same 15 candidates on the raw reconstruction
+- PASS: Figure 7a: all 60 free-energy triplets versus raw floor recalculations
+- PASS: Figure 7a: each floor variant retains its actual matched host-atom count
+- PASS: Figure 7a: 15 candidates remain DAC-eligible at each of the four frequency floors
+- PASS: Figure 7a: selectivity ranks reproduce all 60 plotted rank cells
+- PASS: Figure 7d: all 15 enthalpy and selectivity coordinates versus raw thermochemistry
+- PASS: Figure 7d: raw values produce the same nominal nondominated set
+- PASS: All figure PNGs and companion exports reproduce from the current plotting code
+
+Full tolerances, differences, failures and SHA-256 input hashes are in `data_provenance_audit.json`.

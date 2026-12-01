@@ -1,0 +1,44 @@
+[
+  {
+    "candidate": 29,
+    "variant": "reference",
+    "source_jobs": {
+      "host": "r29_reference_host",
+      "co2": "r29_reference_co2",
+      "h2o": "r29_reference_h2o",
+      "gas_co2": "gas_co2_reference",
+      "gas_h2o": "gas_h2o_reference"
+    },
+    "dE_CO2_kJ_mol": -115.70504046807967,
+    "dE_H2O_kJ_mol": -68.22410777132521,
+    "ddE_kJ_mol": -47.480932696754465
+  },
+  {
+    "candidate": 29,
+    "variant": "cutoff600",
+    "source_jobs": {
+      "host": "r29_cutoff600_host",
+      "co2": "r29_cutoff600_co2",
+      "h2o": "r29_cutoff600_h2o",
+      "gas_co2": "gas_co2_cutoff600",
+      "gas_h2o": "gas_h2o_cutoff600"
+    },
+    "dE_CO2_kJ_mol": -115.47524714168057,
+    "dE_H2O_kJ_mol": -68.14824907350304,
+    "ddE_kJ_mol": -47.32699806817753
+  },
+  {
+    "candidate": 29,
+    "variant": "denser_k",
+    "source_jobs": {
+      "host": "r29_denser_k_host",
+      "co2": "r29_denser_k_co2",
+      "h2o": "r29_denser_k_h2o",
+      "gas_co2": "gas_co2_reference",
+      "gas_h2o": "gas_h2o_reference"
+    },
+    "dE_CO2_kJ_mol": -115.50645339264732,
+    "dE_H2O_kJ_mol": -68.22184808484776,
+    "ddE_kJ_mol": -47.28460530779955
+  }
+]

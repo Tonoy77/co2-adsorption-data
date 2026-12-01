@@ -1,0 +1,5 @@
+*.csv -text
+*.json -text
+v6_target_4lab_ids.txt -text
+*.py text eol=lf
+*.md text eol=lf

@@ -1,0 +1,153 @@
+rel,status,n_free,n_real,n_imag,imag_cm1,dpos_A,dE_vs_S4_eV,zpe_raw_kJ,json_checks,notes
+Gas_CO2_vib,PASS,3,4,5,"[0.142743, 0.291245, 0.291586, 27.837507, 27.860324]",0.0,0.0,29.596,,
+Gas_H2O_vib,WARN,3,5,4,"[0.168093, 7.074096, 13.247937, 75.014584]",0.0,0.0,55.373,,"WARN imag>50: [0.168093, 7.074096, 13.247937, 75.014584]"
+Rank_01_TiO2-r(110)_t24__F17_Homopiperazine/host_vib,FAIL,19,56,1,[45.034109],0.0,0.0,457.229,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+Rank_01_TiO2-r(110)_t24__F17_Homopiperazine/co2_vib,FAIL,22,65,1,[37.106725],0.0,0.0,497.372,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+Rank_01_TiO2-r(110)_t24__F17_Homopiperazine/h2o_vib,FAIL,22,65,1,[21.128026],0.0,0.0,517.09,OK,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+"Rank_02_SiO2-crist(001)-OH__F14_1,4-DAB/host_vib",PASS,3,9,0,[],0.0,4e-05,55.65,,
+"Rank_02_SiO2-crist(001)-OH__F14_1,4-DAB/co2_vib",PASS,6,18,0,[],0.0,1e-05,92.146,,
+"Rank_02_SiO2-crist(001)-OH__F14_1,4-DAB/h2o_vib",PASS,6,18,0,[],0.0,0.00019,119.669,OK,
+Rank_03_MgO(100)_t32__F04_Pair_2xMeNH2/host_vib,FAIL,14,40,2,"[36.474738, 89.145351]",0.0,0.0,336.819,,"POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05; WARN imag>50: [36.474738, 89.145351]"
+Rank_03_MgO(100)_t32__F04_Pair_2xMeNH2/co2_vib,FAIL,18,53,1,[74.902529],0.0,0.0,388.106,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05; WARN imag>50: [74.902529]
+Rank_03_MgO(100)_t32__F04_Pair_2xMeNH2/h2o_vib,WARN,6,17,1,[70.194236],0.0,2e-05,126.654,OK,WARN imag>50: [70.194236]
+Rank_04_MgO(100)-OH_t35__F34_Taurine/host_vib,PASS,3,9,0,[],0.0,0.0,71.883,,
+Rank_04_MgO(100)-OH_t35__F34_Taurine/co2_vib,WARN,6,17,1,[56.064256],0.0,0.0,108.841,,WARN imag>50: [56.064256]
+Rank_04_MgO(100)-OH_t35__F34_Taurine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,135.553,OK,
+Rank_05_TiO2-r(110)-OH_t27__F11_Pair_MEA_plus_OH/host_vib,PASS,3,9,0,[],0.0,1e-05,58.121,,
+Rank_05_TiO2-r(110)-OH_t27__F11_Pair_MEA_plus_OH/co2_vib,PASS,6,18,0,[],0.0,2e-05,92.573,,
+Rank_05_TiO2-r(110)-OH_t27__F11_Pair_MEA_plus_OH/h2o_vib,PASS,6,18,0,[],0.0,0.00019,124.512,OK,
+Rank_06_TiO2-r(110)-Vo_t23__F04_Pair_2xMeNH2/host_vib,PASS,3,9,0,[],0.0,0.0,53.527,,
+Rank_06_TiO2-r(110)-Vo_t23__F04_Pair_2xMeNH2/co2_vib,PASS,6,18,0,[],0.0,2e-05,87.356,,
+Rank_06_TiO2-r(110)-Vo_t23__F04_Pair_2xMeNH2/h2o_vib,PASS,6,18,0,[],0.0,0.00025,119.268,OK,
+Rank_08_TiO2-r(110)-Vo_t23__F17_Homopiperazine/host_vib,PASS,3,9,0,[],0.0,3e-05,52.969,,
+Rank_08_TiO2-r(110)-Vo_t23__F17_Homopiperazine/co2_vib,PASS,6,18,0,[],0.0,0.00183,88.607,,
+Rank_08_TiO2-r(110)-Vo_t23__F17_Homopiperazine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,116.656,OK,
+Rank_09_ZrO2-t(101)_s48__F02_M-OH/host_vib,FAIL,3,9,0,[],0.0,0.0,63.802,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+Rank_09_ZrO2-t(101)_s48__F02_M-OH/co2_vib,FAIL,7,21,0,[],0.0,0.0,105.77,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+Rank_09_ZrO2-t(101)_s48__F02_M-OH/h2o_vib,FAIL,6,18,0,[],0.0,0.0,128.392,OK,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+Rank_10_CeO2(111)_t24__F15_DETA/host_vib,PASS,3,9,0,[],0.0,8e-05,42.809,,
+Rank_10_CeO2(111)_t24__F15_DETA/co2_vib,PASS,6,18,0,[],0.0,3e-05,79.429,,
+Rank_10_CeO2(111)_t24__F15_DETA/h2o_vib,PASS,6,18,0,[],0.0,4e-05,106.781,OK,
+Rank_11_CeO2(111)_t24__F02_M-OH/host_vib,PASS,3,9,0,[],0.0,0.0,42.374,,
+Rank_11_CeO2(111)_t24__F02_M-OH/co2_vib,PASS,6,18,0,[],0.0,0.0,78.781,,
+Rank_11_CeO2(111)_t24__F02_M-OH/h2o_vib,PASS,6,18,0,[],0.0,5e-05,106.107,OK,
+Rank_12_ZrO2-t(101)_s48__F12_EDA/host_vib,PASS,3,9,0,[],0.0,1e-05,19.729,,
+Rank_12_ZrO2-t(101)_s48__F12_EDA/co2_vib,PASS,6,18,0,[],0.0,1e-05,56.363,,
+Rank_12_ZrO2-t(101)_s48__F12_EDA/h2o_vib,PASS,6,18,0,[],0.0,0.0,84.306,OK,
+Rank_13_ZrO2-t(101)_s48__F33_Sarcosine/host_vib,PASS,3,9,0,[],0.0,1e-05,19.882,,
+Rank_13_ZrO2-t(101)_s48__F33_Sarcosine/co2_vib,WARN,6,17,1,[59.986582],0.0,1e-05,56.176,,WARN imag>50: [59.986582]
+Rank_13_ZrO2-t(101)_s48__F33_Sarcosine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,84.575,OK,
+"Rank_14_ZrO2-t(101)_s48__F14_1,4-DAB/host_vib",FAIL,18,51,3,"[14.951637, 41.385156, 60.411949]",0.0,1e-05,434.383,,"POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05; WARN imag>50: [14.951637, 41.385156, 60.411949]"
+"Rank_14_ZrO2-t(101)_s48__F14_1,4-DAB/co2_vib",FAIL,22,64,2,"[30.098651, 39.516495]",0.0,0.0,477.048,,POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05
+"Rank_14_ZrO2-t(101)_s48__F14_1,4-DAB/h2o_vib",FAIL,21,61,2,"[14.930211, 57.045529]",0.0,1e-05,499.371,OK,"POTIM=0.015 != 0.02; EDIFF=1E-07 != 1E-05; WARN imag>50: [14.930211, 57.045529]"
+Rank_15_TiO2-r(110)-OH_t27__F16_Piperazine/host_vib,PASS,3,9,0,[],0.0,2e-05,75.152,,
+Rank_15_TiO2-r(110)-OH_t27__F16_Piperazine/co2_vib,PASS,6,18,0,[],0.0,1e-05,111.63,,
+Rank_15_TiO2-r(110)-OH_t27__F16_Piperazine/h2o_vib,WARN,6,16,2,"[42.577896, 84.56601]",0.0,0.0,137.788,OK,"WARN imag>50: [42.577896, 84.56601]"
+Rank_16_TiO2-r(110)_t24__F16_Piperazine/host_vib,PASS,3,9,0,[],0.0,4e-05,53.689,,
+Rank_16_TiO2-r(110)_t24__F16_Piperazine/co2_vib,PASS,6,17,1,[13.762139],0.0,1e-05,88.38,,
+Rank_16_TiO2-r(110)_t24__F16_Piperazine/h2o_vib,PASS,6,18,0,[],0.0,0.00019,115.876,OK,
+Rank_17_TiO2-r(110)-OH_t27__F10_Pair_2xPiperazine/host_vib,WARN,3,9,0,[],0.0,0.02196,76.91,,|dE vs Stage4|=0.0220 eV > 0.02
+Rank_17_TiO2-r(110)-OH_t27__F10_Pair_2xPiperazine/co2_vib,PASS,6,17,1,[46.686634],0.0,0.00155,111.56,,
+Rank_17_TiO2-r(110)-OH_t27__F10_Pair_2xPiperazine/h2o_vib,WARN,6,18,0,[],0.0,0.16721,139.47,OK,|dE vs Stage4|=0.1672 eV > 0.02
+Rank_18_CeO2(111)_t24__F08_Pair_2xAMP/host_vib,PASS,3,9,0,[],0.0,2e-05,45.883,,
+Rank_18_CeO2(111)_t24__F08_Pair_2xAMP/co2_vib,PASS,6,18,0,[],0.0,4e-05,82.215,,
+Rank_18_CeO2(111)_t24__F08_Pair_2xAMP/h2o_vib,PASS,6,18,0,[],0.0,5e-05,111.733,OK,
+Rank_19_CeO2(111)-OH_t27__F38_AminoEtPhosphonate/host_vib,PASS,3,9,0,[],0.0,2e-05,56.268,,
+Rank_19_CeO2(111)-OH_t27__F38_AminoEtPhosphonate/co2_vib,PASS,6,18,0,[],0.0,3e-05,89.591,,
+Rank_19_CeO2(111)-OH_t27__F38_AminoEtPhosphonate/h2o_vib,PASS,6,18,0,[],0.0,0.0,117.573,OK,
+Rank_20_CeO2(111)-OH_t27__F02_M-OH/host_vib,PASS,3,9,0,[],0.0,0.0,48.854,,
+Rank_20_CeO2(111)-OH_t27__F02_M-OH/co2_vib,PASS,6,18,0,[],0.0,0.00108,89.711,,
+Rank_20_CeO2(111)-OH_t27__F02_M-OH/h2o_vib,WARN,6,17,1,[92.987524],0.0,1e-05,111.231,OK,WARN imag>50: [92.987524]
+Rank_21_CeO2(111)-OH_t27__F15_DETA/host_vib,PASS,3,9,0,[],0.0,2e-05,51.072,,
+Rank_21_CeO2(111)-OH_t27__F15_DETA/co2_vib,PASS,6,17,1,[19.303189],0.0,4e-05,86.2,,
+Rank_21_CeO2(111)-OH_t27__F15_DETA/h2o_vib,PASS,6,18,0,[],0.0,2e-05,115.256,OK,
+Rank_22_NiO(100)_t32__F21_MEA/host_vib,PASS,3,9,0,[],0.0,1e-05,51.668,,
+Rank_22_NiO(100)_t32__F21_MEA/co2_vib,PASS,6,18,0,[],0.0,1e-05,87.575,,
+Rank_22_NiO(100)_t32__F21_MEA/h2o_vib,PASS,6,18,0,[],0.0,0.00024,115.782,OK,
+Rank_23_ZnO(10-10)_s48__F16_Piperazine/host_vib,PASS,3,9,0,[],0.0,2e-05,47.93,,
+Rank_23_ZnO(10-10)_s48__F16_Piperazine/co2_vib,PASS,6,18,0,[],0.0,2e-05,83.3,,
+Rank_23_ZnO(10-10)_s48__F16_Piperazine/h2o_vib,FAIL,6,18,0,[],0.0,0.0,110.293,OK,EDIFF=1E-06 != 1E-05
+Rank_24_MgO(100)_t32__F16_Piperazine/host_vib,PASS,3,9,0,[],0.0,1e-05,52.558,,
+Rank_24_MgO(100)_t32__F16_Piperazine/co2_vib,PASS,6,18,0,[],0.0,2e-05,87.554,,
+Rank_24_MgO(100)_t32__F16_Piperazine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,115.052,OK,
+Rank_25_MgO(100)-OH_t35__F15_DETA/host_vib,PASS,3,9,0,[],0.0,0.00011,75.257,,
+Rank_25_MgO(100)-OH_t35__F15_DETA/co2_vib,PASS,6,18,0,[],0.0,4e-05,111.535,,
+Rank_25_MgO(100)-OH_t35__F15_DETA/h2o_vib,WARN,6,17,1,[59.785514],0.0,6e-05,136.271,OK,WARN imag>50: [59.785514]
+Rank_26_CeO2(111)_t24__F03_M-H2O/host_vib,PASS,3,9,0,[],0.0,0.0,17.713,,
+Rank_26_CeO2(111)_t24__F03_M-H2O/co2_vib,PASS,6,18,0,[],0.0,0.00043,62.623,,
+Rank_26_CeO2(111)_t24__F03_M-H2O/h2o_vib,PASS,6,18,0,[],0.0,3e-05,82.293,OK,
+Rank_27_SnO2(110)_t24__F17_Homopiperazine/host_vib,PASS,3,9,0,[],0.0,1e-05,52.743,,
+Rank_27_SnO2(110)_t24__F17_Homopiperazine/co2_vib,PASS,6,18,0,[],0.0,2e-05,88.372,,
+Rank_27_SnO2(110)_t24__F17_Homopiperazine/h2o_vib,PASS,6,18,0,[],0.0,3e-05,115.122,OK,
+Rank_28_MgO(100)-OH_t35__F16_Piperazine/host_vib,PASS,3,9,0,[],0.0,2e-05,76.963,,
+Rank_28_MgO(100)-OH_t35__F16_Piperazine/co2_vib,PASS,6,17,1,[19.218846],0.0,1e-05,111.555,,
+Rank_28_MgO(100)-OH_t35__F16_Piperazine/h2o_vib,PASS,6,18,0,[],0.0,0.00016,141.385,OK,
+Rank_29_ZnO(10-10)_s48__F46_DBN_Amidine/host_vib,PASS,3,9,0,[],0.0,2e-05,46.967,,
+Rank_29_ZnO(10-10)_s48__F46_DBN_Amidine/co2_vib,PASS,6,18,0,[],0.0,1e-05,81.791,,
+Rank_29_ZnO(10-10)_s48__F46_DBN_Amidine/h2o_vib,PASS,6,18,0,[],0.0,0.0,109.69,OK,
+Rank_30_TiO2-r(110)-OH_t27__F15_DETA/host_vib,PASS,3,9,0,[],0.0,5e-05,56.726,,
+Rank_30_TiO2-r(110)-OH_t27__F15_DETA/co2_vib,PASS,6,18,0,[],0.0,2e-05,92.464,,
+Rank_30_TiO2-r(110)-OH_t27__F15_DETA/h2o_vib,PASS,6,18,0,[],0.0,6e-05,121.738,OK,
+Rank_31_CeO2(110)_s48__F41_Glycolate/host_vib,WARN,3,9,0,[],0.0,0.12652,39.833,,|dE vs Stage4|=0.1265 eV > 0.02
+Rank_31_CeO2(110)_s48__F41_Glycolate/co2_vib,PASS,6,18,0,[],0.0,0.00069,79.875,,
+Rank_31_CeO2(110)_s48__F41_Glycolate/h2o_vib,PASS,6,18,0,[],0.0,0.0,100.604,OK,
+"Rank_32_CeO2(111)-Vo_t23__F44_1,2,4-Triazole/host_vib",WARN,3,9,0,[],0.0,0.05475,51.053,,|dE vs Stage4|=0.0547 eV > 0.02
+"Rank_32_CeO2(111)-Vo_t23__F44_1,2,4-Triazole/co2_vib",WARN,6,18,0,[],0.0,0.05956,90.308,,|dE vs Stage4|=0.0596 eV > 0.02
+"Rank_32_CeO2(111)-Vo_t23__F44_1,2,4-Triazole/h2o_vib",PASS,6,18,0,[],0.0,0.01406,109.514,OK,
+Rank_33_TiO2-a(101)_s48__F46_DBN_Amidine/host_vib,PASS,3,9,0,[],0.0,2e-05,47.091,,
+Rank_33_TiO2-a(101)_s48__F46_DBN_Amidine/co2_vib,PASS,6,18,0,[],0.0,2e-05,81.824,,
+Rank_33_TiO2-a(101)_s48__F46_DBN_Amidine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,111.123,OK,
+Rank_34_SnO2(110)_t24__F39_AminoPrPhosphonate/host_vib,PASS,3,9,0,[],0.0,1e-05,54.402,,
+Rank_34_SnO2(110)_t24__F39_AminoPrPhosphonate/co2_vib,PASS,6,18,0,[],0.0,1e-05,89.866,,
+Rank_34_SnO2(110)_t24__F39_AminoPrPhosphonate/h2o_vib,PASS,6,18,0,[],0.0,3e-05,117.451,OK,
+Rank_35_MgO(100)_t32__F17_Homopiperazine/host_vib,PASS,3,9,0,[],0.0,3e-05,52.53,,
+Rank_35_MgO(100)_t32__F17_Homopiperazine/co2_vib,PASS,6,18,0,[],0.0,3e-05,87.621,,
+Rank_35_MgO(100)_t32__F17_Homopiperazine/h2o_vib,PASS,6,18,0,[],0.0,3e-05,114.761,OK,
+Rank_36_Cr2O3-a(0001)_t30__F33_Sarcosine/host_vib,PASS,3,9,0,[],0.0,6e-05,50.222,,
+Rank_36_Cr2O3-a(0001)_t30__F33_Sarcosine/co2_vib,PASS,6,18,0,[],0.0,1e-05,86.27,,
+Rank_36_Cr2O3-a(0001)_t30__F33_Sarcosine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,113.519,OK,
+Rank_37_NiO(100)_t32__F04_Pair_2xMeNH2/host_vib,PASS,3,9,0,[],0.0,2e-05,68.678,,
+Rank_37_NiO(100)_t32__F04_Pair_2xMeNH2/co2_vib,PASS,6,18,0,[],0.0,0.00251,107.837,,
+Rank_37_NiO(100)_t32__F04_Pair_2xMeNH2/h2o_vib,PASS,6,18,0,[],0.0,0.0,128.561,OK,
+Rank_38_CeO2(111)-OH_t27__F31_GABA/host_vib,PASS,3,9,0,[],0.0,0.00062,65.825,,
+Rank_38_CeO2(111)-OH_t27__F31_GABA/co2_vib,PASS,6,18,0,[],0.0,0.00258,104.218,,
+Rank_38_CeO2(111)-OH_t27__F31_GABA/h2o_vib,WARN,6,17,1,[176.046811],0.0,1e-05,131.869,OK,WARN imag>50: [176.046811]
+Rank_39_SiO2-crist(001)-OH__F46_DBN_Amidine/host_vib,PASS,3,9,0,[],0.0,0.0,66.67,,
+Rank_39_SiO2-crist(001)-OH__F46_DBN_Amidine/co2_vib,WARN,6,16,2,"[33.256908, 52.86076]",0.0,0.00017,98.134,,"WARN imag>50: [33.256908, 52.86076]"
+Rank_39_SiO2-crist(001)-OH__F46_DBN_Amidine/h2o_vib,PASS,6,18,0,[],0.0,5e-05,132.079,OK,
+Rank_40_SiO2-crist(001)-OH__F17_Homopiperazine/host_vib,PASS,3,9,0,[],0.0,1e-05,74.75,,
+Rank_40_SiO2-crist(001)-OH__F17_Homopiperazine/co2_vib,PASS,6,17,1,[41.480015],0.0,1e-05,109.463,,
+Rank_40_SiO2-crist(001)-OH__F17_Homopiperazine/h2o_vib,PASS,6,18,0,[],0.0,4e-05,139.762,OK,
+Rank_41_MgO(100)_t32__F10_Pair_2xPiperazine/host_vib,PASS,3,9,0,[],0.0,1e-05,52.448,,
+Rank_41_MgO(100)_t32__F10_Pair_2xPiperazine/co2_vib,PASS,6,18,0,[],0.0,4e-05,87.233,,
+Rank_41_MgO(100)_t32__F10_Pair_2xPiperazine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,114.321,OK,
+Rank_42_ZnO(11-20)_t32__F02_M-OH/host_vib,PASS,3,9,0,[],0.0,0.01138,48.468,,
+Rank_42_ZnO(11-20)_t32__F02_M-OH/co2_vib,PASS,6,18,0,[],0.0,3e-05,81.262,,
+Rank_42_ZnO(11-20)_t32__F02_M-OH/h2o_vib,WARN,6,17,1,[197.334895],0.0,0.0001,109.494,OK,WARN imag>50: [197.334895]
+Rank_43_MgO(100)-OH_t35__F11_Pair_MEA_plus_OH/host_vib,PASS,3,9,0,[],0.0,2e-05,56.83,,
+Rank_43_MgO(100)-OH_t35__F11_Pair_MEA_plus_OH/co2_vib,PASS,6,18,0,[],0.0,1e-05,91.747,,
+Rank_43_MgO(100)-OH_t35__F11_Pair_MEA_plus_OH/h2o_vib,PASS,6,18,0,[],0.0,1e-05,121.493,OK,
+Rank_44_ZnO(10-10)_s48__F39_AminoPrPhosphonate/host_vib,PASS,3,9,0,[],0.0,2e-05,48.987,,
+Rank_44_ZnO(10-10)_s48__F39_AminoPrPhosphonate/co2_vib,PASS,6,18,0,[],0.0,0.0,84.443,,
+Rank_44_ZnO(10-10)_s48__F39_AminoPrPhosphonate/h2o_vib,PASS,6,18,0,[],0.0,6e-05,114.221,OK,
+Rank_45_Al2O3-a(0001)_t30__F46_DBN_Amidine/host_vib,PASS,3,9,0,[],0.0,2e-05,51.726,,
+Rank_45_Al2O3-a(0001)_t30__F46_DBN_Amidine/co2_vib,PASS,6,18,0,[],0.0,4e-05,87.857,,
+Rank_45_Al2O3-a(0001)_t30__F46_DBN_Amidine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,114.78,OK,
+Rank_46_Cr2O3-a(0001)_t30__F23_MDEA/host_vib,PASS,3,9,0,[],0.0,0.0,54.427,,
+Rank_46_Cr2O3-a(0001)_t30__F23_MDEA/co2_vib,PASS,6,18,0,[],0.0,0.0,90.86,,
+Rank_46_Cr2O3-a(0001)_t30__F23_MDEA/h2o_vib,PASS,6,18,0,[],0.0,1e-05,120.491,OK,
+Rank_47_Cr2O3-a(0001)_t30__F12_EDA/host_vib,PASS,3,9,0,[],0.0,2e-05,24.999,,
+Rank_47_Cr2O3-a(0001)_t30__F12_EDA/co2_vib,PASS,6,18,0,[],0.0,3e-05,62.304,,
+Rank_47_Cr2O3-a(0001)_t30__F12_EDA/h2o_vib,PASS,6,18,0,[],0.0,4e-05,88.285,OK,
+Rank_48_Cr2O3-a(0001)_t30__F49_Dopamine/host_vib,PASS,3,9,0,[],0.0,0.0,48.369,,
+Rank_48_Cr2O3-a(0001)_t30__F49_Dopamine/co2_vib,PASS,6,18,0,[],0.0,0.0,84.794,,
+Rank_48_Cr2O3-a(0001)_t30__F49_Dopamine/h2o_vib,PASS,6,18,0,[],0.0,1e-05,113.68,OK,
+Rank_49_ZrO2-t(101)_s48__F21_MEA/host_vib,PASS,3,9,0,[],0.0,1e-05,19.759,,
+Rank_49_ZrO2-t(101)_s48__F21_MEA/co2_vib,PASS,6,17,1,[44.04784],0.0,1e-05,56.111,,
+Rank_49_ZrO2-t(101)_s48__F21_MEA/h2o_vib,PASS,6,18,0,[],0.0,1e-05,83.45,OK,
+Rank_50_ZrO2-t(101)_s48__F15_DETA/host_vib,PASS,3,9,0,[],0.0,0.0003,19.813,,
+Rank_50_ZrO2-t(101)_s48__F15_DETA/co2_vib,PASS,6,18,0,[],0.0,4e-05,56.469,,
+Rank_50_ZrO2-t(101)_s48__F15_DETA/h2o_vib,PASS,6,18,0,[],0.0,8e-05,84.449,OK,
+Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/host_vib,WARN,3,9,0,[],0.0,0.03001,76.398,,|dE vs Stage4|=0.0300 eV > 0.02
+Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/co2_vib,WARN,6,18,0,[],0.0,0.02904,112.703,,|dE vs Stage4|=0.0290 eV > 0.02
+Rank_07_Fe2O3-a(0001)_t30__F06_Pair_2xMEA/h2o_vib,PASS,6,18,0,[],0.0,1e-05,144.31,OK,

@@ -1,0 +1,69 @@
+{
+  "definition": "Equal mean: SevenNet ODAC23 + Orb recorded dispersion + MACE fixed r2SCAN; UMA omitted.",
+  "qualification": "Retrospective archived ablation; not an independent or confirmatory test of model choice.",
+  "primary_nested_weighted_consensus_failed_to_improve": true,
+  "cohorts": {
+    "all50": {
+      "three_model_MAEs": {
+        "CO2": 11.818400000000002,
+        "H2O": 13.2664,
+        "joint": 12.77837777777778,
+        "selectivity": 13.250333333333334
+      },
+      "best_raw_single_MAEs": {
+        "CO2": 13.004399999999999,
+        "H2O": 12.287,
+        "joint": 13.899933333333333,
+        "selectivity": 13.9132
+      },
+      "best_raw_single_by_target": {
+        "CO2": "Raw Orb recorded",
+        "H2O": "Raw MACE fixed",
+        "joint": "Raw MACE fixed",
+        "selectivity": "Raw SevenNet"
+      },
+      "beats_every_raw_single_by_target": {
+        "CO2": true,
+        "H2O": false,
+        "joint": true,
+        "selectivity": true
+      }
+    },
+    "protocol47": {
+      "three_model_MAEs": {
+        "CO2": 9.168794326241136,
+        "H2O": 11.1177304964539,
+        "joint": 11.231063829787237,
+        "selectivity": 13.406666666666666
+      },
+      "best_raw_single_MAEs": {
+        "CO2": 10.241276595744681,
+        "H2O": 9.815106382978723,
+        "joint": 12.170638297872342,
+        "selectivity": 14.307659574468083
+      },
+      "best_raw_single_by_target": {
+        "CO2": "Raw Orb recorded",
+        "H2O": "Raw MACE fixed",
+        "joint": "Raw MACE fixed",
+        "selectivity": "Raw SevenNet"
+      },
+      "beats_every_raw_single_by_target": {
+        "CO2": true,
+        "H2O": false,
+        "joint": true,
+        "selectivity": true
+      }
+    }
+  },
+  "source_sha256": {
+    "v6_top50_for_vasp_dft.csv": "fa2068c3e1dfe5e228d39bb359dee7ba190d796e14511348527b79bc2910f566",
+    "v6_top50_stage4_live_results.csv": "1339762a9b637566da18bda171b76091bcb33eb4bac884f486bd8fc9c53e8bf5"
+  },
+  "verification": {
+    "source_hashes_unchanged": true,
+    "matches_archived_three_model_metrics": true,
+    "all_50_cases_in_primary_figure": true,
+    "all_calibrated_single_model_variants_displayed": true
+  }
+}

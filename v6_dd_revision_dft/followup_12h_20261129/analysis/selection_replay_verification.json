@@ -1,0 +1,15 @@
+{
+  "offline_replay_passed": true,
+  "exact_order_reproduced": true,
+  "strict_pool": 47,
+  "wide_pool": 59,
+  "selected_count": 50,
+  "actual_second_pass_cap": 6,
+  "scored_count": 409,
+  "historical_readiness_count": 253,
+  "overlap_scored_historical_readiness": 224,
+  "final_target_count": 241,
+  "scored_outside_final_target": 168,
+  "source_master_sha256": "897d15af4090a0c4c05a19c084f17cb9c07851d6b8398a68a8779d98d64db8b4",
+  "qualification": "Reconstructs the original 50 from a saved scoring snapshot; does not reconstruct unlogged historical export timing for the 409 scored rows or establish whole-library recall."
+}
