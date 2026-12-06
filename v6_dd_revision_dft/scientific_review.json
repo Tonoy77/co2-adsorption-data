@@ -1,0 +1,2927 @@
+{
+  "reviewed_utc": "2026-11-29T19:15:55.963398+00:00",
+  "scope": "26 revision jobs, two gas references, three R47 parent relaxations; no new DFT runs",
+  "numerical_audit_passed": 26,
+  "numerical_audit_total": 26,
+  "triplets": {
+    "bare_zno": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -96.41290321999801,
+      "dE_H2O_kJ_mol": -68.88198744256998,
+      "ddE_kJ_mol": -27.530915777428035,
+      "sources": [
+        "v6_dd_revision_dft\\results\\bare_zno_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_zno_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_zno_h2o/OUTCAR"
+      ]
+    },
+    "bare_zro2": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -73.87149413220324,
+      "dE_H2O_kJ_mol": -63.53385840077829,
+      "ddE_kJ_mol": -10.337635731424946,
+      "sources": [
+        "v6_dd_revision_dft\\results\\bare_zro2_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_zro2_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_zro2_h2o/OUTCAR"
+      ]
+    },
+    "bare_cr2o3_afm": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -110.3374243621603,
+      "dE_H2O_kJ_mol": -97.30237321996161,
+      "ddE_kJ_mol": -13.035051142198697,
+      "sources": [
+        "v6_dd_revision_dft\\results\\bare_cr2o3_afm_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_cr2o3_afm_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\bare_cr2o3_afm_h2o/OUTCAR"
+      ]
+    },
+    "r36_afm": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -94.2390990595285,
+      "dE_H2O_kJ_mol": -57.49926635992877,
+      "ddE_kJ_mol": -36.73983269959973,
+      "sources": [
+        "v6_dd_revision_dft\\results\\r36_afm_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\r36_afm_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\r36_afm_h2o/OUTCAR"
+      ]
+    },
+    "r46_afm": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -123.81508831016653,
+      "dE_H2O_kJ_mol": -99.28433276388319,
+      "ddE_kJ_mol": -24.530755546283345,
+      "sources": [
+        "v6_dd_revision_dft\\results\\r46_afm_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\r46_afm_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\r46_afm_h2o/OUTCAR"
+      ]
+    },
+    "r48_afm": {
+      "consistency_issues": [],
+      "dE_CO2_kJ_mol": -139.38609057300104,
+      "dE_H2O_kJ_mol": -107.45040375864632,
+      "ddE_kJ_mol": -31.935686814354725,
+      "sources": [
+        "v6_dd_revision_dft\\results\\r48_afm_host/OUTCAR",
+        "v6_dd_revision_dft\\results\\r48_afm_co2/OUTCAR",
+        "v6_dd_revision_dft\\results\\r48_afm_h2o/OUTCAR"
+      ]
+    }
+  },
+  "gas_references": {
+    "co2": {
+      "folder": "v6_top50_stage4_dft_results\\Gas_CO2",
+      "composition": {
+        "C": 1,
+        "O": 2
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.01",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "40",
+        "IBRION": "2",
+        "POTIM": "0.20",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE."
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "C": "PAW_PBE C 08Apr2002",
+        "O": "PAW_PBE O 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -22.97792765,
+      "E0_eV": -22.97792765,
+      "max_movable_force_eV_A": 0.005275,
+      "minimum_pair_A": 1.1766027817612823,
+      "largest_periodic_z_gap_A": 12.646794436477435,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 1,
+      "maximum_scf_iterations": 22,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "h2o": {
+      "folder": "v6_top50_stage4_dft_results\\Gas_H2O",
+      "composition": {
+        "H": 2,
+        "O": 1
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.01",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "40",
+        "IBRION": "2",
+        "POTIM": "0.20",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE."
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "H": "PAW_PBE H 15Jun2001",
+        "O": "PAW_PBE O 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -14.22816663,
+      "E0_eV": -14.22816663,
+      "max_movable_force_eV_A": 0.00323,
+      "minimum_pair_A": 0.9721278035371281,
+      "largest_periodic_z_gap_A": 14.40471581521738,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 1,
+      "maximum_scf_iterations": 22,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    }
+  },
+  "R47_PDOS_parent_comparison": {
+    "host": {
+      "maximum_input_parent_coordinate_difference_A": 5.551115123125783e-17,
+      "TOTEN_static_minus_relaxation_eV": -0.00466281999996454,
+      "relaxation_max_movable_force_eV_A": 0.022381386797962276,
+      "static_max_movable_force_eV_A": 0.11815321396390367
+    },
+    "co2": {
+      "maximum_input_parent_coordinate_difference_A": 4.527344774299757e-17,
+      "TOTEN_static_minus_relaxation_eV": 3.7099999872225453e-06,
+      "relaxation_max_movable_force_eV_A": 0.022814570322493472,
+      "static_max_movable_force_eV_A": 0.023105424601162387
+    },
+    "h2o": {
+      "maximum_input_parent_coordinate_difference_A": 4.527344774299757e-17,
+      "TOTEN_static_minus_relaxation_eV": -0.000473069999998188,
+      "relaxation_max_movable_force_eV_A": 0.027969975849113635,
+      "static_max_movable_force_eV_A": 0.029839668161693755
+    }
+  },
+  "R47_parent_relaxations": {
+    "host": {
+      "folder": "v6_option1_reviewer_validation\\wave1_results\\rank47_afm_host",
+      "composition": {
+        "Cr": 12,
+        "O": 18,
+        "N": 2,
+        "C": 2,
+        "H": 8
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 18*0.0 2*0.0 2*0.0 8*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "NFREE": "4",
+        "LORBIT": "11"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -290.56434753,
+      "E0_eV": -290.55724667,
+      "max_movable_force_eV_A": 0.022381386797962276,
+      "minimum_pair_A": 1.0184218849693616,
+      "largest_periodic_z_gap_A": 12.213168520602242,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 11,
+      "maximum_scf_iterations": 61,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "co2": {
+      "folder": "v6_option1_reviewer_validation\\wave1_results\\rank47_afm_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "N": 2,
+        "C": 3,
+        "H": 8
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 2*0.0 3*0.0 8*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "SMASS": "0.4",
+        "LORBIT": "11"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -314.91471426,
+      "E0_eV": -314.91471426,
+      "max_movable_force_eV_A": 0.022814570322493472,
+      "minimum_pair_A": 1.0180089921566526,
+      "largest_periodic_z_gap_A": 12.058765324259358,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 12,
+      "maximum_scf_iterations": 34,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "h2o": {
+      "folder": "v6_option1_reviewer_validation\\wave1_results\\rank47_afm_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 19,
+        "N": 2,
+        "C": 2,
+        "H": 10
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 19*0.0 2*0.0 2*0.0 10*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "LORBIT": "11"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -305.83648237,
+      "E0_eV": -305.83016972,
+      "max_movable_force_eV_A": 0.027969975849113635,
+      "minimum_pair_A": 0.9763489392828762,
+      "largest_periodic_z_gap_A": 12.39252741841021,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 13,
+      "maximum_scf_iterations": 120,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": [
+        {
+          "ionic_step": 1,
+          "iterations": 120,
+          "dE": 0.00015922,
+          "d_eps": -4.4282e-05,
+          "converged_by_residuals": false
+        }
+      ]
+    }
+  },
+  "migration_checks": {
+    "r48_afm_co2": {
+      "source_exists": true,
+      "maximum_restart_coordinate_difference_A": 0.0,
+      "cell_preserved": true,
+      "species_order_preserved": true,
+      "constraints_preserved": true,
+      "incar_changes": {
+        "KPAR": [
+          "1",
+          "2"
+        ],
+        "NCORE": [
+          "3",
+          "2"
+        ]
+      },
+      "kpoints_preserved": true
+    },
+    "r46_afm_co2": {
+      "source_exists": true,
+      "maximum_restart_coordinate_difference_A": 0.0,
+      "cell_preserved": true,
+      "species_order_preserved": true,
+      "constraints_preserved": true,
+      "incar_changes": {
+        "KPAR": [
+          "1",
+          "2"
+        ],
+        "NCORE": [
+          "3",
+          "2"
+        ]
+      },
+      "kpoints_preserved": true
+    },
+    "r46_afm_h2o": {
+      "source_exists": true,
+      "maximum_restart_coordinate_difference_A": 0.0,
+      "cell_preserved": true,
+      "species_order_preserved": true,
+      "constraints_preserved": true,
+      "incar_changes": {
+        "KPAR": [
+          "1",
+          "2"
+        ],
+        "NCORE": [
+          "3",
+          "2"
+        ]
+      },
+      "kpoints_preserved": true
+    }
+  },
+  "PAW_titles_consistent_across_species": true,
+  "PAW_titles_by_species": {
+    "N": [
+      "PAW_PBE N 08Apr2002"
+    ],
+    "C": [
+      "PAW_PBE C 08Apr2002"
+    ],
+    "H": [
+      "PAW_PBE H 15Jun2001"
+    ],
+    "O": [
+      "PAW_PBE O 08Apr2002"
+    ],
+    "Zn": [
+      "PAW_PBE Zn 06Sep2000"
+    ],
+    "Zr": [
+      "PAW_PBE Zr_sv 04Jan2005"
+    ],
+    "Cr": [
+      "PAW_PBE Cr_pv 02Aug2007"
+    ]
+  },
+  "PAW_provenance_limit": "Matching OUTCAR titles do not independently verify the full POTCAR bytes; migration checksum records are separate.",
+  "jobs": {
+    "gas_mod_eda": {
+      "folder": "v6_dd_revision_dft\\results\\gas_mod_eda",
+      "composition": {
+        "N": 2,
+        "C": 2,
+        "H": 8
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.02",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "80",
+        "IBRION": "2",
+        "POTIM": "0.15",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "LREAL": ".FALSE.",
+        "ISPIN": "1",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -64.28043379,
+      "E0_eV": -64.28043379,
+      "max_movable_force_eV_A": 0.019325297772608836,
+      "minimum_pair_A": 1.019390589122077,
+      "largest_periodic_z_gap_A": 11.27693710223772,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 58,
+      "maximum_scf_iterations": 27,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "gas_mod_dbn": {
+      "folder": "v6_dd_revision_dft\\results\\gas_mod_dbn",
+      "composition": {
+        "N": 2,
+        "C": 7,
+        "H": 12
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.02",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "80",
+        "IBRION": "2",
+        "POTIM": "0.15",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "LREAL": ".FALSE.",
+        "ISPIN": "1",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -124.41078589,
+      "E0_eV": -124.41078589,
+      "max_movable_force_eV_A": 0.01312586808557819,
+      "minimum_pair_A": 1.096115295064457,
+      "largest_periodic_z_gap_A": 10.562239937053903,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 24,
+      "maximum_scf_iterations": 27,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "gas_mod_pip": {
+      "folder": "v6_dd_revision_dft\\results\\gas_mod_pip",
+      "composition": {
+        "N": 2,
+        "C": 4,
+        "H": 10
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.02",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "80",
+        "IBRION": "2",
+        "POTIM": "0.15",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "LREAL": ".FALSE.",
+        "ISPIN": "1",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -89.4843868,
+      "E0_eV": -89.4843868,
+      "max_movable_force_eV_A": 0.017574171986184727,
+      "minimum_pair_A": 1.0221722733414635,
+      "largest_periodic_z_gap_A": 11.698515185605322,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 39,
+      "maximum_scf_iterations": 27,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "gas_mod_mea": {
+      "folder": "v6_dd_revision_dft\\results\\gas_mod_mea",
+      "composition": {
+        "O": 1,
+        "N": 1,
+        "C": 2,
+        "H": 7
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.02",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "80",
+        "IBRION": "2",
+        "POTIM": "0.15",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "LREAL": ".FALSE.",
+        "ISPIN": "1",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -58.93264914,
+      "E0_eV": -58.93264914,
+      "max_movable_force_eV_A": 0.018876432501932137,
+      "minimum_pair_A": 0.9831045075042933,
+      "largest_periodic_z_gap_A": 11.775625264376707,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 32,
+      "maximum_scf_iterations": 26,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "gas_mod_deta": {
+      "folder": "v6_dd_revision_dft\\results\\gas_mod_deta",
+      "composition": {
+        "N": 3,
+        "C": 4,
+        "H": 13
+      },
+      "cell": [
+        [
+          15.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          15.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          15.0
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "Gas_Reference_Stage4_PBE_D3",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.02",
+        "ISMEAR": "0",
+        "SIGMA": "0.01",
+        "ALGO": "Normal",
+        "NELM": "120",
+        "NSW": "80",
+        "IBRION": "2",
+        "POTIM": "0.15",
+        "ISIF": "2",
+        "IVDW": "12",
+        "NCORE": "2",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "LREAL": ".FALSE.",
+        "ISPIN": "1",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1 1 1",
+        "0 0 0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -109.12850927,
+      "E0_eV": -109.12850927,
+      "max_movable_force_eV_A": 0.016821762422528738,
+      "minimum_pair_A": 1.019156940027075,
+      "largest_periodic_z_gap_A": 8.559761268667268,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 54,
+      "maximum_scf_iterations": 27,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zno_host": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zno_host",
+      "composition": {
+        "Zn": 24,
+        "O": 24
+      },
+      "cell": [
+        [
+          9.749999999999998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.414,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          20.75277674973257
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "NELMDL": "-5",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Zn": "PAW_PBE Zn 06Sep2000",
+        "O": "PAW_PBE O 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -208.31877002,
+      "E0_eV": -208.31877002,
+      "max_movable_force_eV_A": 0.027888845261143387,
+      "minimum_pair_A": 1.8669140179930435,
+      "largest_periodic_z_gap_A": 16.939891266977327,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 16,
+      "maximum_scf_iterations": 34,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zno_co2": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zno_co2",
+      "composition": {
+        "Zn": 24,
+        "O": 26,
+        "C": 1
+      },
+      "cell": [
+        [
+          9.749999999999998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.414,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          20.75277674973257
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "NELMDL": "-5",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Zn": "PAW_PBE Zn 06Sep2000",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -232.29594733,
+      "E0_eV": -232.29594733,
+      "max_movable_force_eV_A": 0.02295117062373943,
+      "minimum_pair_A": 1.2637706068916867,
+      "largest_periodic_z_gap_A": 15.192565332524262,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 21,
+      "maximum_scf_iterations": 35,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zno_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zno_h2o",
+      "composition": {
+        "Zn": 24,
+        "O": 25,
+        "H": 2
+      },
+      "cell": [
+        [
+          9.749999999999998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.414,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          20.75277674973257
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "NELMDL": "-5",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "NFREE": "4",
+        "ISTART": "1",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Zn": "PAW_PBE Zn 06Sep2000",
+        "O": "PAW_PBE O 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -223.26084838,
+      "E0_eV": -223.26084838,
+      "max_movable_force_eV_A": 0.028292054467641617,
+      "minimum_pair_A": 0.9735049286549973,
+      "largest_periodic_z_gap_A": 14.475860614223903,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 20,
+      "maximum_scf_iterations": 39,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zro2_host": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zro2_host",
+      "composition": {
+        "O": 32,
+        "Zr": 16
+      },
+      "cell": [
+        [
+          12.618252176906278,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.192,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.70390489458046
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "NELMDL": "-5",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "O": "PAW_PBE O 08Apr2002",
+        "Zr": "PAW_PBE Zr_sv 04Jan2005"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -455.53625647,
+      "E0_eV": -455.53625647,
+      "max_movable_force_eV_A": 0.029593208984495075,
+      "minimum_pair_A": 2.0519927104400573,
+      "largest_periodic_z_gap_A": 17.05864364179131,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 10,
+      "maximum_scf_iterations": 25,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zro2_co2": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zro2_co2",
+      "composition": {
+        "O": 34,
+        "Zr": 16,
+        "C": 1
+      },
+      "cell": [
+        [
+          12.618252176906278,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.192,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.70390489458046
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "NELMDL": "-5",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "O": "PAW_PBE O 08Apr2002",
+        "Zr": "PAW_PBE Zr_sv 04Jan2005",
+        "C": "PAW_PBE C 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -479.27980846,
+      "E0_eV": -479.27980846,
+      "max_movable_force_eV_A": 0.02425287696336251,
+      "minimum_pair_A": 1.2116020443952304,
+      "largest_periodic_z_gap_A": 14.44268332294776,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 14,
+      "maximum_scf_iterations": 26,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_zro2_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\bare_zro2_h2o",
+      "composition": {
+        "O": 33,
+        "Zr": 16,
+        "H": 2
+      },
+      "cell": [
+        [
+          12.618252176906278,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.192,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.70390489458046
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "NELMDL": "-5",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "1",
+        "NCORE": "2",
+        "KPAR": "2",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "1  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "O": "PAW_PBE O 08Apr2002",
+        "Zr": "PAW_PBE Zr_sv 04Jan2005",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {},
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 1,
+      "TOTEN_eV": -470.42290536,
+      "E0_eV": -470.42290536,
+      "max_movable_force_eV_A": 0.028604629939924058,
+      "minimum_pair_A": 0.9767522896184693,
+      "largest_periodic_z_gap_A": 15.342621847297124,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 17,
+      "maximum_scf_iterations": 26,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r47_afm_pdos_host": {
+      "folder": "v6_dd_revision_dft\\results\\r47_afm_pdos_host",
+      "composition": {
+        "Cr": 12,
+        "O": 18,
+        "N": 2,
+        "C": 2,
+        "H": 8
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "IBRION": "-1",
+        "NSW": "0",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".TRUE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 18*0.0 2*0.0 2*0.0 8*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "LORBIT": "11",
+        "NEDOS": "2001",
+        "LAECHG": ".TRUE."
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -290.56901035,
+      "E0_eV": -290.56084603,
+      "max_movable_force_eV_A": 0.11815321396390367,
+      "minimum_pair_A": 1.0184218849693607,
+      "largest_periodic_z_gap_A": 12.213168520602217,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 1,
+      "maximum_scf_iterations": 176,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r47_afm_pdos_co2": {
+      "folder": "v6_dd_revision_dft\\results\\r47_afm_pdos_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "N": 2,
+        "C": 3,
+        "H": 8
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "IBRION": "-1",
+        "NSW": "0",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".TRUE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 2*0.0 3*0.0 8*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "SMASS": "0.4",
+        "LORBIT": "11",
+        "NEDOS": "2001",
+        "LAECHG": ".TRUE."
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -314.91471055,
+      "E0_eV": -314.91471055,
+      "max_movable_force_eV_A": 0.023105424601162387,
+      "minimum_pair_A": 1.0180089921566664,
+      "largest_periodic_z_gap_A": 12.058765324259344,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 1,
+      "maximum_scf_iterations": 34,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r47_afm_pdos_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\r47_afm_pdos_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 19,
+        "N": 2,
+        "C": 2,
+        "H": 10
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "IBRION": "-1",
+        "NSW": "0",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".TRUE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 19*0.0 2*0.0 2*0.0 10*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "LORBIT": "11",
+        "NEDOS": "2001",
+        "LAECHG": ".TRUE."
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -305.83695544,
+      "E0_eV": -305.83104446,
+      "max_movable_force_eV_A": 0.029839668161693755,
+      "minimum_pair_A": 0.9763489392828342,
+      "largest_periodic_z_gap_A": 12.392527418410182,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 1,
+      "maximum_scf_iterations": 62,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_cr2o3_afm_host": {
+      "folder": "v6_dd_revision_dft\\results\\bare_cr2o3_afm_host",
+      "composition": {
+        "Cr": 12,
+        "O": 18
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1",
+        "LDAUU": "3.5 0.0",
+        "LDAUJ": "0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 18*0.0",
+        "NELMDL": "-5",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "2",
+        "NFREE": "4",
+        "LORBIT": "11",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -225.19064685,
+      "E0_eV": -225.19064685,
+      "max_movable_force_eV_A": 0.01756633442127298,
+      "minimum_pair_A": 1.8192577909684815,
+      "largest_periodic_z_gap_A": 17.514397450908227,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 10,
+      "maximum_scf_iterations": 32,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_cr2o3_afm_co2": {
+      "folder": "v6_dd_revision_dft\\results\\bare_cr2o3_afm_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "C": 1
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1",
+        "LDAUU": "3.5 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 1*0.0",
+        "NELMDL": "-5",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "2",
+        "SMASS": "0.4",
+        "LORBIT": "11",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -249.3121417,
+      "E0_eV": -249.3121417,
+      "max_movable_force_eV_A": 0.02683627714493946,
+      "minimum_pair_A": 1.2628970054969908,
+      "largest_periodic_z_gap_A": 15.918588407172983,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 11,
+      "maximum_scf_iterations": 28,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "bare_cr2o3_afm_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\bare_cr2o3_afm_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 19,
+        "H": 2
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "80",
+        "POTIM": "0.20",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.1",
+        "BMIX": "0.0001",
+        "NELM": "200",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1",
+        "LDAUU": "3.5 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 19*0.0 2*0.0",
+        "NELMDL": "-5",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "2",
+        "LORBIT": "11",
+        "DIPOL": "0.5 0.5 0.5"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -240.42728185,
+      "E0_eV": -240.42728185,
+      "max_movable_force_eV_A": 0.028710422253948133,
+      "minimum_pair_A": 0.9760198014974835,
+      "largest_periodic_z_gap_A": 15.582760916634655,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 13,
+      "maximum_scf_iterations": 32,
+      "NELM": 200,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r36_afm_host": {
+      "folder": "v6_dd_revision_dft\\results\\r36_afm_host",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "C": 3,
+        "N": 1,
+        "H": 7
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.0001",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 3*0.0 1*0.0 7*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "LORBIT": "11",
+        "KPAR": "2"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -300.77057413,
+      "E0_eV": -300.77057413,
+      "max_movable_force_eV_A": 0.020730194258617066,
+      "minimum_pair_A": 0.9813453562924633,
+      "largest_periodic_z_gap_A": 12.08752169892454,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 6,
+      "maximum_scf_iterations": 35,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r36_afm_co2": {
+      "folder": "v6_dd_revision_dft\\results\\r36_afm_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 22,
+        "C": 4,
+        "N": 1,
+        "H": 7
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.0001",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 22*0.0 4*0.0 1*0.0 7*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "NFREE": "4",
+        "LORBIT": "11",
+        "KPAR": "2"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -324.72522154,
+      "E0_eV": -324.72522154,
+      "max_movable_force_eV_A": 0.028264779461372062,
+      "minimum_pair_A": 0.9804374354074009,
+      "largest_periodic_z_gap_A": 11.946277635829883,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 9,
+      "maximum_scf_iterations": 41,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r36_afm_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\r36_afm_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 21,
+        "C": 3,
+        "N": 1,
+        "H": 9
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.0001",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 21*0.0 3*0.0 1*0.0 9*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "LORBIT": "11",
+        "KPAR": "2"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -315.59467886,
+      "E0_eV": -315.59467886,
+      "max_movable_force_eV_A": 0.025220865508542724,
+      "minimum_pair_A": 0.9741694700846728,
+      "largest_periodic_z_gap_A": 11.925005011439232,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 6,
+      "maximum_scf_iterations": 36,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r48_afm_host": {
+      "folder": "v6_dd_revision_dft\\results\\r48_afm_host",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "N": 1,
+        "C": 8,
+        "H": 11
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "3",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 1*0.0 8*0.0 11*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "LORBIT": "11",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -360.85718026,
+      "E0_eV": -360.85718026,
+      "max_movable_force_eV_A": 0.029566799032022386,
+      "minimum_pair_A": 0.9801297574260964,
+      "largest_periodic_z_gap_A": 7.0593253830949,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 6,
+      "maximum_scf_iterations": 40,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r48_afm_co2": {
+      "folder": "v6_dd_revision_dft\\results\\r48_afm_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 22,
+        "N": 1,
+        "C": 9,
+        "H": 11
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 22*0.0 1*0.0 9*0.0 11*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "LORBIT": "11",
+        "KPAR": "2"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -385.27974342,
+      "E0_eV": -385.27974342,
+      "max_movable_force_eV_A": 0.021238656007384272,
+      "minimum_pair_A": 0.979359725905128,
+      "largest_periodic_z_gap_A": 6.913579498864765,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 10,
+      "maximum_scf_iterations": 43,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r48_afm_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\r48_afm_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 21,
+        "N": 1,
+        "C": 8,
+        "H": 13
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_Cr2O3-a(0001)_t30",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "3",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 21*0.0 1*0.0 8*0.0 13*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "NFREE": "4",
+        "LORBIT": "11",
+        "KPAR": "1"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "N": 0.0,
+        "C": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -376.19899222,
+      "E0_eV": -376.19899222,
+      "max_movable_force_eV_A": 0.023359461487799757,
+      "minimum_pair_A": 0.9773062252240223,
+      "largest_periodic_z_gap_A": 7.296797399409614,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 7,
+      "maximum_scf_iterations": 38,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r46_afm_host": {
+      "folder": "v6_dd_revision_dft\\results\\r46_afm_host",
+      "composition": {
+        "Cr": 12,
+        "O": 20,
+        "C": 5,
+        "N": 1,
+        "H": 13
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "3",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 20*0.0 5*0.0 1*0.0 13*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "1",
+        "LORBIT": "11",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -340.6608693,
+      "E0_eV": -340.6608693,
+      "max_movable_force_eV_A": 0.02893582431865386,
+      "minimum_pair_A": 0.9728049553174041,
+      "largest_periodic_z_gap_A": 9.74718174583073,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 20,
+      "maximum_scf_iterations": 35,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r46_afm_co2": {
+      "folder": "v6_dd_revision_dft\\results\\r46_afm_co2",
+      "composition": {
+        "Cr": 12,
+        "O": 22,
+        "C": 6,
+        "N": 1,
+        "H": 13
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 22*0.0 6*0.0 1*0.0 13*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "2",
+        "NFREE": "4",
+        "LORBIT": "11",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -364.92205034,
+      "E0_eV": -364.92205034,
+      "max_movable_force_eV_A": 0.02531953350676114,
+      "minimum_pair_A": 0.9728107982916039,
+      "largest_periodic_z_gap_A": 9.802960251768717,
+      "maximum_fixed_coordinate_drift_A": 0.0,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 14,
+      "maximum_scf_iterations": 36,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    },
+    "r46_afm_h2o": {
+      "folder": "v6_dd_revision_dft\\results\\r46_afm_h2o",
+      "composition": {
+        "Cr": 12,
+        "O": 21,
+        "C": 5,
+        "N": 1,
+        "H": 15
+      },
+      "cell": [
+        [
+          7.437000000000001,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          -7.436999999999999,
+          4.2937539519632475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          21.02264
+        ]
+      ],
+      "incar": {
+        "SYSTEM": "v5_full_relax_TiO2-r(110)_t24",
+        "PREC": "Accurate",
+        "ENCUT": "500",
+        "EDIFF": "1E-06",
+        "EDIFFG": "-0.03",
+        "IBRION": "1",
+        "NSW": "60",
+        "POTIM": "0.15",
+        "ISMEAR": "0",
+        "SIGMA": "0.05",
+        "IVDW": "12",
+        "LDIPOL": ".TRUE.",
+        "IDIPOL": "3",
+        "LREAL": "Auto",
+        "ALGO": "Normal",
+        "AMIX": "0.05",
+        "BMIX": "0.2",
+        "NELM": "120",
+        "LWAVE": ".FALSE.",
+        "LCHARG": ".FALSE.",
+        "ISYM": "0",
+        "ISPIN": "2",
+        "NCORE": "2",
+        "MAGMOM": "-3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 -3.0 3.0 3.0 -3.0 21*0.0 5*0.0 1*0.0 15*0.0",
+        "NELMDL": "-8",
+        "AMIX_MAG": "0.4",
+        "BMIX_MAG": "0.0001",
+        "KPAR": "2",
+        "LORBIT": "11",
+        "LDAU": ".TRUE.",
+        "LDAUTYPE": "2",
+        "LDAUL": "2 -1 -1 -1 -1",
+        "LDAUU": "3.5 0.0 0.0 0.0 0.0",
+        "LDAUJ": "0.0 0.0 0.0 0.0 0.0",
+        "LMAXMIX": "4"
+      },
+      "kpoint_definition": [
+        "0",
+        "GAMMA",
+        "2  2  1",
+        "0  0  0"
+      ],
+      "PAW_titles_from_OUTCAR": {
+        "Cr": "PAW_PBE Cr_pv 02Aug2007",
+        "O": "PAW_PBE O 08Apr2002",
+        "C": "PAW_PBE C 08Apr2002",
+        "N": "PAW_PBE N 08Apr2002",
+        "H": "PAW_PBE H 15Jun2001"
+      },
+      "U_from_OUTCAR_eV": {
+        "Cr": 3.5,
+        "O": 0.0,
+        "C": 0.0,
+        "N": 0.0,
+        "H": 0.0
+      },
+      "ENCUT_from_OUTCAR_eV": 500.0,
+      "ISPIN_from_OUTCAR": 2,
+      "TOTEN_eV": -355.91804587,
+      "E0_eV": -355.91804587,
+      "max_movable_force_eV_A": 0.02950667765099961,
+      "minimum_pair_A": 0.9732656286652255,
+      "largest_periodic_z_gap_A": 10.090388762475026,
+      "maximum_fixed_coordinate_drift_A": 4.527344774299757e-17,
+      "cell_change_A": 0.0,
+      "constraints_preserved": true,
+      "all_saved_ionic_steps": 18,
+      "maximum_scf_iterations": 36,
+      "NELM": 120,
+      "steps_not_meeting_EDIFF": []
+    }
+  },
+  "assessment": {
+    "conclusion": "All 26 revision jobs pass numerical completion/convergence checks. Scientific validation remains conditional.",
+    "R47": "Host and water retain approximately 2 muB net moments already present in the parent relaxations. This is not evidence of a new spin flip and does not establish the magnetic ground state. The host static force exceeds the relaxation threshold at the identical geometry; resolve force reproducibility before treating that static electronic state as a validated minimum.",
+    "AFM_thermochemistry": "The 26-job manifest contains no vibrational jobs. Matched vibrations on the revised geometries and magnetic states are needed before replacing the FM-baseline free-energy ranking.",
+    "baseline_scope": "This review does not recertify the earlier 456-job baseline. Its documented U=0 and host-reference exceptions and remaining vibrational warnings still apply.",
+    "numerical_sensitivity_scope": "Matching settings and converged SCF/forces do not prove convergence with cutoff, k-mesh, slab thickness, lateral size, or vacuum for every revised structure. R48 retains about 6.91-7.30 A of vacuum; the earlier +6 A test concerns the baseline spin solution.",
+    "archival_scope": "Local PDOS/Bader summaries and logs are verified. CHGCAR, AECCAR, and full POTCAR bytes are not present in these local result folders, limiting independent local reproduction of Bader partitioning and potential checksums.",
+    "manuscript_scope": "The manuscript revision provenance still lists R46 as pending. The completed R46 triplet is verified here without modifying the manuscript or canonical baseline rankings."
+  }
+}

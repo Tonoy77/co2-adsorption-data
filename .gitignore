@@ -21,6 +21,14 @@ ACF.dat
 DYNMAT
 *.lobster
 lobsterout
+lobsterin
+lobster.out
+vasp.out
+bader.log
+AVF.dat
+BCF.dat
+DONE.ok
+LOBSTER.ok
 POTCAR*
 WAVECAR*
 CHGCAR*

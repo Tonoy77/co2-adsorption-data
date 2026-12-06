@@ -50,7 +50,8 @@ def main():
     for entry in manifest["archives"]:
         archive = args.archive_dir / entry["filename"]
         if args.download and not archive.exists():
-            url = f"{BASE_URL}/{manifest['release']}/{archive.name}"
+            rel = entry.get("release", manifest["release"])
+            url = f"{BASE_URL}/{rel}/{archive.name}"
             temporary = archive.with_suffix(".part")
             with urlopen(url, timeout=60) as response, temporary.open("wb") as out:
                 shutil.copyfileobj(response, out)

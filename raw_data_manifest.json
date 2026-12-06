@@ -29954,6 +29954,1264 @@
           "sha256": "1d169cdd59b9d65fc64a3e6f3dbea02f935eae94b4e857a59d5830942921c7d6"
         }
       ]
+    },
+    {
+      "filename": "critical-revision-20261206-01.zip",
+      "release": "v2.0.0",
+      "bytes": 15976909,
+      "sha256": "d1b8990a1bed72e83d7ff98300fc4a9beb45ec8f71215bfa033b20b5856e5e98",
+      "files": [
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/COHPCAR.lobster",
+          "bytes": 21317,
+          "sha256": "a43153cc6b753ee55133c9596cbdf123f182c1362ba57ed97376db5266ddeeb4"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/CONTCAR",
+          "bytes": 634,
+          "sha256": "322154b21d19ffaecd2afc90824721e65cad0dc2b758263be96e5d7b439feeb9"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/COOPCAR.lobster",
+          "bytes": 21317,
+          "sha256": "a0ef2c619da3c93853d3386446388399c206227f0d59290649a5982ecd47f51c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/ICOHPLIST.lobster",
+          "bytes": 279,
+          "sha256": "40c5679eac0c392d382926e8a6f16db38f7ab4713b6bc9326015a489210ffa02"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/ICOOPLIST.lobster",
+          "bytes": 279,
+          "sha256": "ddf1afc5e2858e686362d51580b3bccbb78bc3de7bab45bc7f89321560c78eaa"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/INCAR",
+          "bytes": 298,
+          "sha256": "a2b697f81bb70b4985dfffb21eb181ae204d4f15fc9817dca8352f1a113ad6d3"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/KPOINTS",
+          "bytes": 52,
+          "sha256": "1cbe2e2ff4141a4444be31ee7e528e229f1325a16072ff8ac41f01519f36bb08"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/OSZICAR",
+          "bytes": 2320,
+          "sha256": "8f8709747b35b1270e98446f4eb55454151c7147cde8144422a422506bbf1d1c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/OUTCAR",
+          "bytes": 78335,
+          "sha256": "e90f53ed9023db9112eb39df3bd693a46d9aae9578ae15e20f12a3c6996038eb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/POSCAR",
+          "bytes": 634,
+          "sha256": "322154b21d19ffaecd2afc90824721e65cad0dc2b758263be96e5d7b439feeb9"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/lobster.out",
+          "bytes": 3996,
+          "sha256": "3f56bf65e2762d637567f7defac5feecbac436da96fd5aecb763fbac07da0bcf"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/lobsterin",
+          "bytes": 155,
+          "sha256": "32068d73c458abd9e878a205c6e45a2bba4ac73eeab01f272ceb25c8c9b3b31a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/lobsterout",
+          "bytes": 2236,
+          "sha256": "66dea0693fd4ac4502fff01aed13ecc28b50571e66bab39bc10af1f3d2e5c862"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/gas_co2_lobster/vasp.out",
+          "bytes": 2878,
+          "sha256": "c1ac1ce31aa700a298a5a3991ff6a82e84f7971d96b18116f37b9b4a3f94777c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/CONTCAR",
+          "bytes": 6334,
+          "sha256": "10b8353ceac224b13d5c99538daf655973dd545afdd2eed517f3d9e9aed771c2"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/INCAR",
+          "bytes": 312,
+          "sha256": "81e8f8a417316bc2ae2b6418e41bc04da3b6166cc22f7a8bc2dcf717482f4d7a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/KPOINTS",
+          "bytes": 64,
+          "sha256": "6ad11b399064aac49609594a9c95d86e2d817a6a8934872502fcf81f26789091"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/OSZICAR",
+          "bytes": 65092,
+          "sha256": "8bad22ac9572d4d18ba430c3ff24fba579200b5ff8e802850db0c24af85f2163"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/OUTCAR",
+          "bytes": 5365084,
+          "sha256": "b3864d2d9a404f799ae7da834729d61d04854f72d680d291e5da08d29189c0a1"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/POSCAR",
+          "bytes": 3687,
+          "sha256": "f5d3dec52c6cab166d02c83cc06e0e002a30b1c3d91e14f5e835a2ebdf305049"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_relax/vasp.out",
+          "bytes": 84227,
+          "sha256": "6f8d131df191c24095da6e291bfabbb09a6d0ffa7972ec07d4d48d65d2876cfb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/CONTCAR",
+          "bytes": 6334,
+          "sha256": "7f4e721b930d6fef5be6259ed678b1886252d24fb624e1c5368cd65c1a9823cf"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/INCAR",
+          "bytes": 319,
+          "sha256": "503458e428f2ca4cfb4e074a92bd695d43d7857ff869184dc387c5adf849d6c0"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/KPOINTS",
+          "bytes": 64,
+          "sha256": "6ad11b399064aac49609594a9c95d86e2d817a6a8934872502fcf81f26789091"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/OSZICAR",
+          "bytes": 47908,
+          "sha256": "ec6c6e70340868b92d58c6d4b1d07e04039ecd2da3e221d3556dc747851084bb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/OUTCAR",
+          "bytes": 2860364,
+          "sha256": "eff135a557ad1fdfba9851dc201111e90dcb71fd0818f82da0fa3f3036ccf927"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/POSCAR",
+          "bytes": 3668,
+          "sha256": "a5fcf2572f0b64158f77bd0e4dc9b627bd0a9f5fa6550a52032c01d1b836aaa8"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r03_h2o_escape_vib/vasp.out",
+          "bytes": 53586,
+          "sha256": "c4e6884b21410fbee7567d9f4ad8f17c78a610e9737aacebc16b5208c3a25437"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/COHPCAR.lobster",
+          "bytes": 766171,
+          "sha256": "21fd2c7ddb603dbb6f354bf152cf22677b06779b371c63cc9a8090f804c549c2"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/CONTCAR",
+          "bytes": 8042,
+          "sha256": "97ff5e213908c84812fea484696ed1474b71ade7ae3a47cec6130e5a3d6b336b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/COOPCAR.lobster",
+          "bytes": 766171,
+          "sha256": "073f7ea988f0bbfdf78252e8e9477b23930ad5dcd3f9610c9f63c74142a90885"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/ICOHPLIST.lobster",
+          "bytes": 8889,
+          "sha256": "160e848ad7bcbbb702e72d4decc1a45b7fcb480c521927d991ce7719f5d38e86"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/ICOOPLIST.lobster",
+          "bytes": 8889,
+          "sha256": "4e561c944682298186210fa270e454c011373da83b6280bb536d48eaaaa58db6"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "ae491be8913191334519e9f9b45816c27307ddf0a7eed7c4dc40e6b30ce88224"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/OSZICAR",
+          "bytes": 3064,
+          "sha256": "65916008b09ed8d4398513ace29a0840e44e91f66d39cc328d0e22a4c17c701b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/OUTCAR",
+          "bytes": 179214,
+          "sha256": "125c499cb6fdd1100818cf093aea1ec2c5b16e609a1d9ee75b0294654d84bb42"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/POSCAR",
+          "bytes": 8042,
+          "sha256": "600cb70f197ce576600feff0a0b6faa0a661c252b1267d4af86064e7347bef79"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/lobster.out",
+          "bytes": 4146,
+          "sha256": "3a5984d1a782de8b790dcc5762539a2d3a60c4e5dfa6701eaaa4beb9d09c7061"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "a462832f8e424e646db1de7805148f5fbbc07733ca39b2259384dbf8bbe2581f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/lobsterout",
+          "bytes": 2386,
+          "sha256": "eee5d95fc8c005a9ec2222049fa5a4fe33d39b8c61f12767401618158c2d01c4"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_co2_lobster/vasp.out",
+          "bytes": 4507,
+          "sha256": "3b5cbe7fd2ec9e22daa1368044b0d232054f6754938e9dd7034b0370aac1375d"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/COHPCAR.lobster",
+          "bytes": 784342,
+          "sha256": "f53df4ecf9cbcdc79527091addb9bf5ab6be8436004576634894a65f00f1f50e"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/CONTCAR",
+          "bytes": 8042,
+          "sha256": "c7528acf404a444e85f4f26d775a1bda8e80b800f2d96a2b28815b4c441807f5"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/COOPCAR.lobster",
+          "bytes": 784342,
+          "sha256": "393a5ac640d0e4ba8fa10ce33aa6c4d5e16f8726b626f2a77607b8ba6890bdc1"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/ICOHPLIST.lobster",
+          "bytes": 9099,
+          "sha256": "673895da7699a5e7ca04d3d3162e7c95b9db10e0cc728d4baef941db3db6ab8d"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/ICOOPLIST.lobster",
+          "bytes": 9099,
+          "sha256": "2ca2be68e8b9d1811260de971cd67933ac166b6e4f4bb02bbd3d322e6b90cd5f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "9710a867a73fb27d7b455a4fac9dc1e4f3384580f4cdf64028be4affaa62b3a2"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/OSZICAR",
+          "bytes": 3157,
+          "sha256": "b7d25a8b3e1dd8fc3b78c7506aab1ed58230f4dc1a9ef4ab5da4d3a21530c22a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/OUTCAR",
+          "bytes": 181410,
+          "sha256": "2611780c7319c2ef4f85e11cb195ef6363d9dcad33f8c9f5511856544eaccbe1"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/POSCAR",
+          "bytes": 8042,
+          "sha256": "e65668fdebdf8990753339596a27888d2b6cea8a19e303717a5c792d89a85e92"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/lobster.out",
+          "bytes": 4147,
+          "sha256": "bca75245e00338c1ddf3018b51e2132dcd3eba0a8247c9d073525a51bac97ef1"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "bcbb4f37bc50898e4ab71c0d28457fc5997b6259c5b15422a83ffc1f1cc6cb1c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/lobsterout",
+          "bytes": 2387,
+          "sha256": "4aeed50594db8a5fad7e6ffa88bbcecff17c9e703825ec6ce8a4cf36ab7cb1fc"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r12_h2o_lobster/vasp.out",
+          "bytes": 4600,
+          "sha256": "c76847a4c994ef4327dcfb9cf0d67bc822ff4641a90cad80130e6f46b9649e33"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/CONTCAR",
+          "bytes": 8164,
+          "sha256": "de64d22550d1e153116d08b28587499ebd1441be127deb2a2041c9c6b4d4e8ea"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/INCAR",
+          "bytes": 312,
+          "sha256": "699416904387270752023409352a95ad3c76a9366f6aa83df43eef4704950bc7"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/OSZICAR",
+          "bytes": 6368,
+          "sha256": "5b5e1a239839d5faced61ceab5b4b76fced0d66ae6b20c20eab8d6259fca82de"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/OUTCAR",
+          "bytes": 429084,
+          "sha256": "514a19cd165799e1c47aad2fa7c698bf7a1fa8d90f1a8a39a8b7c4111204500f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/POSCAR",
+          "bytes": 4707,
+          "sha256": "dfa71cf22630773537fffce3027a08b12801219be9a466762244e6f280e213a4"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_relax/vasp.out",
+          "bytes": 8218,
+          "sha256": "64a16d31c08079f1ea4452eb4866d69858730832724cb7370f349d8cd7f4e0c1"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/CONTCAR",
+          "bytes": 8164,
+          "sha256": "331486fc0e0fd468a6f00f239562b65c96ad42925ea00924d0da9b6519c70b97"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/DYNMAT",
+          "bytes": 59439,
+          "sha256": "693fd8555f45731264b9a833ee024c519f7510b5a276963e3a7a2e259168af88"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/INCAR",
+          "bytes": 319,
+          "sha256": "189d7d87bd46944533cff306ab420c02cc03ff6fd84a7df922ad90d324b6dfe5"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/OSZICAR",
+          "bytes": 61858,
+          "sha256": "686d01a90d2dc6996e7583a50a96337c99d135cdd0b0295cceea3ee295862def"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/OUTCAR",
+          "bytes": 2986841,
+          "sha256": "4f90a30c7122093bd769e5b77d2ba8c71b4a4de8f2ecb6d312863fb903a65d02"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/POSCAR",
+          "bytes": 4685,
+          "sha256": "a218af4d854a0729cac7db2e62ea8e7ac8aa899adbf32b3c6b6bdc6ed5452c63"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r13_co2_escape_vib/vasp.out",
+          "bytes": 67536,
+          "sha256": "d976e01c64354169e223dbe68920a93596ab255355c952969a62b54d51008023"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/CONTCAR",
+          "bytes": 8774,
+          "sha256": "54d8c9d77d449afd91d13b2b4167cdb368b02a01cabcbf0c453e9afa3138b28c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/INCAR",
+          "bytes": 312,
+          "sha256": "5a6fd4324515d54b655b472343aeadcc07f44987f8194900547d4dcfafd0caca"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/OSZICAR",
+          "bytes": 7392,
+          "sha256": "f572bc0aca5a1d5dbc067b84025ebb0a548c4ee5a5f48d49408b1ccd48e23bcb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/OUTCAR",
+          "bytes": 536656,
+          "sha256": "95c482d2fa9dd49d08c10ab89dfb3e0de0d23352cabeefac178b4ad46a10e2dc"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/POSCAR",
+          "bytes": 5047,
+          "sha256": "3ce73f800704aa79256e88adc8079529b10c2938a58ae0c43d23871693016cbb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_relax/vasp.out",
+          "bytes": 9687,
+          "sha256": "b0a8e523ef55914b14f1ff15f45f2662dbd3097b71e42c8e06f56f097a5a66b5"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/CONTCAR",
+          "bytes": 8774,
+          "sha256": "2d9f6fa4406f7000424fac9b6fc99332dd2d04097cdfc2ffd75d5cb86916b314"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/DYNMAT",
+          "bytes": 234621,
+          "sha256": "595093e9b6ab244558b332cd9df27d620085864e1bbe9e56d84efdf9649bf652"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/INCAR",
+          "bytes": 319,
+          "sha256": "db1cf6719524a45e66e983142d881f5c229626dd7478425f4c52a362c1f735ab"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/OSZICAR",
+          "bytes": 184573,
+          "sha256": "46effa59a3ae32ad8e8423e9cc52615cd08a6e482a8586496a9bb4d43fcc751a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/OUTCAR",
+          "bytes": 9877052,
+          "sha256": "ebc2b6a87a7add5f354476a54a5c5e51b6cbb2ca4bb0b6b489a60f3bc4ade879"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/POSCAR",
+          "bytes": 5025,
+          "sha256": "5a50753ab3d6ab2211298d3bf9a07a06819c4edb49d255b794c2bce7d5c73bfc"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r14_co2_escape_vib/vasp.out",
+          "bytes": 203715,
+          "sha256": "8ae66d2b65a714ea84646966df9b1065b30dad0b7c2ee7a6923a028667c8ac48"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/COHPCAR.lobster",
+          "bytes": 632909,
+          "sha256": "4a3cffe76f078e16fe9fba6495df7973377b193da425371942ee5c61e8f53d88"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/CONTCAR",
+          "bytes": 8530,
+          "sha256": "0f2f8b9736971a2c06bf0236e088350600fe431b36d8897af865264c4e3fd082"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/COOPCAR.lobster",
+          "bytes": 632909,
+          "sha256": "f9e7c2931c4b1adeadd3e5d701ab85b6014eabddb45481632f56e1ae94a54bdf"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/ICOHPLIST.lobster",
+          "bytes": 7349,
+          "sha256": "cbc009572f3d7daed2097da946511ccf7e9e71c5c62ec486180f329b4bb138ca"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/ICOOPLIST.lobster",
+          "bytes": 7349,
+          "sha256": "75cc09806fe0a0a7f8fd6e52aca8ca5b2f0d8403114bf41186b9699bcd28db3f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "996b9f0920acd7aadcf0ba6e2867fe59261d8b048cbe91b98a8cca68fc6e9b1f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "4fc3e23404c325bd2f065a861cea0b2348e00582d0dea7d1654df48b39868826"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/OSZICAR",
+          "bytes": 3529,
+          "sha256": "b768497f96d442ca2276710e736d4cfacb04bdb7ca36d82dda431bf3674571b5"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/OUTCAR",
+          "bytes": 212698,
+          "sha256": "a405c2547dde58201612d937d8c630e31f4b3d043aac25b257652d6098346343"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/POSCAR",
+          "bytes": 8530,
+          "sha256": "b66db0bbe2b1cad7e6a44115d478e578a2326f0c19805a2655e63a82af8bace8"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/lobster.out",
+          "bytes": 4122,
+          "sha256": "d743cf9fa7b813ddbac0bd18fc85ab0446e9ed8a6b8ec08305124c15d63ffe38"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "58d8f7323b0c9a21be73e19ba632130c94f987e58c32b09d9635d7e36b1e40f7"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/lobsterout",
+          "bytes": 2362,
+          "sha256": "50e39519e2119e25fe80439c431eccc94185f72da506fdb3d7434768d5e530b5"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r23_h2o_lobster/vasp.out",
+          "bytes": 4972,
+          "sha256": "ee0cce7df703c464c987191ba2a5a17ee62f923c5420768c29e7d0883833b540"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/COHPCAR.lobster",
+          "bytes": 614744,
+          "sha256": "3a6154572106cdcb6b6eeedce3ebcb57cce30f0950fcc6a767c60f3ac65c944f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/CONTCAR",
+          "bytes": 9140,
+          "sha256": "24d03711662f29203bb69dd0b7967f0663ac1f34d2942ba20b7f9bcaf58c0e10"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/COOPCAR.lobster",
+          "bytes": 614744,
+          "sha256": "78521e7279a28c80ea65fc024cee59b4f6cd19c79acf4bb0d6ef6de20216b09b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/ICOHPLIST.lobster",
+          "bytes": 7139,
+          "sha256": "7cab9b4afa396d573d482035617df177bde8e8d618f88d454682f5629328ebd3"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/ICOOPLIST.lobster",
+          "bytes": 7139,
+          "sha256": "6c98adb26c4085c8c0b424958f9dd85eff0e671fd43484b6b01a91440f9b357f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "ee3d0f22a020aeeb87249c5c6199e5a2af82f2467d53ac87a1d6945cba9ba35a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "4fc3e23404c325bd2f065a861cea0b2348e00582d0dea7d1654df48b39868826"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/OSZICAR",
+          "bytes": 3436,
+          "sha256": "6a195293915e27813616fc23ef9c108ea8239a25daf6ef46b875cb46a7a8ac96"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/OUTCAR",
+          "bytes": 214444,
+          "sha256": "4e876c5f823c97e7b4585717b82636cfad668c842ae31489c427537279599507"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/POSCAR",
+          "bytes": 9140,
+          "sha256": "21bd6be56e4e41742417065b9e9101813cc6d4432368bfed6d0c1673357c4f7b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/lobster.out",
+          "bytes": 4122,
+          "sha256": "c185fc0aeddd4d729262f17061617ddef5bf8b885923581c48b41b26a234d737"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "5b328cb586684fee0b686b67db044b471891a467d7b35ef384bfbae47adb9c32"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/lobsterout",
+          "bytes": 2362,
+          "sha256": "e09c1d86f869959beb147953c9449236faf8d4f1ddae10d1c158f2ec3c99432b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r29_h2o_lobster/vasp.out",
+          "bytes": 4879,
+          "sha256": "7e4e174fad04dfab5f9b1d602a032ef6b90328ca05b43bd87f39d0289ea4c8da"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/CONTCAR",
+          "bytes": 7920,
+          "sha256": "d9290d8fd66c6460171cdcf55fad6e58e23ed0d0968b364850343caa740beba6"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/INCAR",
+          "bytes": 312,
+          "sha256": "ab47211039fd73de14657d7e50e94b4bb4e42223f246e35f39f96d180eabeb6d"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/OSZICAR",
+          "bytes": 6461,
+          "sha256": "0c9ee357b0411136c8742366fb62232d70aee8f36977354110080a5353ac1769"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/OUTCAR",
+          "bytes": 425507,
+          "sha256": "3595b12f5079a0fe1fb235bdd3104671ef2b81bf3c570268a4eaf86636a9a1e0"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/POSCAR",
+          "bytes": 4571,
+          "sha256": "e0e791ff11dcf126180f163e401a71e20a4e0ada66cf17efc39035f508046451"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_relax/vasp.out",
+          "bytes": 8410,
+          "sha256": "5cb37b1210412cacfd1254600ee327965537e5bc9ea7ceb0ae622a859db47fd8"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/CONTCAR",
+          "bytes": 7920,
+          "sha256": "f0c07b168b463e1736f57a79c80d0cce1a1b5b0c53bf8e2f4f50fd5b85ff581c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/INCAR",
+          "bytes": 319,
+          "sha256": "b0c7c3447629dc3d3b3e28fecc090faa0222d828f5af907332d5f9a5534e3b38"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/OSZICAR",
+          "bytes": 60556,
+          "sha256": "3cb3ba320922e2be97a8a9eea6e53b0166de9d638cdc388fc4059b167517539c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/OUTCAR",
+          "bytes": 2915853,
+          "sha256": "bc4acf77a2fdc098912bc4e64aa4a0ceca6951fe9cfe24689179b4af85ea0461"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/POSCAR",
+          "bytes": 4549,
+          "sha256": "9ea566349c6e5afa5cb7337eaf8a095bef0b7bce3097192039aeb10ddcc76894"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escape_vib/vasp.out",
+          "bytes": 66258,
+          "sha256": "468c67c53bd825e2b1619b228cfcf88ad1f2a4b3286def49fc97fd38581f50eb"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/COHPCAR.lobster",
+          "bytes": 766172,
+          "sha256": "a92e9e896e254b1b90e6a2c5cc1a82d3a1dec1a1fa88985ddcfd0370208d262e"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/CONTCAR",
+          "bytes": 7920,
+          "sha256": "c9b0621c9769ae40ab404a41efc7e8cc25e30017f209480e7e8006c8abce590a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/COOPCAR.lobster",
+          "bytes": 766172,
+          "sha256": "785f4502131098e4f56a6d0d6709f4c4ca14691e467c940873815a94a1c4f6cf"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/ICOHPLIST.lobster",
+          "bytes": 8889,
+          "sha256": "ef4175d93fe53ab5c2360309adc41e78fa8b604e6f4403252d538f4dc57713a2"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/ICOOPLIST.lobster",
+          "bytes": 8889,
+          "sha256": "9414f593ed13243a925e0e1b3c9ee7ab0d8789d990ec982d7f88a9fee4068894"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/INCAR",
+          "bytes": 347,
+          "sha256": "bb003ec793c80b2880b28aaf6b0e0f696bb837a91edaa00898cdcec0726c100a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/OSZICAR",
+          "bytes": 3064,
+          "sha256": "a30ee6703fb52942e82d2f085618e38a526f44ebbf31508700ee150b5741372f"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/OUTCAR",
+          "bytes": 178710,
+          "sha256": "9f2c94bc3f7324c1bc2e9e25317d00c25711ef911ddb85421c273632567ca18b"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/POSCAR",
+          "bytes": 7920,
+          "sha256": "d9290d8fd66c6460171cdcf55fad6e58e23ed0d0968b364850343caa740beba6"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/lobster.out",
+          "bytes": 4147,
+          "sha256": "98f71bfdd78ef6ad6befad53d9426000479f21af60e106a83fc8d973430a2062"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/lobsterin",
+          "bytes": 430,
+          "sha256": "c5ec8de8b5e2130cb1c53ff1c1839fd7f64d830da96ffccebb8d96501a6790b0"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/lobsterout",
+          "bytes": 2387,
+          "sha256": "ad701f16792dc47b668703b88aece890d516073518ac3642bbdca97573453af9"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_co2_escaped_lobster/vasp.out",
+          "bytes": 4507,
+          "sha256": "d972420cf7eed35baf5d932a1cfbbccdd0e07505be7c498b9e1344a027188481"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/COHPCAR.lobster",
+          "bytes": 778284,
+          "sha256": "65d9acf2d2d5b1ca4381b7c2eebabdd1f546f3bc1a9e454b974c812fd27a90ad"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/CONTCAR",
+          "bytes": 7920,
+          "sha256": "5ce8809407e9c033c996cf4addf1e32a232d20f738f4daac99f18529d35aba14"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/COOPCAR.lobster",
+          "bytes": 778284,
+          "sha256": "7cb9f78dc8823482ceb4a102827867ab6fd1dc7a19a075baf3ae6a43dab410e7"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/ICOHPLIST.lobster",
+          "bytes": 9029,
+          "sha256": "22d762c1c1fc42f3928ce7e62bbc6bde117fdb6398387781b9255b1236b69871"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/ICOOPLIST.lobster",
+          "bytes": 9029,
+          "sha256": "58229d2da51d8a2b11d311a5c5f6dfd5c29191f0d79e803e1f1075efb9137c7c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "a6a7769cf962c547d61739dedf6398c39e40de15009201f539f77da4e0f26d56"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/OSZICAR",
+          "bytes": 3250,
+          "sha256": "fd005b48102393b8b73cc0f01f30213522429930a3ce879345e74a7498290d3a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/OUTCAR",
+          "bytes": 183347,
+          "sha256": "ece7c5590645e1ce615e7062ed2127fa09c520f8f0510d046572ef247f7c0367"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/POSCAR",
+          "bytes": 7920,
+          "sha256": "0e468f8590b56dc78e47674e65c79a5c25b650939540dd90cfb89550cc68ec04"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/lobster.out",
+          "bytes": 4147,
+          "sha256": "b2271f703317cb364c581e68b29f7d39b07b739bb5e1dfc0e3dfa3b7a6259cda"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "ffd2fcf7ae059928184fcddac62e26aa4ead2a091df5b42e0f31e2f05d056842"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/lobsterout",
+          "bytes": 2387,
+          "sha256": "8b721f39b009c5110c08703fc0f49d97b9bf08d66a54488ddae75ffac52e947e"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r49_h2o_lobster/vasp.out",
+          "bytes": 4693,
+          "sha256": "4b180c1639f78867c0b459db7d04457a1e209ef4e04a01810d6a68bde417c5c7"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/COHPCAR.lobster",
+          "bytes": 826740,
+          "sha256": "92f960f80b5421c5c2bd13a6a735405486ac6d4321f5c1377b18dd21cb051f1a"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/CONTCAR",
+          "bytes": 9018,
+          "sha256": "e6976705aec388a4f7ee82a009ee1cf7c7b23f67064c75528a78d79edb180bc6"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/COOPCAR.lobster",
+          "bytes": 826740,
+          "sha256": "4b0d64447e6e597af230a0e80efe5c57533b3daca09244f090f8f5d1a7c72348"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/ICOHPLIST.lobster",
+          "bytes": 9589,
+          "sha256": "c2f38b825f98db6205b821a1ed8942b64b888bca8dbc6d20878cd2d5b6e6d19d"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/ICOOPLIST.lobster",
+          "bytes": 9589,
+          "sha256": "826d7a911475f84a486d9eeb06924ebf96ae7e8f0ceef1c4b340466f44ed7fde"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/INCAR",
+          "bytes": 339,
+          "sha256": "e205578533168208ddb7a785a4d4bc02fbe3a42257f9e86b07c790f46b030be9"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/KPOINTS",
+          "bytes": 65,
+          "sha256": "3f0fc9f3b60394e7ad3b6dbeab873b4534de4d80cf9d86a3e8acefca5ae36a2c"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/OSZICAR",
+          "bytes": 3157,
+          "sha256": "345c1d8f2e62757b76ed3f4866f84259ceb0c56628d2beb62e1276b1c99aa3bc"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/OUTCAR",
+          "bytes": 186596,
+          "sha256": "026afb428d5bf2dcd7db7eae35cb8359e3c064d9a0c8862663abf1e9bd555757"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/POSCAR",
+          "bytes": 9018,
+          "sha256": "aed2e20d0d2a447e702a162862bc1d943584aa2c994f2198d35ccece5cbca234"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/lobster.out",
+          "bytes": 4147,
+          "sha256": "7e6bedea63e0b7341edd32b71154a49216e3e9d782ea895bfc69d44fd97a696d"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/lobsterin",
+          "bytes": 422,
+          "sha256": "67bc0ff63168e3f406118709ef3d1863cdf56f9bf41223480267f865af901212"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/lobsterout",
+          "bytes": 2387,
+          "sha256": "b67545f95240801501203acc97e5790f41a73bdab80eee4ebf814b52adcb15fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/critical_results_20261206/r50_h2o_lobster/vasp.out",
+          "bytes": 4600,
+          "sha256": "a8124d8a53243afaa341965f2022ca33534b5a3b9cb386df1e85e8a453f31b3f"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/CONTCAR",
+          "bytes": 5968,
+          "sha256": "6305cb9226c4ae017f32bceb4afa6733f89d35de78afb8e3ffc83b7469ddc630"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/DOSCAR",
+          "bytes": 3178407,
+          "sha256": "9f68e104adf611680a934cc461e46b6e77f118c3c374540d210b6b1091212694"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/INCAR",
+          "bytes": 635,
+          "sha256": "a1b519212fadbed31326e080911882c9f57d9845f2bf3af6a0b55cf4188d59bb"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/KPOINTS",
+          "bytes": 69,
+          "sha256": "a59d94ddb9027d301ae8e3378aae7eff02635dfd1067a46c08d12fbf0a2a8f3a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/OSZICAR",
+          "bytes": 11459,
+          "sha256": "bd305f9f74655f5a8a5eece49ccce22a71d6fc9363db7f96ad0ee4573aa5cba6"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/OUTCAR",
+          "bytes": 1010224,
+          "sha256": "603a20bbf7be7525c1d1a27fc3404770e754fb7db6f3a6f62050fc772f63a75f"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/POSCAR",
+          "bytes": 3943,
+          "sha256": "1d1b2eaa4d5e5c9f74b0b0c33a6c6756e3a3cd83975efb18007adcb7dd0cfe6c"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_co2/vasp.out",
+          "bytes": 13093,
+          "sha256": "b2dcc75aca32cabed55fadbe710f3994558815e89c0dd3a3292584dc9894d4ff"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/CONTCAR",
+          "bytes": 5968,
+          "sha256": "b640a521e372389f47258b7dd5802ce39fca1c7f7428e1305800fbc204b787c7"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/DOSCAR",
+          "bytes": 3178407,
+          "sha256": "5c2516879fd3108185ff6d8f7e17cddf048b1d5f70173021bb64f0b680e2bde6"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/INCAR",
+          "bytes": 624,
+          "sha256": "4c3bf7bf2fa1ec96710fc9eefa854f122e53c771f58acf9ac0187ac6382ca02f"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/KPOINTS",
+          "bytes": 69,
+          "sha256": "a59d94ddb9027d301ae8e3378aae7eff02635dfd1067a46c08d12fbf0a2a8f3a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/OSZICAR",
+          "bytes": 7733,
+          "sha256": "02b2b52e2b64830407f3cefa36e98c111e94bae1cce56912a4c8c484d87be180"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/OUTCAR",
+          "bytes": 688399,
+          "sha256": "d6d2f401b413595ec4a7ba1105d5bdfa6fb79534ebead836d3b617af2da11003"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/POSCAR",
+          "bytes": 3943,
+          "sha256": "a8de5e18396a118f72cd85efd8c3987279c1ae0c6b11525caf6bbbda90c64aca"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_h2o/vasp.out",
+          "bytes": 8955,
+          "sha256": "3569d9b205d19885c37503b2e336585542aa18a119e7608557e2e49d84ca57a1"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/CONTCAR",
+          "bytes": 5602,
+          "sha256": "920f44661784171addb5e8bf16a670224bdaae069ef75ae675ca87c799bec804"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/DOSCAR",
+          "bytes": 2972313,
+          "sha256": "40a27a0f75ba0eb3ff420de7ce132f69dd6792d02819bd3a7eafa176e52687ae"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/INCAR",
+          "bytes": 624,
+          "sha256": "fd328c23b546f52d83d4f704d64a25e613a677c2ae3f8ba4b89dab1f2eb78164"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/KPOINTS",
+          "bytes": 64,
+          "sha256": "cddbfda8b39fe6fdae7ac3b640a1234c01715e07952d7b027332ef22e56c19fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/OSZICAR",
+          "bytes": 8291,
+          "sha256": "9cdb7a6ada0480564d59b8784e9e4cf914d03abd5409e10f2289a438f12954ce"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/OUTCAR",
+          "bytes": 685708,
+          "sha256": "3e7aa61440f8f924572f3202e17baffcabd5925ed34af42d2ea837339b575fe8"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/POSCAR",
+          "bytes": 3707,
+          "sha256": "0e6b5ed1320b8e4978476fcc06c2b8a43c3adf52aa3901e3985dd4ff2ca55aa6"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r36_afm_host/vasp.out",
+          "bytes": 9520,
+          "sha256": "e0f0b4901ba1618ab44b4954694a50de17752b20e1caf7935f03d764be8aa8a7"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/CONTCAR",
+          "bytes": 6944,
+          "sha256": "fdb7e55eb439073b72cba13a2194b777e1ef2e40f720ffaf855b2a5fa0efa919"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/DOSCAR",
+          "bytes": 3727991,
+          "sha256": "197a253586c84d09e0b3f0626c61df20c098e522601f1d2bb925c086d348b523"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/INCAR",
+          "bytes": 631,
+          "sha256": "677bd1785f11eda6b2152a1329a5bed21689c6aec07e15b42414de999bb59504"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/KPOINTS",
+          "bytes": 64,
+          "sha256": "cddbfda8b39fe6fdae7ac3b640a1234c01715e07952d7b027332ef22e56c19fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/OSZICAR",
+          "bytes": 18289,
+          "sha256": "0f299ab8d238f9aa2529db7745ef01cf32a3984c831d4ca6108d46eb79185953"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/OUTCAR",
+          "bytes": 1616821,
+          "sha256": "b237e56486e6dc5b6393e23d050e8664dd7a09215b6e5b3373cbcb03fe0c90b6"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/POSCAR",
+          "bytes": 6944,
+          "sha256": "54defcad48429fa2dd3b0a982b3f66ee95090e0edadacff232af2c43dbd05d4a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_co2/vasp.out",
+          "bytes": 20563,
+          "sha256": "4d73e95e4767ca98e548e3233c5d012af92ad8ff55ea9991e8595b0309176adf"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/CONTCAR",
+          "bytes": 6944,
+          "sha256": "6fe54fae7bb83e348363ca3472021afffdd4b1d246b6dd35cbd49a686c46db13"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/DOSCAR",
+          "bytes": 3727991,
+          "sha256": "2a63814b9267a013e51c1ecb39af67ebf416c9e87d101aea2a9ebce65515772d"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/INCAR",
+          "bytes": 620,
+          "sha256": "ecd5a2dcf2c8c10e578768494c1dc7c3a4428d5d90707d6556f8878c09dadcc9"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/KPOINTS",
+          "bytes": 64,
+          "sha256": "cddbfda8b39fe6fdae7ac3b640a1234c01715e07952d7b027332ef22e56c19fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/OSZICAR",
+          "bytes": 24776,
+          "sha256": "737d57e08952858788b7afa724fcae2773eb93cc87119ec6bfdca3e4a58f8b5e"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/OUTCAR",
+          "bytes": 2073579,
+          "sha256": "c2a37d67453b2b0fd5a9f21623638fd5f695eb906063aa44655645cac9afe305"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/POSCAR",
+          "bytes": 4576,
+          "sha256": "95ef4c99550b3ec0e737c704811811449805ddbe4f925c5e4d7abf2422f39251"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_h2o/vasp.out",
+          "bytes": 27333,
+          "sha256": "03e9ff326eb0bc2b30a426978e4db314c015594054acadfa5e163739f17f74ff"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/CONTCAR",
+          "bytes": 6578,
+          "sha256": "e1a4d1e118ee827e985beafc2e253944d8787857819408def632e788d5c94aec"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/DOSCAR",
+          "bytes": 3521897,
+          "sha256": "2db9b3d42229b6729910c5ec859794ea4392d8fa11441b3ab8788a371842932b"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/INCAR",
+          "bytes": 620,
+          "sha256": "3be643e0d30f4b6325aa0a630121507271835ac138ac18fe0111e37c05db9309"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/KPOINTS",
+          "bytes": 64,
+          "sha256": "cddbfda8b39fe6fdae7ac3b640a1234c01715e07952d7b027332ef22e56c19fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/OSZICAR",
+          "bytes": 24997,
+          "sha256": "8c3e276b92bc64dc6156a4a683533599dcc935b49efe6170c603d395f4564901"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/OUTCAR",
+          "bytes": 2192052,
+          "sha256": "44c43df99276d14768319ed31ddce1724b1b0cd90441fe76641b3cf5e0fefd9d"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/POSCAR",
+          "bytes": 4340,
+          "sha256": "a105b43c5bb8f5fd14d51ff2806e86d398c462febf086be215393753950b48f3"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r46_afm_host/vasp.out",
+          "bytes": 27864,
+          "sha256": "c9adb727257cbf10372539eb367367f17d2f9124996ecd3324409197b7e6084e"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/ACF.dat",
+          "bytes": 3964,
+          "sha256": "8bb85de6e4034422346f106bea1bbd62876f9775c7d7149c14a2345224c18e46"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/AVF.dat",
+          "bytes": 1133,
+          "sha256": "940a7be74692beadeefb64fddfa6242f9973c344d99c10027e26877b204035c4"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/BCF.dat",
+          "bytes": 3557,
+          "sha256": "faf3924a2da1742e011cdbe36ab11979372fdde859e67a797ae9395b10a2df67"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/CONTCAR",
+          "bytes": 5846,
+          "sha256": "b80e00b3db2b8a25ea4fc0a6d0a307a00ed96fc66b60103da00aaa7b53f12d58"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/DOSCAR",
+          "bytes": 20653709,
+          "sha256": "9c9fdf9689d31444a24a32518d3bec8d6768471a0f31ac6deb6dbc752ccd6311"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/INCAR",
+          "bytes": 622,
+          "sha256": "d2a85c697271e186b34bc870df05973b86ab559a78c393e017d7a36d8ab78567"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/KPOINTS",
+          "bytes": 69,
+          "sha256": "a59d94ddb9027d301ae8e3378aae7eff02635dfd1067a46c08d12fbf0a2a8f3a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/OSZICAR",
+          "bytes": 5832,
+          "sha256": "3e356d98ae279794fd4be3165b29b796b7b9d82e92d511fe17b8022fdaadd236"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/OUTCAR",
+          "bytes": 280610,
+          "sha256": "a6ab3c1b3520ea7880738f2d241dd763a321ea44332e6c6e0f40c10947adcf7b"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/POSCAR",
+          "bytes": 3870,
+          "sha256": "7f40d3506b482dff8dca95baf77b8c368e17d281403a53706f18706a410bf681"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/bader.log",
+          "bytes": 1037,
+          "sha256": "58d7981359766712b5c8e5b5b0c99996311dd816e940830fca69148089247cb3"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_h2o/vasp.out",
+          "bytes": 7273,
+          "sha256": "d09f298e3a4e173fa3e809d8865f908454223f06b47117f7c5cb61919011a977"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/ACF.dat",
+          "bytes": 3724,
+          "sha256": "44e042b1595fe9451c060992640e06508d5f378b3f551da66428cccace1795df"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/AVF.dat",
+          "bytes": 1070,
+          "sha256": "390488fe9f325d83eed8ed4fd968b7a3ebfc23b27b1f45b740bc7d5f987fcc28"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/BCF.dat",
+          "bytes": 3335,
+          "sha256": "3b1877053770edb51c94c27efb0b440a5b8d7a779ab82e00e29c1487615842a5"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/CONTCAR",
+          "bytes": 5480,
+          "sha256": "29ec9bb01ad5afb6a8d4fcd4e08b93d0821cbb876f2a8aa73432765541c062a1"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/DOSCAR",
+          "bytes": 19284815,
+          "sha256": "3f9c9d1745d113f65b90484d8b3eecdca1d8eb8e2248d273787fc3f238ba856f"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/INCAR",
+          "bytes": 621,
+          "sha256": "7706c708384e7d3c1b0798dfb06d8c1f6b67daff08390e51d4dcea35f752df6a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/KPOINTS",
+          "bytes": 69,
+          "sha256": "a59d94ddb9027d301ae8e3378aae7eff02635dfd1067a46c08d12fbf0a2a8f3a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/OSZICAR",
+          "bytes": 16434,
+          "sha256": "480937a36929643d282d3640a59ee7a00c522334c8df27e3387afec10b040a11"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/OUTCAR",
+          "bytes": 572773,
+          "sha256": "abfac0908e6864a8b94b79abfdeb14fdedfa7b18b1ba3607b41354d5fe2f4549"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/POSCAR",
+          "bytes": 3633,
+          "sha256": "67668c4ea6fc7630454e43386eb45e21b31cb9acb8976bc53b93edf634430355"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/bader.log",
+          "bytes": 1037,
+          "sha256": "5206dd1f5941f5019a7ba386c7ee79ab38d097a7938cb5c413d62cbb06d0ecd6"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r47_afm_pdos_host/vasp.out",
+          "bytes": 17875,
+          "sha256": "b9f0cb2946760c09f1aa895eee833b14f23a889b2eeabb68bd57556e5081a65a"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/CONTCAR",
+          "bytes": 6700,
+          "sha256": "0fd5733be1a186b81871cc86fa1e604331da2a926cbe85406d50f6b71011f434"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/DOSCAR",
+          "bytes": 3590595,
+          "sha256": "1e68422d47283864537c523d018b07131a9aefef71247a0a85b93fdd9b3c45da"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/INCAR",
+          "bytes": 622,
+          "sha256": "d5c373ac9e5b738ef3da3db06fa83083eee202a17ff5ecbe01ae4dafd0b275c9"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/KPOINTS",
+          "bytes": 64,
+          "sha256": "cddbfda8b39fe6fdae7ac3b640a1234c01715e07952d7b027332ef22e56c19fa"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/OSZICAR",
+          "bytes": 8663,
+          "sha256": "fb2be252ad954a9bd5284569aebf30b502b0cbcf7ec6f875dcd84a494a0283df"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/OUTCAR",
+          "bytes": 741726,
+          "sha256": "38837b33b5ab4f173a648e0047895686b564536ddd86c4965e0729077d64a3bb"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/POSCAR",
+          "bytes": 4419,
+          "sha256": "987f84c243b5da8553cc123ffcb316a0bdb97f913797f0d1307ae3dba22b73b7"
+        },
+        {
+          "path": "v6_dd_revision_dft/results/r48_afm_host/vasp.out",
+          "bytes": 9923,
+          "sha256": "3669d7c20816de890514d70cad04da0d2e4e86b76f3d24795b6bb8945daf0973"
+        }
+      ]
     }
   ]
 }
