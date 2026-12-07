@@ -4,10 +4,13 @@ List of Figures (17 cm x <=22 cm, 12/8/7 pt, no titles); Supporting Information;
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from PIL import Image
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -65,12 +68,13 @@ def set_booktabs_borders(table):
         tcPr.append(tcB)
 
 
-def add_heading(doc, text, level=1):
+def add_heading(doc, text, level=1, page_break_before=False):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(12 if level == 1 else 8)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.line_spacing = 1.5
     p.paragraph_format.keep_with_next = True
+    p.paragraph_format.page_break_before = page_break_before
     r = p.add_run(text)
     r.font.name = FONT_BODY
     r.font.size = Pt(12)
@@ -144,6 +148,10 @@ def add_booktabs_table(doc, caption, headers, rows, note=None, font_size=9.0):
 
     tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    # Repeat header row on page splits and prevent splitting individual rows
+    hdr_trPr = tbl.rows[0]._tr.get_or_add_trPr()
+    hdr_trPr.append(OxmlElement("w:tblHeader"))
+    hdr_trPr.append(OxmlElement("w:cantSplit"))
     for j, h in enumerate(headers):
         cell = tbl.rows[0].cells[j]
         set_cell_margins(cell, 55, 55, 65, 65)
@@ -155,6 +163,7 @@ def add_booktabs_table(doc, caption, headers, rows, note=None, font_size=9.0):
         r.font.size = Pt(font_size)
         r.font.bold = True
     for i, row in enumerate(rows):
+        tbl.rows[i + 1]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         for j, val in enumerate(row):
             cell = tbl.rows[i + 1].cells[j]
             set_cell_margins(cell, 40, 40, 65, 65)
@@ -175,25 +184,47 @@ def add_booktabs_table(doc, caption, headers, rows, note=None, font_size=9.0):
         rn.font.italic = True
 
 
-def add_figure_page(doc, img_path: Path, fig_label: str, caption_text: str, width_in=6.25):
+def add_figure_page(
+    doc,
+    img_path: Path,
+    fig_label: str,
+    caption_text: str,
+    max_width_in: float = 6.15,
+    start_new_page: bool = True,
+    first_on_heading_page: bool = False,
+    layout_log: list | None = None,
+):
+    """Auto-fit image + full caption onto a single A4 page with zero overflow or trailing blank page."""
+    w_px, h_px = Image.open(img_path).size
+    aspect = h_px / w_px
+    n_lines = math.ceil((len(fig_label) + 1 + len(caption_text)) / 82) + 1
+    cap_h_in = n_lines * 0.175 + 0.25
+    page_cap = 8.90 if first_on_heading_page else 9.60
+    avail_h_in = max(2.2, page_cap - cap_h_in)
+    use_w = min(max_width_in, avail_h_in / aspect)
+    img_h_in = use_w * aspect
+    if layout_log is not None:
+        layout_log.append((fig_label.rstrip("."), round(use_w, 2), round(img_h_in, 2), round(cap_h_in, 2), round(img_h_in + cap_h_in, 2)))
+
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_img.paragraph_format.space_before = Pt(4)
+    p_img.paragraph_format.space_before = Pt(2)
     p_img.paragraph_format.space_after = Pt(4)
     p_img.paragraph_format.keep_with_next = True
-    p_img.add_run().add_picture(str(img_path), width=Inches(width_in))
+    p_img.paragraph_format.page_break_before = start_new_page
+    p_img.add_run().add_picture(str(img_path), width=Inches(use_w))
 
     p_cap = doc.add_paragraph()
     p_cap.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p_cap.paragraph_format.space_after = Pt(8)
-    p_cap.paragraph_format.line_spacing = 1.35
+    p_cap.paragraph_format.space_after = Pt(4)
+    p_cap.paragraph_format.line_spacing = 1.22
     r1 = p_cap.add_run(f"{fig_label} ")
     r1.font.name = FONT_BODY
-    r1.font.size = Pt(10.5)
+    r1.font.size = Pt(9.8)
     r1.font.bold = True
     r2 = p_cap.add_run(caption_text)
     r2.font.name = FONT_BODY
-    r2.font.size = Pt(10.5)
+    r2.font.size = Pt(9.8)
 
 
 def short_slab(sys_id: str) -> str:
@@ -233,6 +264,36 @@ def build_doc():
     clf48 = HARD["classification_metrics"]["n48_clean"]
     excl = HARD["exclusion_breakdown_941"]
 
+    # Exact dynamic summary stats for SI prose descriptions
+    slabs_list = slabs20["slabs"]
+    slab_lat_min = min(min(s["a_A"], s["b_A"]) for s in slabs_list)
+    slab_lat_max = max(max(s["a_A"], s["b_A"]) for s in slabs_list)
+    slab_at_min = min(s["n_slab_atoms"] for s in slabs_list)
+    slab_at_max = max(s["n_slab_atoms"] for s in slabs_list)
+    slab_fix_min = min(s["n_fixed_atoms"] for s in slabs_list)
+    slab_fix_max = max(s["n_fixed_atoms"] for s in slabs_list)
+    slab_vac_min = min(s["vacuum_A"] for s in slabs_list)
+    slab_vac_max = max(s["vacuum_A"] for s in slabs_list)
+
+    ctrl_df = REV50[REV50["Clean_Hamiltonian"]]
+    q_carb = ctrl_df[ctrl_df["co2_class"] == "carbonate/bicarbonate"]["q_CO2_e"]
+    q_caba = ctrl_df[ctrl_df["co2_class"] == "carbamate"]["q_CO2_e"]
+    angle_dco_rho = float(ctrl_df["angle_OCO_deg"].corr(ctrl_df["delta_dCO_A"], method="spearman"))
+
+    hits_df = REV50[REV50["meets_DAC_criteria"]]
+    hx, hy, hrk = hits_df["dG_CO2"].to_numpy(), hits_df["ddG_DAC"].to_numpy(), hits_df.index.to_numpy()
+    pareto_rks = sorted(
+        [
+            int(hrk[i])
+            for i in range(len(hits_df))
+            if not any((hx[j] >= hx[i] and hy[j] <= hy[i] and (hx[j] > hx[i] or hy[j] < hy[i])) for j in range(len(hits_df)))
+        ],
+        key=lambda r: float(hits_df.loc[r, "ddG_DAC"]),
+    )
+    n_pareto = len(pareto_rks)
+    n_dom = len(hits_df) - n_pareto
+    pareto_str = ", ".join(f"R{r:02d}" for r in pareto_rks)
+
     # ==========================================================
     # 2. METHODOLOGY (No Abstract or Introduction — to be added later)
     # ==========================================================
@@ -261,7 +322,7 @@ def build_doc():
         "Periodic spin-polarized DFT calculations were executed in VASP 6.4.2^{12} using projector augmented-wave (PAW) potentials,^{13} the Perdew–Burke–Ernzerhof (PBE) exchange–correlation functional,^{14} "
         "and Grimme D3 dispersion with Becke–Johnson damping (D3(BJ)).^{15,16} "
         "All 150 slab relaxations (host, CO₂-bound, and H₂O-bound for R01–R50) and two isolated gas molecules (15 Å cubic boxes) used a 500 eV plane-wave cutoff, Gaussian smearing (σ = 0.05 eV), dipole correction along the surface normal (IDIPOL = 3),^{17} "
-        "Γ-centered 1×2×1 to 3×3×1 k-point meshes scaled to the lateral slab dimensions (complete 20-slab cell dimensions, fixed bottom-half atom counts, vacuum thicknesses, and k-point meshes are listed in Table S2), and a movable-atom force tolerance of 0.030 eV Å⁻¹. "
+        f"Γ-centered 1×2×1 to 3×3×1 k-point meshes scaled to the lateral slab dimensions (Table S2 compiles all 20 surface geometries: lateral cells {slab_lat_min:.2f}–{slab_lat_max:.2f} Å, {slab_at_min}–{slab_at_max} slab atoms with bottom {slab_fix_min}–{slab_fix_max} atoms constrained, vacuum gaps {slab_vac_min:.2f}–{slab_vac_max:.2f} Å, and 19/20 slabs represented in the 50-case DFT set while Al₂O₃-a(0001)-OH had 0 candidates promoted), and a movable-atom force tolerance of 0.030 eV Å⁻¹. "
         "Electronic adsorption energies and competitive selectivity were defined as:"
     )
     add_equation(doc, "ΔE(X) = E(slab + X) − E(slab) − E(X_gas),   ΔΔE = ΔE(CO₂) − ΔE(H₂O)", 1)
@@ -323,7 +384,7 @@ def build_doc():
         f"Evaluating all six uMLIP estimators directly against the uniform AFM DFT targets (Table 2, Figure 2, and Figure 3) yields two key benchmarking findings. "
         f"First, the prospective four-model selection consensus (Joint MAE = {mods_bench['Selection consensus']['MAE_joint_n50']:.2f} kJ mol⁻¹, AP = {mods_bench['Selection consensus']['AP']:.3f} at n = 50) provides no accuracy or ranking advantage over MACE r²SCAN alone ({mods_bench['MACE r2SCAN']['MAE_joint_n50']:.2f} kJ mol⁻¹, AP = {mods_bench['MACE r2SCAN']['AP']:.3f}; Figure 3a,b). "
         f"The three-model mean excluding UMA ({mods_bench['3-model mean']['MAE_joint_n50']:.2f} kJ mol⁻¹, AP = {mods_bench['3-model mean']['AP']:.3f}) lowers joint error only retrospectively: paired bootstrap differences (Selection consensus minus 3-model mean) give ΔJoint MAE = {pd_ci['dMAE_joint']['mean_diff']:+.2f} kJ mol⁻¹ (95% CI [{pd_ci['dMAE_joint']['ci95'][0]:+.2f}, {pd_ci['dMAE_joint']['ci95'][1]:+.2f}]) and ΔAP = {pd_ci['dAP']['mean_diff']:+.3f} ([{pd_ci['dAP']['ci95'][0]:+.3f}, {pd_ci['dAP']['ci95'][1]:+.3f}]; Figure 3c). "
-        f"Evaluated as a binary selectivity classifier (ΔΔE_ML < 0 vs ΔΔE_DFT < 0 at n = 50; Table 2 and Table S3), however, selection consensus achieves precision = {clf50['Selection consensus']['precision']:.3f}, recall = {clf50['Selection consensus']['recall']:.3f}, FPR = {clf50['Selection consensus']['fpr']:.3f}, and FNR = {clf50['Selection consensus']['fnr']:.3f} (TP = {clf50['Selection consensus']['TP']}, FP = {clf50['Selection consensus']['FP']}, TN = {clf50['Selection consensus']['TN']}, FN = {clf50['Selection consensus']['FN']}; recovering all 16/16 DFT-verified selective sorbents), substantially cutting false negatives compared with MACE r²SCAN alone (FNR = {clf50['MACE r2SCAN']['fnr']:.3f}, {clf50['MACE r2SCAN']['dac_hits_recovered']}/16 sorbents) while avoiding the high false-positive rate of Orb-v3 (FPR = {clf50['Orb-v3']['fpr']:.3f}). "
+        f"Evaluated as a binary selectivity classifier (ΔΔE_ML < 0 vs ΔΔE_DFT < 0 at n = 50; Table 2 and Table S3), however, selection consensus achieves precision = {clf50['Selection consensus']['precision']:.3f}, recall = {clf50['Selection consensus']['recall']:.3f}, FPR = {clf50['Selection consensus']['fpr']:.3f}, and FNR = {clf50['Selection consensus']['fnr']:.3f} (TP = {clf50['Selection consensus']['TP']}, FP = {clf50['Selection consensus']['FP']}, TN = {clf50['Selection consensus']['TN']}, FN = {clf50['Selection consensus']['FN']}; recovering all 16/16 DFT-verified selective sorbents), substantially cutting false negatives compared with MACE r²SCAN alone (FNR = {clf50['MACE r2SCAN']['fnr']:.3f}, {clf50['MACE r2SCAN']['dac_hits_recovered']}/16 sorbents) while avoiding the high false-positive rate of Orb-v3 (FPR = {clf50['Orb-v3']['fpr']:.3f}); the exact same advantage holds across the clean n = 48 cohort (Table S3: selection consensus precision = {clf48['Selection consensus']['precision']:.3f}, recall = {clf48['Selection consensus']['recall']:.3f}, FPR = {clf48['Selection consensus']['fpr']:.3f}, FNR = {clf48['Selection consensus']['fnr']:.3f}, 16/16 sorbents vs MACE FNR = {clf48['MACE r2SCAN']['fnr']:.3f}). "
         f"Although a 10–14 kJ mol⁻¹ uMLIP MAE cannot resolve 2–4 kJ mol⁻¹ gaps among the top five leads—requiring DFT+RRHO for final ranking—it suffices for coarse enrichment across the 76 kJ mol⁻¹ CO₂ selection window, enabling a prospective 1,000 → 50 down-selection (20× compute reduction, 16/50 = 32% selective-sorbent yield). "
         f"This benchmark therefore constitutes a conditional validation of accuracy and selectivity within the funnel-selected candidate window: the {excl['excluded_total']} excluded interfaces predominantly violate basic thermodynamic or structural bounds ({excl['bare_refs']} bare references, {excl['omitted_before_h2o']} omitted before Stage-1 H₂O scoring, {excl['weak_co2_gt_m32']} weak/physisorbed CO₂ interfaces [> −32 kJ mol⁻¹] that remain uphill against the ~65–70 kJ mol⁻¹ 400 ppm entropy penalty, {excl['overbound_co2_lt_m108']} overbound interfaces [< −108 kJ mol⁻¹], {excl['strongly_h2o_selective_gt_p22']} strongly H₂O-selective systems [MACE ΔΔE > +22 kJ mol⁻¹], and {excl['remaining_readiness_or_4mlip_window']} filtered by readiness or four-model window/spread limits), while exhaustive DFT verification outside the energy window lay beyond the computational budget. "
         f"Moreover, inter-model spread σ is uncalibrated for physical failure detection (Figure 3d): the largest selectivity errors arise from DFT-only structural rearrangements—H₂O dissociation on Fe₂O₃ in R07 (ΔΔE error 154 kJ mol⁻¹, MaxAE across all models; Figure 2a,b,e) and host proton transfer on CeO₂ in R20 (CO₂ error {sl['r20_res_kJ']:.1f} kJ mol⁻¹; Figure 2c,e)—neither of which is flagged by extreme σ. "
@@ -341,9 +402,11 @@ def build_doc():
         f"whereas direct amine carbamates (n = 23) are strongly H₂O-selective (mean {motifs['carbamate']['mean_ddG']:+.2f}, median {motifs['carbamate']['median_ddG']:+.2f} kJ mol⁻¹; excluding dissociative R07 changes the carbamate mean to {carb_r07['carbamate_mean_without_R07']:+.2f} and median to {carb_r07['carbamate_median_without_R07']:+.2f} kJ mol⁻¹), consistent with severe moisture competition noted for amine chemisorbents in humid air.^{{21}} "
         f"Bent/activated CO₂ (n = 4; median {motifs['bent/activated']['median_ddG']:+.2f}) and physisorbed CO₂ (n = 2; mean {motifs['physisorbed']['mean_ddG']:+.2f} kJ mol⁻¹) rarely overcome humidity competition. "
         f"Grouped by modifier class (Figure 4d), only multi-member classes (n ≥ 3) with negative medians are diamines (n = 4), alkanolamines (n = 3), and amino acids (n = 3); single-member classes (catechol, heterocycle, hydrate; n = 1 each) are plotted strictly as individual points without claiming class-level trends. "
-        f"Applying the ambient DAC equilibrium criteria (ΔG(CO₂) < 0 and ΔΔG < 0 at 298.15 K, 400 ppm CO₂, and 50% RH) across all 50 DFT-evaluated interfaces (Table 4, Table S4, and Figure 4a,b) yields 16 CO₂-selective sorbents. "
+        f"Applying the ambient DAC equilibrium criteria (ΔG(CO₂) < 0 and ΔΔG < 0 at 298.15 K, 400 ppm CO₂, and 50% RH) across all 50 DFT-evaluated interfaces (Table 4 and Figure 4a,b; full 50-interface dataset including oxide, modifier, motif, ΔE, ΔG, and ΔΔG tabulated in Table S4) yields 16 CO₂-selective sorbents. "
         f"As illustrated by the R29 thermodynamic waterfall (Figure 4e), gaseous translational/rotational entropy penalties (−TΔS = +68.9 kJ mol⁻¹ for CO₂ vs +52.4 kJ mol⁻¹ for H₂O) offset much of the electronic binding strength, so net selectivity requires electronic CO₂ binding to exceed H₂O by at least ~20 kJ mol⁻¹. "
-        f"Consistent with the motif separation, scalar electronic descriptors (q(CO₂), ∠OCO, ε_p, ΔE_F) show no statistically significant rank correlation with ΔΔG across n = 48 (all |ρ| ≤ 0.284, p ≥ 0.050; Figure S2), while the secondary uptake-versus-selectivity Pareto frontier across the 16 selective sorbents identifies eight non-dominated candidates (Figure S3a)."
+        f"Electronic and geometric descriptor analysis across the clean n = 48 cohort (Figure S2) confirms clear charge separation between strongly negative amine carbamates (q(CO₂) = {q_caba.min():.2f} to {q_caba.max():.2f} e) and oxide carbonates/bicarbonates ({q_carb.min():.2f} to {q_carb.max():.2f} e; Figure S2a), coupled with a tight inverse relation between ∠OCO bending and C–O elongation Δd(C–O) (Spearman ρ = {angle_dco_rho:.2f}; Figure S2b). "
+        f"Nevertheless, none of the scalar descriptors (q(CO₂), ∠OCO, ε_p, or ΔE_F) exhibit statistically significant rank correlation with CO₂ ΔG or selectivity ΔΔG (all |ρ| ≤ 0.284, p ≥ 0.050 across Figure S2c,d). "
+        f"On the two-objective uptake-versus-selectivity map across the 16 selective sorbents (Figure S3a), {n_pareto} candidates ({pareto_str}) lie on the non-dominated Pareto frontier while {n_dom} are Pareto-dominated."
     )
 
     add_heading(doc, "3.3. Leading Interfaces, Support-Mediated Selectivity, and LOBSTER Bonding", 2)
@@ -375,11 +438,12 @@ def build_doc():
     add_heading(doc, "3.4. Hessian Stability, Cr₂O₃ Spin-State Sensitivity, and Numerical Controls", 2)
     add_rich_para(
         doc,
-        f"Targeted validation controls quantify dynamical, magnetic, and numerical uncertainties (Table 7, Figures 7 and S1). "
+        f"Targeted validation controls quantify dynamical, magnetic, and numerical uncertainties (Table 7, Figure 7, and Figure S1). "
+        f"Specifically, baseline-versus-final site-matched ΔΔG comparisons (Figure S1a) highlight the corrective shifts in R23 and R49, and varying the harmonic frequency floor across 25–100 cm⁻¹ relative to 50 cm⁻¹ induces median ΔΔG shifts near 0 kJ mol⁻¹ with bounded spread (≤3.5 kJ mol⁻¹ even at 100 cm⁻¹; Figure S1b). "
         f"For vibrational stability, escaping the large 278.48i cm⁻¹ saddle in R23 H₂O stabilized intact H-bonded water by −20.44 kJ mol⁻¹ (0/18 imaginary modes), shifting ΔΔG from −49.48 to −26.63 kJ mol⁻¹ (preventing an artificial #1 ranking caused by an under-relaxed initial H₂O geometry). "
         f"Escaping the 44.05i cm⁻¹ mode in R49 CO₂ eliminated all imaginary modes (18 real, min +63.58 cm⁻¹; ΔE = +0.08 kJ mol⁻¹) and tightened ΔΔG from −26.39 to −29.58 kJ mol⁻¹ (rank #2). "
-        f"Among the three remaining lower-ranked selective sorbents with initial imaginary modes, R14 and R13 CO₂ escapes remained isoenergetic ({r14['dE_esc_minus_orig_kJ']:+.2f} and {r13['dE_esc_minus_orig_kJ']:+.2f} kJ mol⁻¹) and softened the modes below the 50 cm⁻¹ RRHO floor (R14: 39.52i/30.10i → {r14['esc_imag_cm1'][0]:.2f}i cm⁻¹; R13: 59.99i → {r13['esc_imag_cm1'][0]:.2f}i cm⁻¹), while R03 H₂O (+0.15 Å) converged to a 0-imaginary-mode secondary minimum sitting +{r03['dE_esc_minus_orig_kJ']:.2f} kJ mol⁻¹ higher in energy, so R03 retains its lower-energy baseline. "
-        f"Frequency-floor sweeps (25–100 cm⁻¹, Figure 7a) leave Top-5 ordering unchanged, and varying shared host subspace size k = 1–3 (Figure 7b; noting that 43/50 host masks pull modifier H/N atoms into the subspace, whereas t-ZrO₂ leads sample only lattice oxygens) preserves Top-5 membership identically (R29 #1, R49 #2, R12 #5 across all k; R23 and R50 swap ranks 3 and 4 at k = 1 by 0.01 kJ mol⁻¹). "
+        f"Among the three remaining lower-ranked selective sorbents with initial imaginary modes, R14 and R13 CO₂ escapes remained isoenergetic ({r14['dE_esc_minus_orig_kJ']:+.2f} and {r13['dE_esc_minus_orig_kJ']:+.2f} kJ mol⁻¹) and softened the modes below the 50 cm⁻¹ RRHO floor (R14: 39.52i/30.10i → {r14['esc_imag_cm1'][0]:.2f}i cm⁻¹; R13: 59.99i → {r13['esc_imag_cm1'][0]:.2f}i cm⁻¹), while R03 H₂O (+0.15 Å) converged to a 0-imaginary-mode secondary minimum sitting +{r03['dE_esc_minus_orig_kJ']:.2f} kJ mol⁻¹ higher in energy, so R03 retains its lower-energy baseline (full 50-triplet accounting summarized in Figure S1c). "
+        f"Frequency-floor sweeps (25–100 cm⁻¹, Figure 7a) leave Top-5 ordering unchanged, temperature–humidity mapping for lead R29 via Buck (1996) confirms robust CO₂ selectivity from 273 to 360 K and 10% to 90% RH (ΔΔG ≈ −42 to −18 kJ mol⁻¹; Figure S1d), and varying shared host subspace size k = 1–3 (Figure 7b; noting that 43/50 host masks pull modifier H/N atoms into the subspace, whereas t-ZrO₂ leads sample only lattice oxygens) preserves Top-5 membership identically (R29 #1, R49 #2, R12 #5 across all k; R23 and R50 swap ranks 3 and 4 at k = 1 by 0.01 kJ mol⁻¹). "
         f"Plane-wave cutoff (600 eV, +0.15 kJ mol⁻¹), denser k-mesh (+0.20 kJ mol⁻¹), reciprocal-space projectors (LREAL = False, ≤0.18 kJ mol⁻¹), and +6 Å vacuum expansion (≤2.38 kJ mol⁻¹) confirm tight electronic convergence."
     )
     add_rich_para(
@@ -459,10 +523,9 @@ def build_doc():
         add_rich_para(doc, rtxt, space_after=3, line_spacing=1.2, size=10.0)
 
     # ==========================================================
-    # LIST OF TABLES (Placed cleanly after References, Digital Discovery style)
+    # LIST OF TABLES (Main Tables 1–8 followed directly by Table S1–S4)
     # ==========================================================
-    doc.add_page_break()
-    add_heading(doc, "List of Tables", 1)
+    add_heading(doc, "List of Tables", 1, page_break_before=True)
 
     add_booktabs_table(
         doc,
@@ -529,7 +592,6 @@ def build_doc():
         font_size=8.6,
     )
 
-    doc.add_page_break()
     add_booktabs_table(
         doc,
         "Table 4. Sixteen CO₂-selective sorbent candidates at 298.15 K, 400 ppm CO₂, and 50% RH (uniform AFM Cr₂O₃)",
@@ -601,7 +663,6 @@ def build_doc():
         font_size=8.4,
     )
 
-    doc.add_page_break()
     r47_mag = cr_mag["afm_vs_fm"]["R47"]["states"]
     r36_mag = cr_mag["afm_vs_fm"]["R36"]["states"]
     r48_mag = cr_mag["afm_vs_fm"]["R48"]["states"]
@@ -635,67 +696,6 @@ def build_doc():
         note="*R46 initial run used U = 0 eV and FM; uniform AFM U = 3.5 eV places it at 12th. All four Cr₂O₃ entries lie outside the Top-5.",
         font_size=8.6,
     )
-
-    # ==========================================================
-    # LIST OF FIGURES (One figure + caption per page, Digital Discovery style)
-    # ==========================================================
-    doc.add_page_break()
-    add_heading(doc, "List of Figures", 1)
-
-    add_figure_page(
-        doc, FIG_DIR / "Scheme_1_workflow.png", "Scheme 1.",
-        "Six-stage multi-fidelity uMLIP-to-DFT screening and validation workflow. Stage 1 screens 1,000 oxide–modifier interfaces across 20 slabs and 50 surface states with MACE r²SCAN; Stage 2 filters 884 H₂O-evaluated and 409 four-model cross-scored candidates (MACE-MH-1, SevenNet-Omni-i12, Orb-v3, UMA-S-1.2.1) to 47 strict and 59 widened eligible interfaces; Stage 3 advances 50 diversity-capped interfaces (t-ZrO₂ right-censored at the 6/6 cap) to PBE-D3(BJ)+U periodic DFT (500 eV, 150 slab and 2 gas calculations); Stage 4 evaluates site-matched local partial Hessians (ν_min = 50 cm⁻¹) and resolves imaginary modes for Top-5 leads R23 and R49; Stage 5 performs uniform AFM α-Cr₂O₃(0001) checks, bare ZnO/ZrO₂ and modifier-anchoring controls (E_bind), and LOBSTER 6.0.0 COOP/ICOHP projections (spilling ≤ 1.74%); Stage 6 identifies 16 equilibrium CO₂-selective sorbents at 298.15 K, 400 ppm CO₂, and 50% RH, led by five non-magnetic zero-imaginary-mode minima (R29, R49, R23, R50, R12).",
-        width_in=6.25,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_1_screening_landscape.png", "Figure 1.",
-        "Combinatorial screening landscape, modifier selectivity shifts, and consensus selection window across 1,000 interfaces. (a) Stage-1 MACE r²SCAN CO₂ electronic binding energy (ΔE) distribution for the full library (1,000 interfaces, shaded purple) overlaid with the 50 DFT-promoted candidates (blue outline). (b) Stage-1 MACE r²SCAN H₂O ΔE distribution across the 884 interfaces passing initial placement/integrity checks (shaded teal) compared with the 50 DFT-promoted candidates (orange outline). (c) Four-stage alluvial flow tracing all 1,000 interfaces from the five 200-interface oxide families through initial MACE binding channels (337 terrace carbonate, 262 covalent carbamate, 385 physisorbed, 16 other), four-model cross-scoring (409 scored vs 591 not cross-scored), and uniform-AFM DFT outcomes (16 CO₂-selective sorbents, 34 non-selective DFT systems, 950 MLIP-only). (d) MACE r²SCAN modifier-induced selectivity shift ΔΔE(mod) − ΔΔE(F01) across 20 oxide slabs and 49 modifiers (F02–F50); negative blue cells indicate improved CO₂ selectivity relative to the bare F01 slab, blank columns (such as F19, F42, and F47) indicate interfaces omitted prior to H₂O scoring, and yellow stars denote the 16 DFT-verified selective sorbents. (e) Four-model consensus CO₂ ΔE versus ΔΔE across the 409 cross-scored interfaces, showing excluded points (gray, 350), strict selection bounds (blue dots and dotted box, 47), and widened bounds (orange diamonds and dashed box, +12); 50 of these 59 eligible candidates were evaluated by periodic DFT (listed in Table S4).",
-        width_in=6.15,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_2_mlip_errors.png", "Figure 2.",
-        "uMLIP error structure and DFT structural-rearrangement outliers against uniform-AFM PBE-D3(BJ)+U targets (n = 50). (a) Selection-consensus versus DFT ΔΔE parity with ±15 kJ mol⁻¹ shaded band; red diamonds mark DFT-rearrangement/spin outliers R07 (dissociative H₂O on Fe₂O₃), R20 (host proton rearrangement on CeO₂(111)–OH), and R37 (U = 0 NiO). (b) Separated maximum absolute errors (MaxAE) across CO₂ ΔE, H₂O ΔE, and ΔΔE for all six estimators, all peaking on R07. (c) Selection-consensus CO₂ residual (ML − DFT) versus DFT CO₂ ΔE showing the all-50 OLS slope (−0.50, solid red) and the attenuated slope excluding R20 (−0.29, dashed teal; Theil–Sen −0.28), alongside R20 (−127 kJ mol⁻¹) and AFM R47 (+26 kJ mol⁻¹). (d) Joint MAE progression across all 50 systems, the clean protocol subset (n = 48 excluding R20/R37), and n = 47 (further excluding dissociative R07). (e) Metallic 3D ball-and-stick comparisons between MLIP-relaxed inputs and VASP-relaxed products for R07 H₂O (O–H dissociation onto Fe₂O₃) and R20 host (proton H28 hopping from O7 to O13). (f) Per-system CO₂ absolute errors grouped by oxide family (individual blue points), showing family means (red horizontal bars) and non-negative 2,000-resample bootstrap 95% confidence intervals (red vertical bars plotted when n ≥ 3).",
-        width_in=6.05,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_3_benchmark_ranking.png", "Figure 3.",
-        "Uniform-AFM uMLIP benchmarking, classification ranking, and uncertainty calibration (n = 50). (a) Target-resolved MAEs (CO₂ ΔE, H₂O ΔE, ΔΔE) across all six estimators with 10,000-resample bootstrap 95% confidence intervals. (b) Precision–Recall step curves and Average Precision (AP) for identifying ΔΔE_DFT < 0 (positive class prevalence 25/50 = 0.500, horizontal dotted line). (c) Paired 10,000-resample bootstrap 95% confidence intervals for Selection consensus minus retrospective 3-model mean using a single sign convention (positive ΔMAE favors 3-model mean; negative 100×ΔAP favors 3-model mean; red intervals exclude zero). (d) Absolute selectivity error |ΔΔE_ML − ΔΔE_DFT| versus four-model CO₂ spread σ, demonstrating uncalibrated uncertainty where major physical failures (R07, R20) are not flagged by high σ.",
-        width_in=6.15,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_4_dft_energetics.png", "Figure 4.",
-        "DFT direct air capture thermochemistry at 298.15 K, 400 ppm CO₂, and 50% RH (site-matched partial Hessians, ν_min = 50 cm⁻¹). (a) CO₂ ΔG versus H₂O ΔG across all 50 interfaces; the shaded upper-left wedge marks equilibrium CO₂ selectivity (ΔG(CO₂) < 0 and ΔΔG = ΔG(CO₂) − ΔG(H₂O) < 0), containing 16 selective sorbents (blue dots; Top-5 leads starred gold) and 34 non-selective systems (gray). (b) Ranked ΔΔG for all 16 selective sorbents (blue Top-5, red AFM Cr₂O₃*, teal remaining selective sorbents). (c) ΔΔG box-and-strip distributions across the clean protocol cohort (n = 48) grouped by CO₂ binding motif, showing median, interquartile range, whiskers, and all individual interfaces (orange dots). (d) Individual ΔΔG values resolved by chemical modifier class (n = 48); black vertical bars indicate medians only for classes with n ≥ 3 (* marks single-member classes). (e) Signed thermodynamic energy decomposition (ΔE_elec, ΔZPE, ΔH_therm, −TΔS, and total ΔG_ads) for lead R29 (ZnO/DBN), highlighting how gas-phase entropy loss offsets ~60% of electronic binding.",
-        width_in=6.15,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_5_top5_structures_thermo.png", "Figure 5.",
-        "Atomic geometries, equilibrium temperature sweeps, and bare-oxide controls for the five non-magnetic zero-imaginary-mode leading sorbents. (a) Uncropped metallic 3D ball-and-stick views of CO₂-bound R29 (ZnO/DBN), R49 (t-ZrO₂/MEA), R23 (ZnO/piperazine), R50 (t-ZrO₂/DETA), and R12 (t-ZrO₂/EDA) with the shared atomic color key, showing surface carbonate/monodentate-like CO₂ binding and shortest CO₂···modifier distances (dashed orange lines, 2.35–4.36 Å). (b) Individual CO₂ and H₂O adsorption free energies (ΔG) at 298.15 K, 400 ppm CO₂, and 50% RH. (c) Equilibrium CO₂ ΔG temperature profiles at 400 ppm CO₂, yielding ΔG = 0 crossover temperatures of 418–487 K (vertical dotted line at 298.15 K). (d) Competitive ΔΔG comparison against matched bare-oxide controls: bare ZnO(10−10) is already selective (ΔΔG = −12.76 kJ mol⁻¹), whereas bare t-ZrO₂(101) is non-selective (+0.84 kJ mol⁻¹) and turns CO₂-selective via indirect modifier promotion.",
-        width_in=6.05,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_6_lobster_coop.png", "Figure 6.",
-        "LOBSTER 6.0.0 chemical bonding analysis across the five leading CO₂-selective sorbents (spilling 0.98%–1.74%, spin-summed per bond). (a) Energy-resolved pCOOP curves (E − E_F) comparing CO₂ C–O_surf (solid blue) and M–O_ads (solid teal) surface bonds against H₂O surface interactions (M–O_H2O + O_surf···H, dash-dot orange) and the isolated gas-phase CO₂ reference (scaled ×0.2, dashed gray). (b) Internal CO₂ C–O bond weakening (−ICOHP for C–O_ads1 and C–O_ads2) relative to the unperturbed gas-phase CO₂ mean (18.36 eV, dashed red line) plotted alongside newly formed C–O_surf bonds (~10.3–10.4 eV). (c) Comparison of summed formed CO₂ surface-channel |ICOHP| (light blue), net CO₂ covalent balance Δ|ICOHP| after subtracting 9.19–9.67 eV of internal C–O weakening (+2.7 to +5.5 eV, dark blue), and summed H₂O surface-channel |ICOHP| (2.0–3.0 eV, gray).",
-        width_in=6.20,
-    )
-    doc.add_page_break()
-    add_figure_page(
-        doc, FIG_DIR / "Fig_7_sensitivity_afm.png", "Figure 7.",
-        "Thermochemical sensitivity checks and α-Cr₂O₃(0001) spin-state diagnostics. (a) Selectivity rank stability heatmap across harmonic frequency floors ν_min = 25, 50, 75, and 100 cm⁻¹ for all 16 CO₂-selective sorbents (* indicates uniform AFM Cr₂O₃), demonstrating exact rank invariance of the Top-5 leads. (b) Rank trajectories across shared host Hessian subspace size k = 1, 2, and ≤3 for the 12 non-Cr₂O₃ selective sorbents (using post-escape R49; ΔΔG spreads across k in parentheses in kJ mol⁻¹). (c) Spin-resolved Cr 3d PDOS of R47 comparing FM CO₂-bound (red), AFM clean host (orange; exhibiting metallic bottom-layer states at E_F), and AFM CO₂-bound (blue; opening a gap with DOS(E_F) = 0.00 eV⁻¹; dashed negative curves show spin-down states). (d) Atom-resolved local Cr magnetic moments (Cr1–Cr12) contrasting FM (~+2.8 to +3.4 μ_B) and 6-up/6-down layer-alternating AFM ordering.",
-        width_in=6.20,
-    )
-
-    # ==========================================================
-    # SUPPORTING INFORMATION
-    # ==========================================================
-    doc.add_page_break()
-    add_heading(doc, "Supporting Information", 1)
-    add_heading(doc, "List of Supporting Tables", 2)
 
     add_booktabs_table(
         doc,
@@ -756,7 +756,6 @@ def build_doc():
         font_size=7.4,
     )
 
-    doc.add_page_break()
     s4_rows = []
     for rk, row in REV50.iterrows():
         tag = "*" if rk in (36, 46, 47, 48) else ("†" if rk == 49 else ("‡" if rk == 23 else ""))
@@ -775,24 +774,66 @@ def build_doc():
         font_size=7.4,
     )
 
-    doc.add_page_break()
-    add_heading(doc, "List of Supporting Figures", 2)
+    # ==========================================================
+    # LIST OF FIGURES (Scheme 1, Figures 1–7, and Figures S1–S3)
+    # ==========================================================
+    add_heading(doc, "List of Figures", 1, page_break_before=True)
+    fig_layout_log = []
+
+    add_figure_page(
+        doc, FIG_DIR / "Scheme_1_workflow.png", "Scheme 1.",
+        "Six-stage multi-fidelity uMLIP-to-DFT screening and validation workflow. Stage 1 screens 1,000 oxide–modifier interfaces across 20 slabs and 50 surface states with MACE r²SCAN; Stage 2 filters 884 H₂O-evaluated and 409 four-model cross-scored candidates (MACE-MH-1, SevenNet-Omni-i12, Orb-v3, UMA-S-1.2.1) to 47 strict and 59 widened eligible interfaces; Stage 3 advances 50 diversity-capped interfaces (t-ZrO₂ right-censored at the 6/6 cap) to PBE-D3(BJ)+U periodic DFT (500 eV, 150 slab and 2 gas calculations); Stage 4 evaluates site-matched local partial Hessians (ν_min = 50 cm⁻¹) and resolves imaginary modes for Top-5 leads R23 and R49; Stage 5 performs uniform AFM α-Cr₂O₃(0001) checks, bare ZnO/ZrO₂ and modifier-anchoring controls (E_bind), and LOBSTER 6.0.0 COOP/ICOHP projections (spilling ≤ 1.74%); Stage 6 identifies 16 equilibrium CO₂-selective sorbents at 298.15 K, 400 ppm CO₂, and 50% RH, led by five non-magnetic zero-imaginary-mode minima (R29, R49, R23, R50, R12).",
+        max_width_in=6.25, start_new_page=False, first_on_heading_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_1_screening_landscape.png", "Figure 1.",
+        "Combinatorial screening landscape, modifier selectivity shifts, and consensus selection window across 1,000 interfaces. (a) Stage-1 MACE r²SCAN CO₂ electronic binding energy (ΔE) distribution for the full library (1,000 interfaces, shaded purple) overlaid with the 50 DFT-promoted candidates (blue outline). (b) Stage-1 MACE r²SCAN H₂O ΔE distribution across the 884 interfaces passing initial placement/integrity checks (shaded teal) compared with the 50 DFT-promoted candidates (orange outline). (c) Four-stage alluvial flow tracing all 1,000 interfaces from the five 200-interface oxide families through initial MACE binding channels (337 terrace carbonate, 262 covalent carbamate, 385 physisorbed, 16 other), four-model cross-scoring (409 scored vs 591 not cross-scored), and uniform-AFM DFT outcomes (16 CO₂-selective sorbents, 34 non-selective DFT systems, 950 MLIP-only). (d) MACE r²SCAN modifier-induced selectivity shift ΔΔE(mod) − ΔΔE(F01) across 20 oxide slabs and 49 modifiers (F02–F50); negative blue cells indicate improved CO₂ selectivity relative to the bare F01 slab, blank columns (such as F19, F42, and F47) indicate interfaces omitted prior to H₂O scoring, and yellow stars denote the 16 DFT-verified selective sorbents. (e) Four-model consensus CO₂ ΔE versus ΔΔE across the 409 cross-scored interfaces, showing excluded points (gray, 350), strict selection bounds (blue dots and dotted box, 47), and widened bounds (orange diamonds and dashed box, +12); 50 of these 59 eligible candidates were evaluated by periodic DFT (listed in Table S4).",
+        max_width_in=6.15, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_2_mlip_errors.png", "Figure 2.",
+        "uMLIP error structure and DFT structural-rearrangement outliers against uniform-AFM PBE-D3(BJ)+U targets (n = 50). (a) Selection-consensus versus DFT ΔΔE parity with ±15 kJ mol⁻¹ shaded band; red diamonds mark DFT-rearrangement/spin outliers R07 (dissociative H₂O on Fe₂O₃), R20 (host proton rearrangement on CeO₂(111)–OH), and R37 (U = 0 NiO). (b) Separated maximum absolute errors (MaxAE) across CO₂ ΔE, H₂O ΔE, and ΔΔE for all six estimators, all peaking on R07. (c) Selection-consensus CO₂ residual (ML − DFT) versus DFT CO₂ ΔE showing the all-50 OLS slope (−0.50, solid red) and the attenuated slope excluding R20 (−0.29, dashed teal; Theil–Sen −0.28), alongside R20 (−127 kJ mol⁻¹) and AFM R47 (+26 kJ mol⁻¹). (d) Joint MAE progression across all 50 systems, the clean protocol subset (n = 48 excluding R20/R37), and n = 47 (further excluding dissociative R07). (e) Metallic 3D ball-and-stick comparisons between MLIP-relaxed inputs and VASP-relaxed products for R07 H₂O (O–H dissociation onto Fe₂O₃) and R20 host (proton H28 hopping from O7 to O13). (f) Per-system CO₂ absolute errors grouped by oxide family (individual blue points), showing family means (red horizontal bars) and non-negative 2,000-resample bootstrap 95% confidence intervals (red vertical bars plotted when n ≥ 3).",
+        max_width_in=6.05, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_3_benchmark_ranking.png", "Figure 3.",
+        "Uniform-AFM uMLIP benchmarking, classification ranking, and uncertainty calibration (n = 50). (a) Target-resolved MAEs (CO₂ ΔE, H₂O ΔE, ΔΔE) across all six estimators with 10,000-resample bootstrap 95% confidence intervals. (b) Precision–Recall step curves and Average Precision (AP) for identifying ΔΔE_DFT < 0 (positive class prevalence 25/50 = 0.500, horizontal dotted line). (c) Paired 10,000-resample bootstrap 95% confidence intervals for Selection consensus minus retrospective 3-model mean using a single sign convention (positive ΔMAE favors 3-model mean; negative 100×ΔAP favors 3-model mean; red intervals exclude zero). (d) Absolute selectivity error |ΔΔE_ML − ΔΔE_DFT| versus four-model CO₂ spread σ, demonstrating uncalibrated uncertainty where major physical failures (R07, R20) are not flagged by high σ.",
+        max_width_in=6.15, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_4_dft_energetics.png", "Figure 4.",
+        "DFT direct air capture thermochemistry at 298.15 K, 400 ppm CO₂, and 50% RH (site-matched partial Hessians, ν_min = 50 cm⁻¹). (a) CO₂ ΔG versus H₂O ΔG across all 50 interfaces; the shaded upper-left wedge marks equilibrium CO₂ selectivity (ΔG(CO₂) < 0 and ΔΔG = ΔG(CO₂) − ΔG(H₂O) < 0), containing 16 selective sorbents (blue dots; Top-5 leads starred gold) and 34 non-selective systems (gray). (b) Ranked ΔΔG for all 16 selective sorbents (blue Top-5, red AFM Cr₂O₃*, teal remaining selective sorbents). (c) ΔΔG box-and-strip distributions across the clean protocol cohort (n = 48) grouped by CO₂ binding motif, showing median, interquartile range, whiskers, and all individual interfaces (orange dots). (d) Individual ΔΔG values resolved by chemical modifier class (n = 48); black vertical bars indicate medians only for classes with n ≥ 3 (* marks single-member classes). (e) Signed thermodynamic energy decomposition (ΔE_elec, ΔZPE, ΔH_therm, −TΔS, and total ΔG_ads) for lead R29 (ZnO/DBN), highlighting how gas-phase entropy loss offsets ~60% of electronic binding.",
+        max_width_in=6.15, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_5_top5_structures_thermo.png", "Figure 5.",
+        "Atomic geometries, equilibrium temperature sweeps, and bare-oxide controls for the five non-magnetic zero-imaginary-mode leading sorbents. (a) Uncropped metallic 3D ball-and-stick views of CO₂-bound R29 (ZnO/DBN), R49 (t-ZrO₂/MEA), R23 (ZnO/piperazine), R50 (t-ZrO₂/DETA), and R12 (t-ZrO₂/EDA) with the shared atomic color key, showing surface carbonate/monodentate-like CO₂ binding and shortest CO₂···modifier distances (dashed orange lines, 2.35–4.36 Å). (b) Individual CO₂ and H₂O adsorption free energies (ΔG) at 298.15 K, 400 ppm CO₂, and 50% RH. (c) Equilibrium CO₂ ΔG temperature profiles at 400 ppm CO₂, yielding ΔG = 0 crossover temperatures of 418–487 K (vertical dotted line at 298.15 K). (d) Competitive ΔΔG comparison against matched bare-oxide controls: bare ZnO(10−10) is already selective (ΔΔG = −12.76 kJ mol⁻¹), whereas bare t-ZrO₂(101) is non-selective (+0.84 kJ mol⁻¹) and turns CO₂-selective via indirect modifier promotion.",
+        max_width_in=6.05, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_6_lobster_coop.png", "Figure 6.",
+        "LOBSTER 6.0.0 chemical bonding analysis across the five leading CO₂-selective sorbents (spilling 0.98%–1.74%, spin-summed per bond). (a) Energy-resolved pCOOP curves (E − E_F) comparing CO₂ C–O_surf (solid blue) and M–O_ads (solid teal) surface bonds against H₂O surface interactions (M–O_H2O + O_surf···H, dash-dot orange) and the isolated gas-phase CO₂ reference (scaled ×0.2, dashed gray). (b) Internal CO₂ C–O bond weakening (−ICOHP for C–O_ads1 and C–O_ads2) relative to the unperturbed gas-phase CO₂ mean (18.36 eV, dashed red line) plotted alongside newly formed C–O_surf bonds (~10.3–10.4 eV). (c) Comparison of summed formed CO₂ surface-channel |ICOHP| (light blue), net CO₂ covalent balance Δ|ICOHP| after subtracting 9.19–9.67 eV of internal C–O weakening (+2.7 to +5.5 eV, dark blue), and summed H₂O surface-channel |ICOHP| (2.0–3.0 eV, gray).",
+        max_width_in=6.20, start_new_page=True, layout_log=fig_layout_log,
+    )
+    add_figure_page(
+        doc, FIG_DIR / "Fig_7_sensitivity_afm.png", "Figure 7.",
+        "Thermochemical sensitivity checks and α-Cr₂O₃(0001) spin-state diagnostics. (a) Selectivity rank stability heatmap across harmonic frequency floors ν_min = 25, 50, 75, and 100 cm⁻¹ for all 16 CO₂-selective sorbents (* indicates uniform AFM Cr₂O₃), demonstrating exact rank invariance of the Top-5 leads. (b) Rank trajectories across shared host Hessian subspace size k = 1, 2, and ≤3 for the 12 non-Cr₂O₃ selective sorbents (using post-escape R49; ΔΔG spreads across k in parentheses in kJ mol⁻¹). (c) Spin-resolved Cr 3d PDOS of R47 comparing FM CO₂-bound (red), AFM clean host (orange; exhibiting metallic bottom-layer states at E_F), and AFM CO₂-bound (blue; opening a gap with DOS(E_F) = 0.00 eV⁻¹; dashed negative curves show spin-down states). (d) Atom-resolved local Cr magnetic moments (Cr1–Cr12) contrasting FM (~+2.8 to +3.4 μ_B) and 6-up/6-down layer-alternating AFM ordering.",
+        max_width_in=6.20, start_new_page=True, layout_log=fig_layout_log,
+    )
     add_figure_page(
         doc, FIG_DIR / "Fig_S1_vib_diagnostics.png", "Figure S1.",
         "Vibrational thermochemistry and saddle-resolution diagnostics across the 50 DFT triplets. (a) Parity plot of baseline versus final site-matched ΔΔG (outliers correspond to saddle escapes in R23 H₂O and R49 CO₂). (b) Distribution of ΔΔG shifts relative to ν_min = 50 cm⁻¹ when varying the harmonic frequency floor to 25, 75, and 100 cm⁻¹ (box = IQR, orange line = median, circles = individual systems). (c) Complete Hessian outcome accounting summing to Σ = 50 triplets: 32 clean initial 0-imaginary-mode minima, 2 selective sorbents escaped to 0 imaginary modes (R23, R49), 3 lower-ranked selective sorbents retaining baseline or sub-floor modes (R03, R13, R14), and 13 non-selective interfaces with residual modes. (d) Temperature–relative-humidity ΔΔG map for R29 (ZnO/DBN) computed using the Buck (1996) vapor-pressure correlation; gold star denotes the 298.15 K, 50% RH reference condition.",
-        width_in=6.15,
+        max_width_in=6.15, start_new_page=True, layout_log=fig_layout_log,
     )
-    doc.add_page_break()
     add_figure_page(
         doc, FIG_DIR / "Fig_S2_electronic_descriptors.png", "Figure S2.",
-        "Electronic and geometric descriptors across the clean protocol-controlled DFT cohort (n = 48; red diamonds show excluded R20 and R37). (a) Bader net CO₂ charge q(CO₂) versus electronic CO₂ binding energy ΔE(CO₂), separating negatively charged carbamates (~−0.33 to −0.48 e) from carbonates/bicarbonates (~−0.12 to −0.29 e). (b) Adsorbed O–C–O bond angle ∠OCO versus mean C–O bond elongation Δd(C–O) relative to gas-phase CO₂ (1.177 Å). (c) Null Spearman rank correlations ρ of q(CO₂), ∠OCO, occupied adsorbate p-band centroid ε_p, and Fermi-level shift ΔE_F against CO₂ ΔG (blue) and selectivity ΔΔG (orange); gray shading indicates the p ≥ 0.05 insignificance band (|ρ| ≤ 0.285). (d) Full pairwise Spearman rank correlation matrix linking thermodynamic outputs and electronic/geometric descriptors.",
-        width_in=6.15,
+        "Electronic and geometric descriptors across the clean protocol-controlled DFT cohort (n = 48; red diamonds show excluded R20 and R37). (a) Bader net CO₂ charge q(CO₂) versus electronic CO₂ binding energy ΔE(CO₂), separating negatively charged carbamates (−0.48 to −0.32 e) from carbonates/bicarbonates (−0.29 to −0.12 e). (b) Adsorbed O–C–O bond angle ∠OCO versus mean C–O bond elongation Δd(C–O) relative to gas-phase CO₂ (1.177 Å; Spearman ρ = −0.95). (c) Null Spearman rank correlations ρ of q(CO₂), ∠OCO, occupied adsorbate p-band centroid ε_p, and Fermi-level shift ΔE_F against CO₂ ΔG (blue) and selectivity ΔΔG (orange); gray shading indicates the p ≥ 0.05 insignificance band (|ρ| ≤ 0.285). (d) Full pairwise Spearman rank correlation matrix linking thermodynamic outputs and electronic/geometric descriptors.",
+        max_width_in=6.15, start_new_page=True, layout_log=fig_layout_log,
     )
-    doc.add_page_break()
     add_figure_page(
         doc, FIG_DIR / "Fig_S3_pareto_and_cr2o3_layers.png", "Figure S3.",
-        "Secondary Pareto trade-off and layer-resolved α-Cr₂O₃(0001) electronic structure. (a) Uptake (CO₂ ΔG) versus selectivity (ΔΔG) across all 16 CO₂-selective sorbents, highlighting the 8-member non-dominated Pareto subset (blue circles and dashed line, led by R29, R49, R50, R12) versus 8 dominated systems (gray). (b) Cr z-coordinate-resolved 3d DOS(E_F) and local band gaps across the four Cr layers of the Cr₁₂O₁₈ slab in R47 under uniform AFM ordering (U_eff = 3.50 eV), showing that clean-host metallicity resides at the undercoordinated bottom Cr layer (z = 8.50 Å, orange) whereas CO₂ adsorption drives DOS(E_F) to 0.00 eV⁻¹ (blue squares) and opens a 0.51–1.46 eV gap (green triangles) across all Cr ions.",
-        width_in=6.25,
+        f"Secondary Pareto trade-off and layer-resolved α-Cr₂O₃(0001) electronic structure. (a) Uptake (CO₂ ΔG) versus selectivity (ΔΔG) across all 16 CO₂-selective sorbents, highlighting the {n_pareto}-member non-dominated Pareto subset ({pareto_str}; blue circles and dashed line) versus {n_dom} dominated systems (gray). (b) Cr z-coordinate-resolved 3d DOS(E_F) and local band gaps across the four Cr layers of the Cr₁₂O₁₈ slab in R47 under uniform AFM ordering (U_eff = 3.50 eV), showing that clean-host metallicity resides at the undercoordinated bottom Cr layer (z = 8.50 Å, orange) whereas CO₂ adsorption drives DOS(E_F) to 0.00 eV⁻¹ (blue squares) and opens a 0.51–1.46 eV gap (green triangles) across all Cr ions.",
+        max_width_in=6.25, start_new_page=True, layout_log=fig_layout_log,
     )
 
     try:
@@ -850,11 +891,18 @@ def build_doc():
                         if k not in ref_seen:
                             ref_seen.append(k)
 
+    n_manual_breaks = len(doc._element.body.findall(f".//{{{qn('w:br').split('}')[0][1:]}}}br[@{{{qn('w:type').split('}')[0][1:]}}}type='page']"))
     print(f"Saved {dl_saved} and {OUT_REPO}")
     print(f"Process-language audit: {audit}")
     print(f"Non-fabrication audit: {fab_audit}")
+    print(f"Manual page breaks (<w:br type=page>): {n_manual_breaks}")
+    print("Figure page-fit log (label, width_in, img_h_in, cap_h_in, total_in):")
+    for item in fig_layout_log:
+        print(" ", item)
     print(f"Order -> Tables={ord_t} | SI_Tables={ord_ts} | Figs={ord_f} | SI_Figs={ord_fs} | Refs={ref_seen[:5]}..{ref_seen[-5:]} (n={len(ref_seen)})")
     print(f"Paragraphs: {len(doc.paragraphs)}, Tables: {len(doc.tables)}, InlineShapes: {len(doc.inline_shapes)}")
+    assert n_manual_breaks == 0, f"Unexpected manual page breaks: {n_manual_breaks}"
+    assert all(item[4] < 9.70 for item in fig_layout_log), f"Figure page height exceeded A4 usable space: {fig_layout_log}"
     assert all(v == 0 for v in audit.values()), f"Forbidden process language detected: {audit}"
     assert all(v == 0 for v in fab_audit.values()), f"Fabricated token detected: {fab_audit}"
     assert ord_t == [str(i) for i in range(1, 9)], f"Main table order off: {ord_t}"

@@ -1346,8 +1346,8 @@ def make_fig_s3(metrics, rev50):
         if not dom:
             nd.append(i)
     nd = sorted(nd, key=lambda i: x_p[i])
-    ax.scatter(x_p, y_p, s=26, c="#94A3B8", label="Dominated")
-    ax.scatter(x_p[nd], y_p[nd], s=42, c=BLUE, ec="white", lw=0.4, zorder=4, label="Pareto (8)")
+    ax.scatter(x_p, y_p, s=26, c="#94A3B8", label=f"Dominated ({len(hits) - len(nd)})")
+    ax.scatter(x_p[nd], y_p[nd], s=42, c=BLUE, ec="white", lw=0.4, zorder=4, label=f"Pareto ({len(nd)})")
     ax.plot(x_p[nd], y_p[nd], "--", c=BLUE, lw=1.1, zorder=3)
     for i in nd:
         rk = rks[i]
