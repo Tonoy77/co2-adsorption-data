@@ -120,6 +120,22 @@ def style_ax(ax, grid_axis="both"):
     ax.set_axisbelow(True)
 
 
+def fmt_chem(s: str) -> str:
+    """Format plain oxide formulas into crisp Arial mathtext subscripts."""
+    for plain, sub in (
+        ("Al2O3", "Al$_2$O$_3$"),
+        ("CeO2", "CeO$_2$"),
+        ("Cr2O3", "Cr$_2$O$_3$"),
+        ("Fe2O3", "Fe$_2$O$_3$"),
+        ("SiO2", "SiO$_2$"),
+        ("SnO2", "SnO$_2$"),
+        ("TiO2", "TiO$_2$"),
+        ("ZrO2", "ZrO$_2$"),
+    ):
+        s = s.replace(plain, sub)
+    return s
+
+
 def panel_tag(ax, letter, dx=-0.16, dy=1.04):
     """Bold outer (a), (b), ... panel tag matching Digital Discovery proof (no title above plot)."""
     ax.text(dx, dy, f"({letter})", transform=ax.transAxes,
@@ -174,7 +190,7 @@ def draw_metallic_panel(ax, atoms, sel_idx, fg_idx, d1, d2, vecs, size=1.75, sti
 # SCHEME 1: MULTI-FIDELITY SCREENING WORKFLOW (17 x 7.5 cm)
 # ============================================================
 def make_scheme_1(metrics):
-    fig, ax = plt.subplots(figsize=(W_CM * CM, 7.5 * CM), dpi=300)
+    fig, ax = plt.subplots(figsize=(W_CM * CM, 7.5 * CM), dpi=400)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 36)
     ax.axis("off")
@@ -189,14 +205,16 @@ def make_scheme_1(metrics):
         (51.1, 14.5, 14.8, 19.5, "#FAF5FF", "#7E22CE", "4. RRHO Vib.",
          "Site-matched\nHessians (50)\n50 cm$^{-1}$ floor\nSaddle escapes:\nR23, R49 (0 imag)"),
         (67.8, 14.5, 14.8, 19.5, "#FEF2F2", "#B91C1C", "5. Spin & COOP",
-         "AFM Cr$_2$O$_3$ (all 4)\nBare ZnO/ZrO$_2$ ΔG\nLOBSTER 6.0.0\nCO$_2$, H$_2$O & gas CO$_2$\n(spill ≤ 1.74%)"),
+         "AFM Cr$_2$O$_3$ (all 4)\nBare ZnO/ZrO$_2$ ΔG\nMod. E$_{\\mathrm{bind}}$ (Top-5)\nLOBSTER 6.0.0\n(spill ≤ 1.74%)"),
         (84.5, 14.5, 14.5, 19.5, "#ECFEFF", "#0E7490", "6. Shortlist",
-         "16 DAC hits\n(298.15 K, 400 ppm,\n50% RH)\nTop-5 non-mag.:\nR29, R49, R23,\nR50, R12"),
+         "16 selective\nsorbents (298 K,\n400 ppm, 50% RH)\nTop-5 non-mag.:\nR29, R49, R23,\nR50, R12"),
     ]
     for x, y, w, h, fc, ec, head, body in boxes:
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.8", fc=fc, ec=ec, lw=1.15))
-        ax.text(x + w / 2, y + h - 1.3, head, ha="center", va="top", fontsize=6.4, fontweight="bold", color=ec)
-        ax.text(x + w / 2, y + h / 2 - 1.5, body, ha="center", va="center", fontsize=5.6, color=INK, linespacing=1.28)
+        ax.add_patch(FancyBboxPatch((x + 0.25, y - 0.30), w, h, boxstyle="round,pad=0.25,rounding_size=0.8",
+                                    fc="#E2E8F0", ec="none", alpha=0.7, zorder=1))
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.8", fc=fc, ec=ec, lw=1.15, zorder=2))
+        ax.text(x + w / 2, y + h - 1.3, head, ha="center", va="top", fontsize=6.4, fontweight="bold", color=ec, zorder=3)
+        ax.text(x + w / 2, y + h / 2 - 1.5, body, ha="center", va="center", fontsize=5.5, color=INK, linespacing=1.26, zorder=3)
 
     for i in range(len(boxes) - 1):
         x1 = boxes[i][0] + boxes[i][2] + 0.32
@@ -209,9 +227,9 @@ def make_scheme_1(metrics):
     ax.text(50.0, 6.4,
             "Scope: 50/59 eligible interfaces evaluated by DFT (ZrO$_2$ right-censored at 6/6 cap). uMLIP comparisons carry 10,000-resample\n"
             "paired bootstrap CIs on the uniform AFM DFT cohort (n = 50 / 48 clean). Single-site 400 ppm / 50% RH equilibrium ranking;\n"
-            "Top-5 are 0-imaginary-mode non-magnetic minima (3 lower hits carry R03 baseline or sub-floor R13/R14 modes).",
+            "Top-5 are 0-imaginary-mode non-magnetic minima (3 lower sorbents carry R03 baseline or sub-floor R13/R14 modes).",
             ha="center", va="center", fontsize=5.8, color="#334155", linespacing=1.34)
-    fig.savefig(OUT / "Scheme_1_workflow.png", dpi=300, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(OUT / "Scheme_1_workflow.png", dpi=400, bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
 
 
@@ -239,7 +257,7 @@ def _sankey_ribbon(ax, x0, y0_bot, y0_top, x1, y1_bot, y1_top, color, alpha=0.38
 
 
 def make_fig_1(m1000, m409, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=400)
     gs = fig.add_gridspec(4, 1, height_ratios=[0.66, 1.05, 1.30, 1.30], hspace=0.46)
 
     # (a) & (b) Side-by-side initial MACE CO2 and H2O binding distributions (top row)
@@ -413,7 +431,7 @@ def make_fig_1(m1000, m409, rev50):
         ax.axvline(x, c="white", lw=0.7)
         ax.text(x + n / 2, 1.015, fname, ha="center", va="bottom", transform=ax.get_xaxis_transform(), fontsize=7.0, fontweight="bold")
         x += n
-    ax.set_yticks(range(20), [s.rsplit("_", 1)[0] for s in mat.index], fontsize=6.6)
+    ax.set_yticks(range(20), [fmt_chem(s.rsplit("_", 1)[0]) for s in mat.index], fontsize=6.6)
     ax.set_xticks(range(0, 49, 4), [c.split("_")[0] for c in mat.columns[::4]], fontsize=7.0)
     ax.set(xlabel="Modifier ID (F02–F50)", ylabel="Oxide slab")
 
@@ -449,7 +467,7 @@ def make_fig_1(m1000, m409, rev50):
     style_ax(ax)
     ax.legend(loc="upper right", ncol=3, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    fig.savefig(OUT / "Fig_1_screening_landscape.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_1_screening_landscape.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -462,7 +480,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
     keys = list(models.keys())
     mnames = ["Sel.", "3-mod.", "MACE", "7Net", "Orb-v3", "UMA"]
 
-    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=400)
     gs = fig.add_gridspec(4, 2, height_ratios=[0.95, 0.95, 1.25, 0.95], hspace=0.54, wspace=0.40)
 
     # (a) Parity on uniform AFM DFT targets
@@ -586,7 +604,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
             bs = [rng.choice(vals, size=len(vals), replace=True).mean() for _ in range(2000)]
             lo, hi = np.percentile(bs, [2.5, 97.5])
             ax.vlines(i_ox, max(0.0, lo), hi, colors=RED, lw=1.1, zorder=4)
-    lbls_ox = [f"{ox}\n(n={int((df_ox.Oxide==ox).sum())})" for ox in order_ox]
+    lbls_ox = [f"{fmt_chem(ox)}\n(n={int((df_ox.Oxide==ox).sum())})" for ox in order_ox]
     ax.set_xticks(xx_ox, lbls_ox, fontsize=7.5)
     ax.set(ylim=(-3, 138), ylabel="CO$_2$ |Error| (kJ mol$^{-1}$)")
     ax.annotate("R20 (127)", (order_ox.index("CeO2"), 126.9), xytext=(8, -6), textcoords="offset points",
@@ -598,7 +616,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
     ax.legend(handles=handles, loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
-    fig.savefig(OUT / "Fig_2_mlip_errors.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_2_mlip_errors.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -612,7 +630,7 @@ def make_fig_3(metrics, rev50, base50, preds3):
     mnames = ["Sel.", "3-mod.", "MACE", "7Net", "Orb-v3", "UMA"]
     boot = metrics["bootstrap_cis"]
 
-    fig = plt.figure(figsize=(W_CM * CM, 16.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 16.0 * CM), dpi=400)
     gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.38)
 
     # (a) MAE + bootstrap 95% CI on uniform AFM targets
@@ -690,15 +708,15 @@ def make_fig_3(metrics, rev50, base50, preds3):
     ax.set(xlabel="Spread σ (kJ mol$^{-1}$)", ylabel="|ΔΔE error| (kJ mol$^{-1}$)", ylim=(-5, 175))
     style_ax(ax)
 
-    fig.savefig(OUT / "Fig_3_benchmark_ranking.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_3_benchmark_ranking.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
 # ============================================================
-# FIGURE 4: DFT ENERGETICS, 16 DAC HITS, MOTIFS, MODIFIERS (17 x 21 cm)
+# FIGURE 4: DFT ENERGETICS, 16 SELECTIVE SORBENTS, MOTIFS, MODIFIERS (17 x 21 cm)
 # ============================================================
 def make_fig_4(metrics, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 21.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 21.0 * CM), dpi=400)
     gs = fig.add_gridspec(3, 2, height_ratios=[1.05, 1.0, 0.90], hspace=0.44, wspace=0.38)
 
     # (a) dG_CO2 vs dG_H2O
@@ -709,8 +727,8 @@ def make_fig_4(metrics, rev50):
     ax.fill_between([-75, 0], [-75, 0], [50, 50], color="#DCFCE7", alpha=0.55, zorder=0)
     ax.plot([-75, 60], [-75, 60], "--", c=GRAY, lw=0.85)
     ax.axvline(0, c=GRAY, ls=":", lw=0.8); ax.axhline(0, c=GRAY, ls=":", lw=0.8)
-    ax.scatter(non.dG_CO2, non.dG_H2O, s=18, c="#94A3B8", alpha=0.75, label="Non-hits (34)")
-    ax.scatter(hits.dG_CO2, hits.dG_H2O, s=30, c=BLUE, ec="white", lw=0.35, label="DAC hits (16)", zorder=3)
+    ax.scatter(non.dG_CO2, non.dG_H2O, s=18, c="#94A3B8", alpha=0.75, label="Non-sel. (34)")
+    ax.scatter(hits.dG_CO2, hits.dG_H2O, s=30, c=BLUE, ec="white", lw=0.35, label="Selective (16)", zorder=3)
     top5 = [29, 49, 23, 50, 12]
     ax.scatter(rev50.loc[top5, "dG_CO2"], rev50.loc[top5, "dG_H2O"], s=58, marker="*", c="#FACC15", ec=INK, lw=0.6, label="Top-5", zorder=4)
     ax.annotate("R07 (+154)", (rev50.loc[7, "dG_CO2"], rev50.loc[7, "dG_H2O"]), xytext=(-44, 6),
@@ -733,7 +751,7 @@ def make_fig_4(metrics, rev50):
     ax.legend(handles=[
         Line2D([0], [0], color=BLUE, lw=4.5, label="Top-5"),
         Line2D([0], [0], color=RED, lw=4.5, label="Cr$_2$O$_3$ AFM*"),
-        Line2D([0], [0], color=TEAL, lw=4.5, label="Other hits"),
+        Line2D([0], [0], color=TEAL, lw=4.5, label="Other sel."),
     ], loc="lower left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "x")
 
@@ -784,7 +802,7 @@ def make_fig_4(metrics, rev50):
     ax = fig.add_subplot(gs[2, :])
     panel_tag(ax, "e", dx=-0.10, dy=1.05)
     r29 = rev50.loc[29]
-    terms = ["ΔE_elec", "ΔZPE", "ΔH_therm", "−TΔS", "ΔG_ads"]
+    terms = ["ΔE$_{\\mathrm{elec}}$", "ΔZPE", "ΔH$_{\\mathrm{therm}}$", "−TΔS", "ΔG$_{\\mathrm{ads}}$"]
     co2_v = [r29.dE_CO2_Stage4_kJ, r29.dZPE_CO2, r29.dH_corr_CO2 - r29.dZPE_CO2, r29.dG_corr_CO2 - r29.dH_corr_CO2, r29.dG_CO2]
     h2o_v = [r29.dE_H2O_Stage4_kJ, r29.dZPE_H2O, r29.dH_corr_H2O - r29.dZPE_H2O, r29.dG_corr_H2O - r29.dH_corr_H2O, r29.dG_H2O]
     x_w = np.arange(len(terms))
@@ -799,7 +817,7 @@ def make_fig_4(metrics, rev50):
     ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
-    fig.savefig(OUT / "Fig_4_dft_energetics.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_4_dft_energetics.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -807,7 +825,7 @@ def make_fig_4(metrics, rev50):
 # FIGURE 5: ENLARGED TOP-5 METALLIC 3D STRUCTURES + THERMO + BARE dG (17 x 22 cm)
 # ============================================================
 def make_fig_5(metrics, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=400)
     gs = fig.add_gridspec(3, 3, height_ratios=[1.15, 1.15, 1.10], hspace=0.34, wspace=0.28)
 
     top5 = [
@@ -932,7 +950,7 @@ def make_fig_5(metrics, rev50):
     ax.set(ylim=(-38, 6), ylabel="ΔΔG (kJ mol$^{-1}$)")
     style_ax(ax, "y")
 
-    fig.savefig(OUT / "Fig_5_top5_structures_thermo.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_5_top5_structures_thermo.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -976,7 +994,7 @@ def make_fig_6(metrics):
                 return int(ps[0])
         return 1
 
-    fig = plt.figure(figsize=(W_CM * CM, 15.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 15.0 * CM), dpi=400)
     gs = fig.add_gridspec(2, 2, height_ratios=[1.15, 1.0], hspace=0.42, wspace=0.34)
     gs_top = gs[0, :].subgridspec(1, 5, wspace=0.14)
 
@@ -998,8 +1016,8 @@ def make_fig_6(metrics):
                   + [find_idx_by_pair(dw / "ICOHPLIST.lobster", x["pair"]) for x in lob["h2o_bound"][rk]["H_bonds"]])
         ew, y_w = parse_coopcar_curves(dw / "COOPCAR.lobster", idxs_w)
 
-        ax.plot(y_cs, e, c=BLUE, lw=1.2, label="C–O_s")
-        ax.plot(y_m, e, c=TEAL, lw=1.0, label="M–O")
+        ax.plot(y_cs, e, c=BLUE, lw=1.2, label="C–O$_{\\mathrm{surf}}$")
+        ax.plot(y_m, e, c=TEAL, lw=1.0, label="M–O$_{\\mathrm{ads}}$")
         ax.plot(y_w, ew, c=ORANGE, lw=0.95, ls="-.", label="H$_2$O")
         ax.plot(c_gas * 0.2, e_gas, c=GRAY, lw=0.85, ls="--", label="Gas×0.2")
         ax.axhline(0, c=INK, ls=":", lw=0.7)
@@ -1007,7 +1025,7 @@ def make_fig_6(metrics):
         ax.text(0.5, 0.96, rk, transform=ax.transAxes, ha="center", va="top", fontsize=8.0, fontweight="bold")
         ax.set(xlim=(-0.18, 0.34), ylim=(-11, 3.5))
         if i == 0:
-            ax.set_ylabel("E − E_F (eV)")
+            ax.set_ylabel("E − E$_{\\mathrm{F}}$ (eV)")
         else:
             ax.set_yticklabels([])
         if i == 2:
@@ -1025,9 +1043,9 @@ def make_fig_6(metrics):
     co2 = [abs(lob["co2_bound"][rk]["C_Oads_2"]["ICOHP"]) for rk in top5]
     csurf = [abs(lob["co2_bound"][rk]["C_Osurf"]["ICOHP"]) for rk in top5]
     ax.axhline(gas_co, c=RED, ls="--", lw=1.1, label=f"Gas CO$_2$ ({gas_co:.2f})")
-    ax.bar(xx - 0.24, co1, 0.22, color=ORANGE, label="C–O_ads1")
-    ax.bar(xx, co2, 0.22, color="#F59E0B", label="C–O_ads2")
-    ax.bar(xx + 0.24, csurf, 0.22, color=BLUE, label="C–O_surf")
+    ax.bar(xx - 0.24, co1, 0.22, color=ORANGE, label="C–O$_{\\mathrm{ads1}}$")
+    ax.bar(xx, co2, 0.22, color="#F59E0B", label="C–O$_{\\mathrm{ads2}}$")
+    ax.bar(xx + 0.24, csurf, 0.22, color=BLUE, label="C–O$_{\\mathrm{surf}}$")
     ax.set_xticks(xx, top5, fontsize=8.0)
     ax.set(ylim=(0, 24.5), ylabel="−ICOHP (eV)")
     ax.legend(loc="upper center", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
@@ -1052,7 +1070,7 @@ def make_fig_6(metrics):
     ax.legend(loc="upper center", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
-    fig.savefig(OUT / "Fig_6_lobster_coop.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_6_lobster_coop.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -1060,7 +1078,7 @@ def make_fig_6(metrics):
 # FIGURE 7: SENSITIVITY (FLOOR + POST-ESCAPE k) & Cr2O3 AFM (17 x 16.5 cm, 2x2; Pareto -> SI)
 # ============================================================
 def make_fig_7(metrics, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 16.5 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 16.5 * CM), dpi=400)
     gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.38)
 
     # (a) Frequency-floor rank heatmap (16 hits)
@@ -1084,7 +1102,7 @@ def make_fig_7(metrics, rev50):
         ax.text(c, r, str(val), ha="center", va="center", fontsize=7.0, fontweight="bold", color="white" if val <= 5 else INK)
     ax.set_xticks(range(4), ["25", "50", "75", "100"], fontsize=8.0)
     ax.set_yticks(range(len(hits)), [f"R{r:02d}{'*' if r in (36,46,47,48) else ''}" for r in hits.index], fontsize=7.0)
-    ax.set(xlabel="Floor ν_min (cm$^{-1}$)", ylabel="DAC hit (*AFM)")
+    ax.set(xlabel="Floor ν$_{\\mathrm{min}}$ (cm$^{-1}$)", ylabel="Selective sorbent (*AFM)")
 
     # (b) Rank-vs-k (post-escape R49 consistent with Table 4!)
     ax = fig.add_subplot(gs[0, 1])
@@ -1135,7 +1153,7 @@ def make_fig_7(metrics, rev50):
     ax.plot(e_ac, -y_ac[:, 1], c=BLUE, lw=0.95, ls="--")
     ax.axvline(0, c=INK, ls=":", lw=0.85)
     ax.axhline(0, c=GRAY, lw=0.6)
-    ax.set(xlim=(-7, 3), xlabel="E − E_F (eV)", ylabel="Cr 3d PDOS (eV$^{-1}$)")
+    ax.set(xlim=(-7, 3), xlabel="E − E$_{\\mathrm{F}}$ (eV)", ylabel="Cr 3d PDOS (eV$^{-1}$)")
     ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "x")
 
@@ -1158,11 +1176,11 @@ def make_fig_7(metrics, rev50):
     ax.bar(xc + 0.17, m_afm, 0.32, color=BLUE, alpha=0.85, label="AFM")
     ax.axhline(0, c=INK, lw=0.7)
     ax.set_xticks(xc, [str(i) for i in xc], fontsize=7.5)
-    ax.set(ylim=(-3.8, 4.2), xlabel="Cr atom index", ylabel="Moment (μ_B)")
+    ax.set(ylim=(-3.8, 4.2), xlabel="Cr atom index", ylabel="Moment (μ$_{\\mathrm{B}}$)")
     ax.legend(loc="lower left", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
-    fig.savefig(OUT / "Fig_7_sensitivity_afm.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_7_sensitivity_afm.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -1170,7 +1188,7 @@ def make_fig_7(metrics, rev50):
 # FIGURE S1: VIBRATIONAL DIAGNOSTICS (17 x 16 cm)
 # ============================================================
 def make_fig_s1(rev50, base50):
-    fig = plt.figure(figsize=(W_CM * CM, 16.0 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 16.0 * CM), dpi=400)
     gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.40)
 
     # (a) Unmatched vs site-matched ddG
@@ -1196,7 +1214,7 @@ def make_fig_s1(rev50, base50):
     # (c) Complete 18-triplet imaginary-mode resolution breakdown (sum = 50!)
     ax = fig.add_subplot(gs[1, 0])
     panel_tag(ax, "c", dx=-0.30, dy=1.05)
-    cats = ["Clean (0 imag)", "Escaped 0-imag\n(R23, R49)", "Lower hits\n(R03, R13, R14)", "Non-hits\n(residual imag)"]
+    cats = ["Clean (0 imag)", "Escaped 0-imag\n(R23, R49)", "Lower selective\n(R03, R13, R14)", "Non-selective\n(residual imag)"]
     cnts = [32, 2, 3, 13]
     ax.barh(range(4), cnts, color=[TEAL, BLUE, ORANGE, "#94A3B8"], height=0.56)
     for i, c in enumerate(cnts):
@@ -1240,7 +1258,7 @@ def make_fig_s1(rev50, base50):
     ax.set(xlabel="T (K)", ylabel="RH (%)")
     style_ax(ax, grid_axis=None)
 
-    fig.savefig(OUT / "Fig_S1_vib_diagnostics.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_S1_vib_diagnostics.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -1248,7 +1266,7 @@ def make_fig_s1(rev50, base50):
 # FIGURE S2: ELECTRONIC & GEOMETRIC DESCRIPTORS (17 x 16.5 cm)
 # ============================================================
 def make_fig_s2(metrics, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 16.5 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 16.5 * CM), dpi=400)
     gs = fig.add_gridspec(2, 2, hspace=0.40, wspace=0.38)
 
     ctrl = rev50[rev50.Clean_Hamiltonian].copy()
@@ -1278,7 +1296,7 @@ def make_fig_s2(metrics, rev50):
     ax = fig.add_subplot(gs[1, 0])
     panel_tag(ax, "c", dx=-0.24, dy=1.05)
     sp = metrics["table3_and_descriptors"]["descriptor_spearman_n47"]
-    names = ["q(CO$_2$)", "$\\angle$OCO", "ε_p", "ΔE_F"]
+    names = ["q(CO$_2$)", "$\\angle$OCO", "ε$_{\\mathrm{p}}$", "ΔE$_{\\mathrm{F}}$"]
     keys_sp = list(sp.keys())
     r_g = [sp[k]["vs_dG_CO2"]["rho"] for k in keys_sp]
     r_d = [sp[k]["vs_ddG"]["rho"] for k in keys_sp]
@@ -1295,7 +1313,7 @@ def make_fig_s2(metrics, rev50):
     ax = fig.add_subplot(gs[1, 1])
     panel_tag(ax, "d", dx=-0.24, dy=1.05)
     cols_m = ["dE_CO2_Stage4_kJ", "dG_CO2", "ddG_DAC", "q_CO2_e", "angle_OCO_deg", "delta_dCO_A", "occupied_adsorbate_p_centroid_eV", "CO2_minus_host_Fermi_shift_eV"]
-    lbls_m = ["ΔE", "ΔG", "ΔΔG", "q", "$\\angle$OCO", "Δd", "ε_p", "ΔE_F"]
+    lbls_m = ["ΔE", "ΔG", "ΔΔG", "q", "$\\angle$OCO", "Δd", "ε$_{\\mathrm{p}}$", "ΔE$_{\\mathrm{F}}$"]
     corr = ctrl[cols_m].corr(method="spearman").to_numpy()
     im = ax.imshow(corr, cmap=CORR_CMAP, vmin=-1, vmax=1)
     for (r, c), v in np.ndenumerate(corr):
@@ -1306,7 +1324,7 @@ def make_fig_s2(metrics, rev50):
     cb.set_label("Spearman ρ", fontsize=9.5, fontweight="normal")
     cb.ax.tick_params(labelsize=8.0)
 
-    fig.savefig(OUT / "Fig_S2_electronic_descriptors.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_S2_electronic_descriptors.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -1314,7 +1332,7 @@ def make_fig_s2(metrics, rev50):
 # FIGURE S3: PARETO FRONT (MOVED FROM MAIN TEXT) & Cr2O3 LAYER PDOS (17 x 9.5 cm)
 # ============================================================
 def make_fig_s3(metrics, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 9.5 * CM), dpi=300)
+    fig = plt.figure(figsize=(W_CM * CM, 9.5 * CM), dpi=400)
     gs = fig.add_gridspec(1, 2, wspace=0.38)
 
     # (a) 16-hit Pareto front
@@ -1348,20 +1366,20 @@ def make_fig_s3(metrics, rev50):
     dh = [r["DOS_d_at_EF"] for r in lp["host"]]
     dc = [r["DOS_d_at_EF"] for r in lp["co2"]]
     gc = [r["gap_eV"] for r in lp["co2"]]
-    ax.scatter(zh, dh, s=34, c=ORANGE, marker="o", label="AFM host DOS(E_F)")
-    ax.scatter(zh, dc, s=34, c=BLUE, marker="s", label="AFM CO$_2$ DOS(E_F)")
+    ax.scatter(zh, dh, s=34, c=ORANGE, marker="o", label="AFM host DOS(E$_{\\mathrm{F}}$)")
+    ax.scatter(zh, dc, s=34, c=BLUE, marker="s", label="AFM CO$_2$ DOS(E$_{\\mathrm{F}}$)")
     ax2 = ax.twinx()
     ax2.scatter(zh, gc, s=30, c=TEAL, marker="^", label="AFM CO$_2$ gap (eV)")
     ax2.set_ylabel("Local gap (eV)", fontsize=10.0, fontweight="normal", color=TEAL)
     ax2.tick_params(axis="y", labelcolor=TEAL, labelsize=8.0)
     ax2.set_ylim(-0.1, 2.0)
-    ax.set(xlim=(8.0, 12.6), ylim=(-0.2, 3.5), xlabel="Cr z-coordinate (Å)", ylabel="Cr 3d DOS(E_F) (eV$^{-1}$)")
+    ax.set(xlim=(8.0, 12.6), ylim=(-0.2, 3.5), xlabel="Cr z-coordinate (Å)", ylabel="Cr 3d DOS(E$_{\\mathrm{F}}$) (eV$^{-1}$)")
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
-    fig.savefig(OUT / "Fig_S3_pareto_and_cr2o3_layers.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(OUT / "Fig_S3_pareto_and_cr2o3_layers.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
