@@ -49,6 +49,7 @@ REV = ROOT / "v6_dd_revision_dft"
 CRIT = REV / "critical_results_20261206"
 S4 = ROOT / "v6_top50_stage4_dft_results"
 S5_DECKS = ROOT / "v6_top50_stage5_vib_decks"
+S5B = ROOT / "v6_top50_stage5b_pdos_bader_results"
 STORY = REV / "manuscript_revision" / "story_revision_20261130"
 ANALYSIS = REV / "followup_12h_20261129" / "analysis"
 LOB_OLD = REV / "lobster_top5_prerequisites_20261130" / "results"
@@ -898,20 +899,38 @@ def make_fig_5(metrics, rev50):
     ax_k.plot([1.2, 2.2], [1.25, 1.25], ls="--", color="#B45309", lw=1.2)
     ax_k.text(2.55, 1.25, "Min CO$_2$···mod", va="center", ha="left", fontsize=7.5, color="#92400E", fontweight="bold")
 
-    # Bottom row with generous wspace so 12 pt y-labels never collide
-    gs_bot = gs[2, :].subgridspec(1, 3, wspace=0.52)
+    # Bottom row with generous wspace so 10 pt y-labels never collide
+    gs_bot = gs[2, :].subgridspec(1, 3, width_ratios=[1.22, 1.02, 0.90], wspace=0.45)
 
-    # (b) Separate CO2 & H2O dG bars
+    # (b) Competitive capture free-energy step profile (* + gas -> H2O* -> CO2* -> * + gas)
     ax = fig.add_subplot(gs_bot[0, 0])
-    panel_tag(ax, "b", dx=-0.28, dy=1.06)
+    panel_tag(ax, "b", dx=-0.26, dy=1.06)
     t5_ids = [29, 49, 23, 50, 12]
-    xx = np.arange(5)
-    ax.bar(xx - 0.19, rev50.loc[t5_ids, "dG_CO2"], 0.36, color=BLUE, label="CO$_2$ ΔG")
-    ax.bar(xx + 0.19, rev50.loc[t5_ids, "dG_H2O"], 0.36, color=TEAL, label="H$_2$O ΔG")
-    ax.axhline(0, c=INK, lw=0.75)
-    ax.set_xticks(xx, [f"R{r}" for r in t5_ids], fontsize=7.8)
-    ax.set(ylim=(-52, 4), ylabel="ΔG (kJ mol$^{-1}$)")
-    ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
+    lead_cols = [BLUE, ORANGE, TEAL, PURPLE, RED]
+    step_x = np.array([0.0, 1.0, 2.0, 3.0])
+    w_plat = 0.26
+    ax.axhline(0, c=GRAY, ls=":", lw=0.75)
+    # Initial & desorbed shared reference plateaus at 0 kJ/mol
+    for sx in (0.0, 3.0):
+        ax.plot([sx - w_plat, sx + w_plat], [0.0, 0.0], c=INK, lw=2.0, zorder=5)
+    for rk, col in zip(t5_ids, lead_cols):
+        gh = float(rev50.loc[rk, "dG_H2O"])
+        gc = float(rev50.loc[rk, "dG_CO2"])
+        ddg = float(rev50.loc[rk, "ddG_DAC"])
+        ys_s = [0.0, gh, gc, 0.0]
+        # Dashed transitions between plateaus
+        for i_s in range(3):
+            ax.plot([step_x[i_s] + w_plat, step_x[i_s + 1] - w_plat], [ys_s[i_s], ys_s[i_s + 1]],
+                    ls="--", lw=0.80, c=col, alpha=0.72, zorder=2)
+        # Solid intermediate plateaus
+        ax.plot([1.0 - w_plat, 1.0 + w_plat], [gh, gh], c=col, lw=2.1, zorder=4)
+        ax.plot([2.0 - w_plat, 2.0 + w_plat], [gc, gc], c=col, lw=2.1, zorder=4,
+                label=f"R{rk} ({ddg:.1f})")
+    ax.set_xticks(step_x, ["* + gases", "H$_2$O*", "CO$_2$*", "* + gases"], fontsize=6.8, rotation=14, ha="right")
+    ax.set(xlim=(-0.42, 3.42), ylim=(-50, 24), xlabel="Capture coordinate", ylabel="Relative ΔG (kJ mol$^{-1}$)")
+    ax.legend(loc="upper center", ncol=3, fontsize=5.8, columnspacing=0.9, handlelength=1.0,
+              title="Lead (ΔΔG, kJ mol$^{-1}$)", title_fontsize=6.0,
+              frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
     # (c) Buck (1996) T-sweep showing exact 418-487 K crossovers
@@ -955,7 +974,7 @@ def make_fig_5(metrics, rev50):
 
 
 # ============================================================
-# FIGURE 6: LOBSTER 6.0.0 COOP (UNCLIPPED + H2O) & NET |ICOHP| (17 x 15 cm)
+# FIGURE 6 & FIGURE S4: SPIN-RESOLVED PDOS, 10-90% BANDS, BADER Δn_e, & COOP
 # ============================================================
 def parse_coopcar_curves(path: Path, pair_indices: list[int]):
     """Read energy grid and spin-summed pCOOP curves for 1-based interaction indices."""
@@ -975,68 +994,292 @@ def parse_coopcar_curves(path: Path, pair_indices: list[int]):
     return e, out
 
 
-def make_fig_6(metrics):
+def _find_lob_idx(icohp_path: Path, pair_str: str) -> int:
+    a, b = pair_str.split("–")
+    for line in icohp_path.read_text(errors="ignore").splitlines():
+        ps = line.split()
+        if len(ps) >= 7 and ps[0].isdigit() and {ps[1], ps[2]} == {a, b}:
+            return int(ps[0])
+    raise KeyError(f"Pair {pair_str} not found in {icohp_path}")
+
+
+def parse_vasp_doscar_atoms(doscar_path: Path):
+    """Parse VASP lm-decomposed closed-shell (9 orbital cols/atom) DOSCAR."""
+    with doscar_path.open("r", encoding="utf-8", errors="ignore") as f:
+        nat = int(f.readline().split()[0])
+        for _ in range(4):
+            f.readline()
+        hdr = f.readline().split()
+        nedos, efermi = int(hdr[2]), float(hdr[3])
+        for _ in range(nedos):
+            f.readline()
+        E = None
+        blocks = []
+        for _ in range(nat):
+            f.readline()
+            rows = [[float(x) for x in f.readline().split()] for _ in range(nedos)]
+            arr = np.asarray(rows, dtype=float)
+            if E is None:
+                E = arr[:, 0] - efermi
+            blocks.append(arr[:, 1:])
+    return E, blocks
+
+
+def parse_bader_acf(acf_path: Path) -> np.ndarray:
+    """Read net Bader valence electron counts (n_e) from Henkelman ACF.dat."""
+    vals = []
+    for line in acf_path.read_text(errors="ignore").splitlines():
+        ps = line.split()
+        if len(ps) >= 5 and ps[0].isdigit():
+            vals.append(float(ps[4]))
+    return np.asarray(vals, dtype=float)
+
+
+def _occ_quantiles(E: np.ndarray, dos: np.ndarray, e_lo: float = -10.0, e_hi: float = 0.0):
+    """Return 10th, 50th (median), and 90th percentiles of PDOS weight in [e_lo, e_hi]."""
+    m = (E >= e_lo) & (E <= e_hi)
+    ee = E[m]
+    ww = np.maximum(dos[m], 0.0)
+    cdf = np.cumsum(ww)
+    cdf /= cdf[-1]
+    return tuple(float(v) for v in np.interp([0.10, 0.50, 0.90], cdf, ee))
+
+
+def load_elec_system(rk: int, sid: str, lob_co2_dir: Path, metrics: dict) -> dict:
+    """Load real DOSCAR PDOS, Henkelman Bader ACF delta_n_e, geometry, and LOBSTER COOP."""
+    lob = metrics["lobster_suite"]
+    rkey = f"R{rk}"
+    rdir = S5B / f"Rank_{rk:02d}_{sid}"
+    pos_h = read_atoms(str(rdir / "host_pdos" / "POSCAR"))
+    pos_c = read_atoms(str(rdir / "co2_pdos" / "POSCAR"))
+    syms_h = pos_h.get_chemical_symbols()
+    syms_c = pos_c.get_chemical_symbols()
+
+    c_ads = [i for i, s in enumerate(syms_c) if s == "C"][-1]
+    o_ads = [i for i, s in enumerate(syms_c) if s == "O"][-2:]
+    co2_idx0 = [c_ads, o_ads[0], o_ads[1]]
+    host_map = [i for i in range(len(syms_c)) if i not in co2_idx0]
+    if [syms_c[i] for i in host_map] != syms_h:
+        raise ValueError(f"Host atom alignment mismatch for {rkey}")
+
+    acf_h = parse_bader_acf(rdir / "host_pdos" / "ACF.dat")
+    acf_c = parse_bader_acf(rdir / "co2_pdos" / "ACF.dat")
+    gas_acf = parse_bader_acf(S5B / "Gas_CO2_pdos" / "ACF.dat")
+    dn_e = np.zeros(len(syms_c), dtype=float)
+    for j, ci in enumerate(host_map):
+        dn_e[ci] = acf_c[ci] - acf_h[j]
+    for k, ci in enumerate(co2_idx0):
+        dn_e[ci] = acf_c[ci] - gas_acf[k]
+    q_co2 = -float(np.sum(dn_e[co2_idx0]))
+
+    # Active O_surf and M atoms from verified LOBSTER pairs
+    cs_pair = lob["co2_bound"][rkey]["C_Osurf"]["pair"]
+    c_tag = f"C{c_ads + 1}"
+    a, b = cs_pair.split("–")
+    o_surf_tag = b if a == c_tag else a
+    o_surf_c = int(re.findall(r"\d+", o_surf_tag)[0]) - 1
+    o_surf_h = host_map.index(o_surf_c)
+
+    m_tags = []
+    for mp in lob["co2_bound"][rkey]["M_Oads"]:
+        ma, mb = mp["pair"].split("–")
+        mt = ma if ma.startswith(("Zn", "Zr")) else mb
+        if mt not in m_tags:
+            m_tags.append(mt)
+    m_c_list = [int(re.findall(r"\d+", t)[0]) - 1 for t in m_tags]
+    m_h_list = [host_map.index(i) for i in m_c_list]
+
+    Eh, bh = parse_vasp_doscar_atoms(rdir / "host_pdos" / "DOSCAR")
+    Ec, bc = parse_vasp_doscar_atoms(rdir / "co2_pdos" / "DOSCAR")
+    o_surf_clean = bh[o_surf_h][:, 1:4].sum(axis=1)
+    o_surf_ads = bc[o_surf_c][:, 1:4].sum(axis=1)
+    md_clean = sum(bh[j][:, 4:9].sum(axis=1) for j in m_h_list) / len(m_h_list)
+    md_ads = sum(bc[i][:, 4:9].sum(axis=1) for i in m_c_list) / len(m_c_list)
+    co2_2p = sum(bc[i][:, 1:4].sum(axis=1) for i in co2_idx0)
+
+    # Occupied [-10.0, 0.0] eV 10-50-90% PDOS weight bands
+    q_o_clean = _occ_quantiles(Eh, o_surf_clean)
+    q_o_ads = _occ_quantiles(Ec, o_surf_ads)
+    q_m_clean = _occ_quantiles(Eh, md_clean)
+    q_m_ads = _occ_quantiles(Ec, md_ads)
+
+    # Spin-summed LOBSTER pCOOP curves (CO2 C-Osurf, M-Oads; plus H2O surface channels)
+    ic_path = lob_co2_dir / "ICOHPLIST.lobster"
+    ecoop, y_cs = parse_coopcar_curves(lob_co2_dir / "COOPCAR.lobster", [_find_lob_idx(ic_path, cs_pair)])
+    _, y_m = parse_coopcar_curves(
+        lob_co2_dir / "COOPCAR.lobster",
+        [_find_lob_idx(ic_path, m["pair"]) for m in lob["co2_bound"][rkey]["M_Oads"]],
+    )
+    dw = CRIT / f"{rkey.lower()}_h2o_lobster"
+    idxs_w = (
+        [_find_lob_idx(dw / "ICOHPLIST.lobster", x["pair"]) for x in lob["h2o_bound"][rkey]["M_Oh2o_lobster"]]
+        + [_find_lob_idx(dw / "ICOHPLIST.lobster", x["pair"]) for x in lob["h2o_bound"][rkey]["H_bonds"]]
+    )
+    ew, y_w = parse_coopcar_curves(dw / "COOPCAR.lobster", idxs_w)
+
+    return dict(
+        rk=rk, pos_c=pos_c, syms_c=syms_c, co2_idx0=co2_idx0, o_surf_c=o_surf_c, m_c_list=m_c_list,
+        dn_e=dn_e, q_co2=q_co2, Eh=Eh, Ec=Ec,
+        o_surf_clean=o_surf_clean, o_surf_ads=o_surf_ads, md_clean=md_clean, md_ads=md_ads, co2_2p=co2_2p,
+        q_o_clean=q_o_clean, q_o_ads=q_o_ads, q_m_clean=q_m_clean, q_m_ads=q_m_ads,
+        ecoop=ecoop, y_cs=y_cs, y_m=y_m, ew=ew, y_w=y_w,
+    )
+
+
+def draw_elec_bonding_row(fig, gs_row, panel_letter: str, title_pill: str, metal_lbl: str, d: dict, view_d1, view_d2):
+    """Render 3-column electronic structure & bonding row matching Fig. 6 reference layout."""
+    gs_c = gs_row.subgridspec(1, 3, width_ratios=[1.00, 1.24, 1.00], wspace=0.38)
+    rk = d["rk"]
+    m_sym = "Zn" if "Zn" in metal_lbl else "Zr"
+
+    # ---- Column 0: Closed-shell spin-resolved PDOS (1/2 per spin channel) ----
+    ax0 = fig.add_subplot(gs_c[0, 0])
+    panel_tag(ax0, panel_letter, dx=-0.30, dy=1.03)
+    mc = (d["Ec"] >= -10.5) & (d["Ec"] <= 3.0)
+    mh = (d["Eh"] >= -10.5) & (d["Eh"] <= 3.0)
+    ec, eh = d["Ec"][mc], d["Eh"][mh]
+    oc_up = 0.5 * d["o_surf_clean"][mh]
+    oa_up = 0.5 * d["o_surf_ads"][mc]
+    c2_up = 0.5 * 0.5 * d["co2_2p"][mc]  # scaled x0.5 to sit cleanly beside O_surf 2p
+
+    ax0.plot(oc_up, eh, c=GRAY, ls="--", lw=0.80, label="Clean O$_{\\mathrm{surf}}$ 2p")
+    ax0.plot(-oc_up, eh, c=GRAY, ls="--", lw=0.80)
+    ax0.plot(oa_up, ec, c=BLUE, lw=1.05, label="CO$_2$* O$_{\\mathrm{surf}}$ 2p")
+    ax0.plot(-oa_up, ec, c=BLUE, lw=1.05)
+    ax0.plot(c2_up, ec, c=ORANGE, lw=0.95, label="CO$_2$* CO$_2$ 2p")
+    ax0.plot(-c2_up, ec, c=ORANGE, lw=0.95)
+    ax0.axhline(0, c=INK, ls=":", lw=0.75)
+    ax0.axvline(0, c=GRAY, lw=0.60)
+    xmax = max(4.2, float(np.ceil(max(oc_up.max(), oa_up.max(), c2_up.max()) * 1.15 * 2) / 2))
+    ax0.set(xlim=(-xmax, xmax), ylim=(-10.5, 3.0), xlabel="PDOS (states eV$^{-1}$)", ylabel="E − E$_{\\mathrm{F}}$ (eV)")
+    ax0.text(0.05, 0.96, "↓", transform=ax0.transAxes, fontsize=8.5, fontweight="bold", va="top", ha="left")
+    ax0.text(0.95, 0.96, "↑", transform=ax0.transAxes, fontsize=8.5, fontweight="bold", va="top", ha="right")
+    ax0.text(0.50, 0.96, title_pill, transform=ax0.transAxes, fontsize=6.8, fontweight="bold", color=INK,
+             ha="center", va="top", bbox=dict(fc="#F8FAFC", ec="#CBD5E1", lw=0.5, pad=1.2))
+    ax0.text(0.96, 0.03, "CO$_2$ 2p ×0.5", transform=ax0.transAxes, fontsize=6.0, color=ORANGE,
+             ha="right", va="bottom", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.82, pad=0.4))
+    ax0.legend(loc="center left", bbox_to_anchor=(0.01, 0.61), fontsize=5.4, frameon=True,
+               facecolor="#FFFFFF", edgecolor="#CBD5E1", handlelength=1.0, borderpad=0.22)
+    style_ax(ax0, "y")
+
+    # ---- Column 1: 10-90% occ. bands + metallic 3D local cluster + real Bader Δn_e + CO2 2p trace ----
+    ax1 = fig.add_subplot(gs_c[0, 1])
+    for sp in ("top", "right", "bottom"):
+        ax1.spines[sp].set_visible(False)
+    ax1.spines["left"].set_visible(True)
+    ax1.spines["left"].set_color("#334155")
+    ax1.spines["left"].set_linewidth(0.75)
+    ax1.set_xlim(0.0, 6.8)
+    ax1.set_ylim(-14.8, 6.4)
+    ax1.set_yticks([-10, -8, -6, -4, -2, 0, 2, 4])
+    ax1.set_xticks([])
+    ax1.set_ylabel("E − E$_{\\mathrm{F}}$ (eV)")
+    ax1.set_xlabel("Bands: 10–90% occ. PDOS; ticks: median\nCO$_2$ 2p normalized", fontsize=8.0)
+    ax1.axhline(0, c=GRAY, ls="--", lw=0.75, zorder=1)
+    ax1.text(6.65, 0.28, "E$_{\\mathrm{F}}$", fontsize=7.5, fontweight="bold", color=INK, ha="right", va="bottom")
+
+    band_specs = [
+        (0.68, d["q_o_clean"], "#C7D2FE", "#4338CA", "clean"),
+        (1.52, d["q_o_ads"],   "#FBCFE8", "#9D174D", "CO$_2$*"),
+        (2.58, d["q_m_clean"], "#E2E8F0", "#475569", "clean"),
+        (3.42, d["q_m_ads"],   "#FED7AA", "#C2410C", "CO$_2$*"),
+    ]
+    bw = 0.48
+    for bx, (q10, q50, q90), face_col, edge_col, st_lbl in band_specs:
+        ax1.add_patch(Rectangle((bx - bw / 2, q10), bw, q90 - q10, fc=face_col, ec=edge_col,
+                                lw=0.75, hatch="////", zorder=3))
+        ax1.plot([bx - bw / 2, bx + bw / 2], [q50, q50], c=INK, lw=1.4, zorder=4)
+        ax1.text(bx, 0.25, st_lbl, ha="center", va="bottom", fontsize=5.5, color=INK)
+    ax1.text(1.10, 0.98, "O$_{\\mathrm{surf}}$ 2p", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=INK)
+    ax1.text(3.00, 0.98, metal_lbl, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=INK)
+
+    # Normalized CO2 2p vertical trace on right side in [-10.5, 3.0] eV
+    c2_norm = d["co2_2p"][mc] / max(float(d["co2_2p"][mc].max()), 1e-9)
+    ax1.plot(4.95 + 1.40 * c2_norm, ec, c=ORANGE, lw=0.85, zorder=3)
+    ax1.text(5.72, 2.00, "CO$_2$ 2p", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color=ORANGE)
+
+    # Top-left inset: local active-site metallic 3D cluster
+    atoms = d["pos_c"]
+    c_ads = d["co2_idx0"][0]
+    vecs, _ = unwrap_fragments(atoms, c_ads)
+    dmat = atoms.get_all_distances(mic=True)
+    seed_set = set(d["co2_idx0"]) | {d["o_surf_c"]} | set(d["m_c_list"])
+    local_nbrs = set(seed_set)
+    for si in list(seed_set):
+        if d["syms_c"][si] in (m_sym, "O"):
+            near = [j for j in range(len(atoms)) if dmat[si, j] < 2.25 and d["syms_c"][j] in (m_sym, "O")]
+            local_nbrs.update(near[:4])
+    sel_top = sorted(local_nbrs)
+    ax_top = ax1.inset_axes([0.02, 0.77, 0.50, 0.23])
+    draw_metallic_panel(ax_top, atoms, sel_top, set(d["co2_idx0"]), view_d1, view_d2, vecs, size=1.45, stick=1.1, pad=0.65)
+
+    # Circular atomic color key inside equal-aspect inset
+    ax_key = ax1.inset_axes([0.53, 0.84, 0.46, 0.13])
+    ax_key.set_xlim(0, 6.2); ax_key.set_ylim(-1.0, 1.0); ax_key.set_aspect("equal"); ax_key.axis("off")
+    for ki, (el, ktxt) in enumerate([(m_sym, m_sym), ("O", "O"), ("C", "C")]):
+        kx = 0.55 + ki * 2.05
+        ecol, erad = ELEMENTS[el]
+        kr = erad * 1.45
+        ax_key.imshow(sphere(ecol), extent=(kx - kr, kx + kr, -kr, kr), interpolation="bilinear", zorder=5)
+        ax_key.text(kx + kr + 0.18, 0.0, ktxt, fontsize=6.2, fontweight="bold", va="center", ha="left", color=INK)
+
+    # Bottom-left inset: real Bader Δn_e redistribution on CO2 + O_surf + active M cluster (from ACF.dat)
+    ax_bot = ax1.inset_axes([0.02, 0.01, 0.49, 0.21])
+    sel_bot = sorted(seed_set)
+    xyz_b, cx_b, cy_b, span_b = draw_metallic_panel(ax_bot, atoms, sel_bot, set(d["co2_idx0"]), view_d1, view_d2, vecs, size=1.55, stick=1.15, pad=0.80)
+    for ai in sel_bot:
+        dn = float(d["dn_e"][ai])
+        if abs(dn) < 0.015:
+            continue
+        hcol = "#06B6D4" if dn > 0 else "#EAB308"  # cyan: e gain (Δn_e > 0); gold: e loss (Δn_e < 0)
+        hr = 0.35 + 1.55 * float(np.sqrt(abs(dn)))
+        ax_bot.add_patch(Circle((xyz_b[ai, 0], xyz_b[ai, 1]), hr, fc=hcol, ec=hcol, lw=0.6, alpha=0.32, zorder=900))
+    # Explicit Bader Δn_e legend beside bottom inset
+    ax1.add_patch(Rectangle((3.62, -11.45), 0.25, 0.42, fc="#06B6D4", ec="#0891B2", lw=0.5, alpha=0.75))
+    ax1.text(3.98, -11.24, "Gain (Δn$_e$ > 0)", fontsize=5.8, va="center", color=INK)
+    ax1.add_patch(Rectangle((3.62, -12.45), 0.25, 0.42, fc="#EAB308", ec="#CA8A04", lw=0.5, alpha=0.75))
+    ax1.text(3.98, -12.24, "Loss (Δn$_e$ < 0)", fontsize=5.8, va="center", color=INK)
+    ax1.text(3.62, -13.40, f"Bader q(CO$_2$) = −{abs(d['q_co2']):.2f} e", fontsize=5.7, fontweight="bold", va="center", color=INK)
+
+    # ---- Column 2: Spin-summed LOBSTER pCOOP ----
+    ax2 = fig.add_subplot(gs_c[0, 2])
+    m_cp = (d["ecoop"] >= -10.5) & (d["ecoop"] <= 3.0)
+    m_w = (d["ew"] >= -10.5) & (d["ew"] <= 3.0)
+    ax2.plot(d["y_cs"][m_cp], d["ecoop"][m_cp], c=RED, lw=1.10, label="C–O$_{\\mathrm{surf}}$")
+    ax2.plot(d["y_m"][m_cp], d["ecoop"][m_cp], c=BLUE, lw=1.00, label=f"{m_sym}–O$_{{\\mathrm{{ads}}}}$")
+    ax2.plot(d["y_w"][m_w], d["ew"][m_w], c="#15803D", lw=0.90, ls="--", label="H$_2$O surf.")
+    ax2.axhline(0, c=INK, ls="--", lw=0.75)
+    ax2.axvline(0, c=GRAY, lw=0.65)
+    ax2.text(0.04, 0.96, "Antibonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
+             va="top", ha="left", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.84, pad=0.5))
+    ax2.text(0.96, 0.96, "Bonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
+             va="top", ha="right", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.84, pad=0.5))
+    cxmin = float(min(d["y_cs"][m_cp].min(), d["y_m"][m_cp].min(), d["y_w"][m_w].min()))
+    cxmax = float(max(d["y_cs"][m_cp].max(), d["y_m"][m_cp].max(), d["y_w"][m_w].max()))
+    ax2.set(xlim=(min(-0.18, cxmin * 1.15), max(0.28, cxmax * 1.12)), ylim=(-10.5, 3.0),
+            xlabel="Spin-summed COOP", ylabel="E − E$_{\\mathrm{F}}$ (eV)")
+    ax2.legend(loc="lower right", fontsize=5.8, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1",
+               handlelength=1.1, borderpad=0.22)
+    style_ax(ax2, "y")
+
+
+def make_fig_6(metrics, rev50):
     lob = metrics["lobster_suite"]
     top5 = ["R29", "R49", "R23", "R50", "R12"]
-    co2_dirs = {
-        "R29": LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_29_co2_static",
-        "R49": CRIT / "r49_co2_escaped_lobster",
-        "R23": LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_23_co2_static",
-        "R50": LOB_OLD / "cohp_band_repair" / "cohp_band_repair" / "rank_50_co2_static",
-        "R12": CRIT / "r12_co2_lobster",
-    }
 
-    def find_idx_by_pair(icohp_path: Path, pair_str: str) -> int:
-        a, b = pair_str.split("–")
-        for l in icohp_path.read_text(errors="ignore").splitlines():
-            ps = l.split()
-            if len(ps) >= 7 and ps[0].isdigit() and {ps[1], ps[2]} == {a, b}:
-                return int(ps[0])
-        return 1
+    fig = plt.figure(figsize=(W_CM * CM, 20.6 * CM), dpi=400)
+    gs = fig.add_gridspec(3, 1, height_ratios=[1.15, 1.15, 0.80], hspace=0.40)
 
-    fig = plt.figure(figsize=(W_CM * CM, 15.0 * CM), dpi=400)
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.15, 1.0], hspace=0.42, wspace=0.34)
-    gs_top = gs[0, :].subgridspec(1, 5, wspace=0.14)
+    d29 = load_elec_system(29, rev50.loc[29, "System_ID"], LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_29_co2_static", metrics)
+    d49 = load_elec_system(49, rev50.loc[49, "System_ID"], CRIT / "r49_co2_escaped_lobster", metrics)
 
-    e_gas, c_gas = parse_coopcar_curves(CRIT / "gas_co2_lobster" / "COOPCAR.lobster", [1])
-    # Scale gas CO2 down cleanly by 0.25x so peaks are UNCLIPPED and labeled clearly
-    for i, rk in enumerate(top5):
-        ax = fig.add_subplot(gs_top[0, i])
-        if i == 0:
-            panel_tag(ax, "a", dx=-0.42, dy=1.04)
-        d = co2_dirs[rk]
-        idx_cs = find_idx_by_pair(d / "ICOHPLIST.lobster", lob["co2_bound"][rk]["C_Osurf"]["pair"])
-        e, y_cs = parse_coopcar_curves(d / "COOPCAR.lobster", [idx_cs])
-        idxs_m = [find_idx_by_pair(d / "ICOHPLIST.lobster", m["pair"]) for m in lob["co2_bound"][rk]["M_Oads"]]
-        _, y_m = parse_coopcar_curves(d / "COOPCAR.lobster", idxs_m)
+    draw_elec_bonding_row(fig, gs[0], "a", "R29: ZnO/DBN", "Zn 3d", d29, [0.92, 0.39, 0.0], [-0.14, 0.33, 0.93])
+    draw_elec_bonding_row(fig, gs[1], "b", "R49: ZrO$_2$/MEA", "Zr 4d", d49, [0.82, 0.57, 0.0], [-0.18, 0.26, 0.95])
 
-        # H2O M-O + H-bond COOP overlay
-        dw = CRIT / f"{rk.lower()}_h2o_lobster"
-        idxs_w = ([find_idx_by_pair(dw / "ICOHPLIST.lobster", x["pair"]) for x in lob["h2o_bound"][rk]["M_Oh2o_lobster"]]
-                  + [find_idx_by_pair(dw / "ICOHPLIST.lobster", x["pair"]) for x in lob["h2o_bound"][rk]["H_bonds"]])
-        ew, y_w = parse_coopcar_curves(dw / "COOPCAR.lobster", idxs_w)
-
-        ax.plot(y_cs, e, c=BLUE, lw=1.2, label="C–O$_{\\mathrm{surf}}$")
-        ax.plot(y_m, e, c=TEAL, lw=1.0, label="M–O$_{\\mathrm{ads}}$")
-        ax.plot(y_w, ew, c=ORANGE, lw=0.95, ls="-.", label="H$_2$O")
-        ax.plot(c_gas * 0.2, e_gas, c=GRAY, lw=0.85, ls="--", label="Gas×0.2")
-        ax.axhline(0, c=INK, ls=":", lw=0.7)
-        ax.axvline(0, c=GRAY, lw=0.6)
-        ax.text(0.5, 0.96, rk, transform=ax.transAxes, ha="center", va="top", fontsize=8.0, fontweight="bold")
-        ax.set(xlim=(-0.18, 0.34), ylim=(-11, 3.5))
-        if i == 0:
-            ax.set_ylabel("E − E$_{\\mathrm{F}}$ (eV)")
-        else:
-            ax.set_yticklabels([])
-        if i == 2:
-            ax.set_xlabel("pCOOP (arb. units)")
-        if i == 4:
-            ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", handlelength=1.4)
-        style_ax(ax)
-
-    # (b) C-O_ads weakening vs gas CO2 (unobstructed legend!)
-    ax = fig.add_subplot(gs[1, 0])
-    panel_tag(ax, "b", dx=-0.22, dy=1.05)
+    gs_bot = gs[2].subgridspec(1, 2, wspace=0.34)
+    # (c) C-O_ads weakening vs gas CO2
+    ax = fig.add_subplot(gs_bot[0, 0])
+    panel_tag(ax, "c", dx=-0.22, dy=1.05)
     xx = np.arange(5)
     gas_co = float(np.mean([abs(b["ICOHP_eV"]) for b in lob["gas_co2"]["bonds"]]))
     co1 = [abs(lob["co2_bound"][rk]["C_Oads_1"]["ICOHP"]) for rk in top5]
@@ -1051,26 +1294,40 @@ def make_fig_6(metrics):
     ax.legend(loc="upper center", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
-    # (c) Net |ICOHP| balance (formed minus internal weakening) vs H2O surface channels
-    ax = fig.add_subplot(gs[1, 1])
-    panel_tag(ax, "c", dx=-0.22, dy=1.05)
+    # (d) Net |ICOHP| balance (formed minus internal weakening) vs H2O surface channels
+    ax = fig.add_subplot(gs_bot[0, 1])
+    panel_tag(ax, "d", dx=-0.22, dy=1.05)
     nb = lob["net_icohp_balance"]
     formed = [nb[rk]["co2_formed_eV"] for rk in top5]
-    weak = [nb[rk]["co2_internal_weakened_eV"] for rk in top5]
     net_v = [nb[rk]["co2_net_balance_eV"] for rk in top5]
     h2o_v = [nb[rk]["h2o_surface_eV"] for rk in top5]
     ax.bar(xx - 0.24, formed, 0.22, color="#93C5FD", ec=BLUE, lw=0.6, label="CO$_2$ formed")
     ax.bar(xx, net_v, 0.22, color=BLUE, label="CO$_2$ net (Δ)")
     ax.bar(xx + 0.24, h2o_v, 0.22, color="#94A3B8", label="H$_2$O surf.")
     for xi, (nv, hv) in enumerate(zip(net_v, h2o_v)):
-        ax.text(xi, nv + 0.35, f"+{nv:.1f}", ha="center", fontsize=6.8, fontweight="bold", color=BLUE)
-        ax.text(xi + 0.24, hv + 0.35, f"{hv:.1f}", ha="center", fontsize=6.8, color="#475569")
+        ax.text(xi - 0.04, nv + 0.50, f"+{nv:.1f}", ha="center", fontsize=6.3, fontweight="bold", color=BLUE)
+        ax.text(xi + 0.30, hv + 0.40, f"{hv:.1f}", ha="center", fontsize=6.3, color="#475569")
     ax.set_xticks(xx, top5, fontsize=8.0)
     ax.set(ylim=(0, 21.0), ylabel="Σ|ICOHP| (eV)")
     ax.legend(loc="upper center", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
     fig.savefig(OUT / "Fig_6_lobster_coop.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
+    plt.close(fig)
+
+
+def make_fig_s4(metrics, rev50):
+    """SI companion electronic-structure & LOBSTER COOP figure for R23 (ZnO/Pip) & R50 (ZrO2/DETA)."""
+    fig = plt.figure(figsize=(W_CM * CM, 14.8 * CM), dpi=400)
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.0], hspace=0.40)
+
+    d23 = load_elec_system(23, rev50.loc[23, "System_ID"], LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_23_co2_static", metrics)
+    d50 = load_elec_system(50, rev50.loc[50, "System_ID"], LOB_OLD / "cohp_band_repair" / "cohp_band_repair" / "rank_50_co2_static", metrics)
+
+    draw_elec_bonding_row(fig, gs[0], "a", "R23: ZnO/Piperazine", "Zn 3d", d23, [0.45, 0.89, 0.0], [-0.31, 0.16, 0.94])
+    draw_elec_bonding_row(fig, gs[1], "b", "R50: ZrO$_2$/DETA", "Zr 4d", d50, [0.72, 0.69, 0.0], [-0.22, 0.23, 0.95])
+
+    fig.savefig(OUT / "Fig_S4_pdos_coop_r23_r50.png", dpi=400, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 
 
@@ -1391,12 +1648,13 @@ def main():
     make_fig_3(metrics, rev50, base50, preds3)
     make_fig_4(metrics, rev50)
     make_fig_5(metrics, rev50)
-    make_fig_6(metrics)
+    make_fig_6(metrics, rev50)
     make_fig_7(metrics, rev50)
     make_fig_s1(rev50, base50)
     make_fig_s2(metrics, rev50)
     make_fig_s3(metrics, rev50)
-    print(f"Generated all 11 Digital Discovery v9 figures in {OUT}")
+    make_fig_s4(metrics, rev50)
+    print(f"Generated all 12 Digital Discovery v9 figures in {OUT}")
 
 
 if __name__ == "__main__":
