@@ -525,6 +525,17 @@
       }
     }
   },
+  "exclusion_breakdown_941": {
+    "total_library": 1000,
+    "eligible_widened": 59,
+    "excluded_total": 941,
+    "bare_refs": 20,
+    "omitted_before_h2o": 116,
+    "weak_co2_gt_m32": 273,
+    "overbound_co2_lt_m108": 93,
+    "strongly_h2o_selective_gt_p22": 268,
+    "remaining_readiness_or_4mlip_window": 171
+  },
   "arithmetic_audit": {
     "all_passed": true,
     "max_ddG_consistency_err_kJ": 0.0,

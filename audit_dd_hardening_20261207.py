@@ -23,6 +23,7 @@ SLAB20_POSCAR = (
     / "POSCAR_host"
 )
 REV50_CSV = ROOT / "revised_50_afm_and_escaped_r49.csv"
+MASTER1000_CSV = ROOT / "co2-adsorption-data" / "v6_master_1000_complete.csv"
 AFM_METRICS_JSON = ROOT / "afm_revision_metrics_20261206.json"
 OUT_JSON = ROOT / "dd_hardening_metrics_20261207.json"
 
@@ -308,6 +309,50 @@ def run_arithmetic_audit(rev50: pd.DataFrame, afm_metrics: dict) -> dict:
     }
 
 
+def compute_exclusion_breakdown() -> dict:
+    df = pd.read_csv(MASTER1000_CSV)
+    scored4 = df["dE_CO2_SuperCons4_kJ"].notna()
+    base = (df["N_Mod"] > 0) & df["Ready_For_4Lab_Score"].eq(True) & scored4
+    wide = (
+        base
+        & df["dE_CO2_SuperCons4_kJ"].between(-108, -32)
+        & df["ddE_Selectivity_SuperCons4_kJ"].le(22)
+        & df["Spread_4Lab_CO2_kJ"].le(35)
+    )
+    excl = df[~wide]
+    r_bare = excl["N_Mod"] == 0
+    r_no_h2o = (~r_bare) & excl["dE_H2O_MH1_r2scan_kJ"].isna()
+    r_weak = (~r_bare) & (~r_no_h2o) & (excl["dE_CO2_MH1_r2scan_kJ"] > -32)
+    r_over = (~r_bare) & (~r_no_h2o) & (~r_weak) & (excl["dE_CO2_MH1_r2scan_kJ"] < -108)
+    r_h2o = (~r_bare) & (~r_no_h2o) & (~r_weak) & (~r_over) & (excl["ddE_MH1_r2scan_kJ"] > 22)
+    r_rest = (~r_bare) & (~r_no_h2o) & (~r_weak) & (~r_over) & (~r_h2o)
+
+    out = {
+        "total_library": int(len(df)),
+        "eligible_widened": int(wide.sum()),
+        "excluded_total": int(len(excl)),
+        "bare_refs": int(r_bare.sum()),
+        "omitted_before_h2o": int(r_no_h2o.sum()),
+        "weak_co2_gt_m32": int(r_weak.sum()),
+        "overbound_co2_lt_m108": int(r_over.sum()),
+        "strongly_h2o_selective_gt_p22": int(r_h2o.sum()),
+        "remaining_readiness_or_4mlip_window": int(r_rest.sum()),
+    }
+    parts_sum = (
+        out["bare_refs"]
+        + out["omitted_before_h2o"]
+        + out["weak_co2_gt_m32"]
+        + out["overbound_co2_lt_m108"]
+        + out["strongly_h2o_selective_gt_p22"]
+        + out["remaining_readiness_or_4mlip_window"]
+    )
+    assert out["eligible_widened"] == 59
+    assert out["excluded_total"] == 941
+    assert parts_sum == 941, f"Parts sum={parts_sum} != 941"
+    assert out["eligible_widened"] + out["excluded_total"] == 1000
+    return out
+
+
 def main():
     rev50 = pd.read_csv(REV50_CSV)
     afm_metrics = json.loads(AFM_METRICS_JSON.read_text(encoding="utf-8"))
@@ -318,6 +363,7 @@ def main():
     clean_mask = ~rev50["Rank"].isin([20, 37])
     clf_n48 = eval_clf_subset(rev50[clean_mask])
     arith = run_arithmetic_audit(rev50, afm_metrics)
+    excl_941 = compute_exclusion_breakdown()
 
     payload = {
         "modifier_anchoring_top5": mod_anch,
@@ -327,6 +373,7 @@ def main():
             "n50": clf_n50,
             "n48_clean": clf_n48,
         },
+        "exclusion_breakdown_941": excl_941,
         "arithmetic_audit": arith,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -335,6 +382,7 @@ def main():
     print("Slab kpts unique (Top-50):", slab_geom["kpts_unique_top50"])
     print("Sel. cons. (n=50):", clf_n50["Selection consensus"])
     print("Arithmetic audit:", arith)
+    print("Exclusion breakdown (941):", excl_941)
 
 
 if __name__ == "__main__":
