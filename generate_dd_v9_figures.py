@@ -235,13 +235,13 @@ def _sankey_ribbon(ax, x0, y0_bot, y0_top, x1, y1_bot, y1_top, color, alpha=0.38
 
 def make_fig_1(m1000, m409, rev50):
     fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
-    gs = fig.add_gridspec(3, 2, height_ratios=[1.12, 1.48, 0.92], hspace=0.40, wspace=0.36)
+    gs = fig.add_gridspec(4, 1, height_ratios=[1.05, 1.38, 0.98, 0.70], hspace=0.44)
 
     # (a) 4-stage Alluvial / Sankey library coverage & uniform-AFM DFT outcomes (1,000 interfaces)
-    ax = fig.add_subplot(gs[0, :])
+    ax = fig.add_subplot(gs[0, 0])
     panel_tag(ax, "a", dx=-0.02, dy=1.06)
     ax.set_xlim(0.0, 1.09)
-    ax.set_ylim(-0.04, 1.32)
+    ax.set_ylim(-0.04, 1.44)
     ax.axis("off")
 
     df_s = m1000.copy()
@@ -290,7 +290,7 @@ def make_fig_1(m1000, m409, rev50):
     total_n = len(df_s)
 
     for si, (col, xpos, hdr, spec, gap) in enumerate(stages):
-        ax.text(xpos, 1.29, hdr, ha="center", va="top", fontsize=8.0, fontweight="bold", color="#1E3A5F", linespacing=1.15)
+        ax.text(xpos, 1.40, hdr, ha="center", va="top", fontsize=8.0, fontweight="bold", color="#1E3A5F", linespacing=1.15)
         counts = df_s[col].value_counts().to_dict()
         usable = 0.96 - gap * (len(spec) - 1)
         y_top = 0.98
@@ -354,7 +354,7 @@ def make_fig_1(m1000, m409, rev50):
                 color="#14532D" if name == "DAC Hits" else INK)
 
     # (b) 20x49 bare-vs-modifier shift heatmap
-    ax = fig.add_subplot(gs[1, :])
+    ax = fig.add_subplot(gs[1, 0])
     panel_tag(ax, "b", dx=-0.10, dy=1.06)
     f01 = m1000[m1000.Modifier_ID == "F01_Bare"].set_index("Slab_ID")["ddE_MH1_r2scan_kJ"]
     non_bare = m1000[m1000.Modifier_ID != "F01_Bare"].copy()
@@ -394,33 +394,33 @@ def make_fig_1(m1000, m409, rev50):
     cb.ax.tick_params(labelsize=8.0)
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    # (c) 409-scored consensus screening window (strict 47 / widened +12 / DFT 50)
+    # (c) FULL-WIDTH 409-scored consensus screening window (strict 47 / widened +12 / DFT 50)
     ax = fig.add_subplot(gs[2, 0])
-    panel_tag(ax, "c", dx=-0.22, dy=1.06)
+    panel_tag(ax, "c", dx=0.0, dy=1.05)
     scored = m1000.dE_CO2_SuperCons4_kJ.notna()
     base_mask = (m1000.N_Mod > 0) & m1000.Ready_For_4Lab_Score.eq(True) & scored
     strict = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-105, -34) & m1000.ddE_Selectivity_SuperCons4_kJ.le(18) & m1000.Spread_4Lab_CO2_kJ.le(28)
     wide = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-108, -32) & m1000.ddE_Selectivity_SuperCons4_kJ.le(22) & m1000.Spread_4Lab_CO2_kJ.le(35)
     for mask, col, mk, sz, alpha, lbl in [
-        (scored & ~wide, "#94A3B8", "o", 11, 0.70, "Other (350)"),
-        (strict, BLUE, "o", 20, 0.95, "Strict (47)"),
-        (wide & ~strict, ORANGE, "D", 22, 0.95, "Wide (+12)"),
+        (scored & ~wide, "#94A3B8", "o", 15, 0.72, "Other (350)"),
+        (strict, BLUE, "o", 26, 0.95, "Strict (47)"),
+        (wide & ~strict, ORANGE, "D", 28, 0.95, "Widened (+12)"),
     ]:
         sub = m1000[mask]
         ax.scatter(sub.dE_CO2_SuperCons4_kJ, sub.ddE_Selectivity_SuperCons4_kJ,
                    s=sz, marker=mk, c=col, alpha=alpha, edgecolors="none", label=lbl, zorder=3)
     ax.scatter(rev50.dE_CO2_SuperCons4_kJ, rev50.ddE_Selectivity_SuperCons4_kJ,
-               s=46, fc="none", ec=INK, lw=0.85, label="DFT (50)", zorder=4)
-    ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=0.9, zorder=2)
-    ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.0, zorder=2)
-    ax.set(xlim=(-160, 85), ylim=(-110, 130),
-           xlabel="Cons. CO₂ ΔE (kJ mol⁻¹)", ylabel="Cons. ΔΔE (kJ mol⁻¹)")
+               s=64, fc="none", ec=INK, lw=1.0, label="DFT (50)", zorder=4)
+    ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=1.0, zorder=2)
+    ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.1, zorder=2)
+    ax.set(xlim=(-160, 85), ylim=(-110, 128),
+           xlabel="Consensus CO₂ ΔE (kJ mol⁻¹)", ylabel="Cons. ΔΔE (kJ mol⁻¹)")
     style_ax(ax)
-    ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
+    ax.legend(loc="upper right", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    # (d) Initial MACE CO2 distribution
-    ax = fig.add_subplot(gs[2, 1])
-    panel_tag(ax, "d", dx=-0.20, dy=1.06)
+    # (d) Full-width initial MACE CO2 distribution
+    ax = fig.add_subplot(gs[3, 0])
+    panel_tag(ax, "d", dx=0.0, dy=1.06)
     bins = np.arange(-290, 101, 20)
     ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins, weights=np.ones(len(m1000)) * 100 / len(m1000),
             histtype="stepfilled", alpha=0.35, color=PURPLE, label="All (1,000)")
