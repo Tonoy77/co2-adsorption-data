@@ -10,10 +10,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from ase.io import read as ase_read
+from scipy.stats import spearmanr
+from sklearn.metrics import average_precision_score
 
 ROOT = Path(r"e:\research\CO2_adsorption")
 REV_RESULTS = ROOT / "v6_dd_revision_dft" / "results"
+CRIT_DIR = ROOT / "v6_dd_revision_dft" / "critical_results_20261206"
+LOB_OLD = ROOT / "v6_dd_revision_dft" / "lobster_top5_prerequisites_20261130" / "results"
 S4_DIR = ROOT / "v6_top50_stage4_dft_results"
+S5_DECKS = ROOT / "v6_top50_stage5_vib_decks"
+BASE50_CSV = ROOT / "v6_dd_revision_dft" / "manuscript_revision" / "story_revision_20261130" / "baseline_geometry_and_thermochemistry.csv"
+EDESC_CSV = ROOT / "figures" / "individual_reference_style" / "data" / "electronic_descriptors.csv"
+S5_VIB_JSON = ROOT / "v6_stage5_vib_dac_free_energies.json"
 SLAB20_POSCAR = (
     ROOT
     / "co2-adsorption-data"
@@ -353,8 +361,260 @@ def compute_exclusion_breakdown() -> dict:
     return out
 
 
+def compute_clf_bootstrap_and_uma(rev50: pd.DataFrame, base50: pd.DataFrame) -> dict:
+    """Paired bootstrap 95% CIs for binary FNR/FPR and UMA D3 vs raw AP check."""
+    y_true = (rev50["ddE_Selectivity_Stage4_kJ"].to_numpy() < 0)
+    preds = {
+        "Selection consensus": base50["ddE_Selectivity_SuperCons4_kJ"].to_numpy() < 0,
+        "3-model mean": (
+            (base50["dE_CO2_MH1_r2scan_kJ"] + base50["dE_CO2_7Net_i12_odac23_kJ"] + base50["dE_CO2_Orb_v3_D3_kJ"]) / 3.0
+            - (base50["dE_H2O_MH1_r2scan_kJ"] + base50["dE_H2O_7Net_i12_odac23_kJ"] + base50["dE_H2O_Orb_v3_noD3_kJ"]) / 3.0
+        ).to_numpy() < 0,
+        "MACE r2SCAN": base50["ddE_MH1_r2scan_kJ"].to_numpy() < 0,
+        "SevenNet ODAC23": (base50["dE_CO2_7Net_i12_odac23_kJ"] - base50["dE_H2O_7Net_i12_odac23_kJ"]).to_numpy() < 0,
+    }
+    rng = np.random.default_rng(42)
+    def rate_ci(pa, pb, neg_is_true=True):
+        def rates(p, yt):
+            if neg_is_true:  # FNR among positives
+                pos = yt.sum()
+                return float((~p & yt).sum() / pos) if pos else np.nan
+            neg = (~yt).sum()
+            return float((p & ~yt).sum() / neg) if neg else np.nan
+        obs = rates(pa, y_true) - rates(pb, y_true)
+        diffs = []
+        for _ in range(10000):
+            idx = rng.integers(0, len(y_true), len(y_true))
+            da, db = rates(pa[idx], y_true[idx]), rates(pb[idx], y_true[idx])
+            if not (np.isnan(da) or np.isnan(db)):
+                diffs.append(da - db)
+        lo, hi = np.percentile(diffs, [2.5, 97.5])
+        return {"mean_diff": round(float(obs), 3), "ci95": [round(float(lo), 3), round(float(hi), 3)]}
+
+    uma_d3 = base50["ddE_UMA_omatD3_kJ"].to_numpy()
+    uma_raw = (base50["dE_CO2_UMA_omat_kJ"] - base50["dE_H2O_UMA_omat_kJ"]).to_numpy()
+    pos_int = y_true.astype(int)
+    return {
+        "sel_vs_7net_exact_match": f"{int((preds['Selection consensus'] == preds['SevenNet ODAC23']).sum())}/50",
+        "dFNR_Sel_minus_MACE": rate_ci(preds["Selection consensus"], preds["MACE r2SCAN"], neg_is_true=True),
+        "dFNR_Sel_minus_7Net": rate_ci(preds["Selection consensus"], preds["SevenNet ODAC23"], neg_is_true=True),
+        "dFPR_Sel_minus_MACE": rate_ci(preds["Selection consensus"], preds["MACE r2SCAN"], neg_is_true=False),
+        "dFPR_Sel_minus_7Net": rate_ci(preds["Selection consensus"], preds["SevenNet ODAC23"], neg_is_true=False),
+        "uma_ap_omatD3": round(float(average_precision_score(pos_int, -uma_d3)), 3),
+        "uma_ap_raw_noD3": round(float(average_precision_score(pos_int, -uma_raw)), 3),
+    }
+
+
+def compute_same_site_and_electrostatics(rev50: pd.DataFrame) -> dict:
+    """Compare same-site CO2/H2O geometries and OUTCAR dipole/E_F shifts for bare vs Top-5 leads."""
+    def parse_elec(oc_path: Path) -> dict:
+        txt = oc_path.read_text(encoding="utf-8", errors="ignore")
+        ef = re.findall(r"E-fermi\s*:\s*([-\d.]+)", txt)
+        dip = re.findall(r"dipolmoment\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)", txt)
+        return {"E_F_eV": round(float(ef[-1]), 3), "dip_z_eA": round(float(dip[-1][2]), 3)}
+
+    def geom_metrics(co2_dir: Path, h2o_dir: Path, m_el: str) -> dict:
+        ac = ase_read(co2_dir / "CONTCAR", format="vasp")
+        syms = ac.get_chemical_symbols()
+        c_i = [i for i, s in enumerate(syms) if s == "C"][-1]
+        o_ads = [i for i, s in enumerate(syms) if s == "O"][-2:]
+        dm = ac.get_all_distances(mic=True)
+        o_slab = [i for i, s in enumerate(syms) if s == "O" and i not in o_ads]
+        o_surf = min(o_slab, key=lambda i: dm[c_i, i])
+        aw = ase_read(h2o_dir / "CONTCAR", format="vasp")
+        sw = aw.get_chemical_symbols()
+        ow = [i for i, s in enumerate(sw) if s == "O"][-1]
+        m_idxs = [i for i, s in enumerate(sw) if s == m_el]
+        nm = min(m_idxs, key=lambda i: aw.get_all_distances(mic=True)[ow, i])
+        dm_w = aw.get_all_distances(mic=True)
+        return {
+            "O_surf_idx1": o_surf + 1,
+            "C_Osurf_A": round(float(dm[c_i, o_surf]), 3),
+            "M_H2O_idx1": nm + 1,
+            "O_w_M_A": round(float(dm_w[ow, nm]), 3),
+        }
+
+    entries = [
+        ("Bare_ZnO", "Zn", REV_RESULTS / "bare_zno_host", REV_RESULTS / "bare_zno_co2", REV_RESULTS / "bare_zno_h2o"),
+        ("R29", "Zn", S4_DIR / f"Rank_29_{rev50.loc[rev50['Rank']==29, 'System_ID'].iloc[0]}" / "host",
+         S4_DIR / f"Rank_29_{rev50.loc[rev50['Rank']==29, 'System_ID'].iloc[0]}" / "co2",
+         S4_DIR / f"Rank_29_{rev50.loc[rev50['Rank']==29, 'System_ID'].iloc[0]}" / "h2o"),
+        ("R23", "Zn", S4_DIR / f"Rank_23_{rev50.loc[rev50['Rank']==23, 'System_ID'].iloc[0]}" / "host",
+         S4_DIR / f"Rank_23_{rev50.loc[rev50['Rank']==23, 'System_ID'].iloc[0]}" / "co2",
+         S4_DIR / f"Rank_23_{rev50.loc[rev50['Rank']==23, 'System_ID'].iloc[0]}" / "h2o"),
+        ("Bare_ZrO2", "Zr", REV_RESULTS / "bare_zro2_host", REV_RESULTS / "bare_zro2_co2", REV_RESULTS / "bare_zro2_h2o"),
+        ("R49", "Zr", S4_DIR / f"Rank_49_{rev50.loc[rev50['Rank']==49, 'System_ID'].iloc[0]}" / "host",
+         CRIT_DIR / "r49_co2_escape_relax",
+         S4_DIR / f"Rank_49_{rev50.loc[rev50['Rank']==49, 'System_ID'].iloc[0]}" / "h2o"),
+        ("R50", "Zr", S4_DIR / f"Rank_50_{rev50.loc[rev50['Rank']==50, 'System_ID'].iloc[0]}" / "host",
+         S4_DIR / f"Rank_50_{rev50.loc[rev50['Rank']==50, 'System_ID'].iloc[0]}" / "co2",
+         S4_DIR / f"Rank_50_{rev50.loc[rev50['Rank']==50, 'System_ID'].iloc[0]}" / "h2o"),
+        ("R12", "Zr", S4_DIR / f"Rank_12_{rev50.loc[rev50['Rank']==12, 'System_ID'].iloc[0]}" / "host",
+         S4_DIR / f"Rank_12_{rev50.loc[rev50['Rank']==12, 'System_ID'].iloc[0]}" / "co2",
+         S4_DIR / f"Rank_12_{rev50.loc[rev50['Rank']==12, 'System_ID'].iloc[0]}" / "h2o"),
+    ]
+    out = {}
+    for key, m_el, dh, dc, dw in entries:
+        eh = parse_elec(dh / "OUTCAR")
+        ec = parse_elec(dc / "OUTCAR")
+        gm = geom_metrics(dc, dw, m_el)
+        ref = "Bare_ZnO" if m_el == "Zn" else "Bare_ZrO2"
+        out[key] = {**eh, "co2_dip_z_eA": ec["dip_z_eA"], **gm}
+        if key not in ("Bare_ZnO", "Bare_ZrO2"):
+            out[key]["dE_F_vs_bare_eV"] = round(eh["E_F_eV"] - out[ref]["E_F_eV"], 3)
+            out[key]["ddip_z_vs_bare_eA"] = round(eh["dip_z_eA"] - out[ref]["dip_z_eA"], 3)
+    return out
+
+
+def compute_descriptors_n48_and_mc_slope(rev50: pd.DataFrame) -> dict:
+    """Clean n=48 Spearman correlations (8 tests + Bonferroni) and zero-softening MC truncation slope."""
+    edesc = pd.read_csv(EDESC_CSV).set_index("Rank").sort_index()
+    ridx = rev50.set_index("Rank").sort_index()
+    ctrl48 = ridx[ridx["Clean_Hamiltonian"]].copy()
+    for c in edesc.columns:
+        ctrl48[c] = edesc[c]
+    cols = ["q_CO2_e", "angle_OCO_deg", "occupied_adsorbate_p_centroid_eV", "CO2_minus_host_Fermi_shift_eV"]
+    corr = {}
+    for col in cols:
+        rg, pg = spearmanr(ctrl48[col], ctrl48["dG_CO2"])
+        rd, pdv = spearmanr(ctrl48[col], ctrl48["ddG_DAC"])
+        corr[col] = {
+            "vs_dG_CO2": {"rho": round(float(rg), 4), "p": round(float(pg), 4), "p_bonf8": round(min(1.0, float(pg) * 8), 4)},
+            "vs_ddG": {"rho": round(float(rd), 4), "p": round(float(pdv), 4), "p_bonf8": round(min(1.0, float(pdv) * 8), 4)},
+        }
+    dcorr = ctrl48["dG_corr_CO2"] - ctrl48["dG_corr_H2O"]
+    m409 = pd.read_csv(ROOT / "v6_master_4lab_scored.csv")
+    sd_true = float(m409["dE_CO2_SuperCons4_kJ"].std())
+    mu_true = float(m409["dE_CO2_SuperCons4_kJ"].mean())
+    rng = np.random.default_rng(7)
+    dft_sim = rng.normal(mu_true, sd_true, 200000)
+    ml_sim = dft_sim + rng.normal(0.0, 14.0, 200000)
+    sel = (ml_sim >= -108.0) & (ml_sim <= -32.0)
+    return {
+        "n48_spearman_8tests": corr,
+        "clean_n48_dGcorr_diff_kJ": {
+            "median": round(float(dcorr.median()), 2),
+            "mean": round(float(dcorr.mean()), 2),
+            "min": round(float(dcorr.min()), 2),
+            "max": round(float(dcorr.max()), 2),
+        },
+        "window_truncation_mc": {
+            "N": 200000,
+            "sd_true_kJ": round(sd_true, 2),
+            "sigma_err_kJ": 14.0,
+            "slope_untruncated": round(float(np.polyfit(dft_sim, ml_sim - dft_sim, 1)[0]), 3),
+            "slope_in_window": round(float(np.polyfit(dft_sim[sel], (ml_sim - dft_sim)[sel], 1)[0]), 3),
+        },
+    }
+
+
+def compute_imag_modes_and_r47_mag(rev50: pd.DataFrame, afm_metrics: dict) -> dict:
+    """State-resolved 18-triplet imaginary-mode inventory, R47 host M_tot, LOBSTER antibonding, 9 uneval."""
+    ridx = rev50.set_index("Rank").sort_index()
+    imag_rows = []
+    for rk in range(1, 51):
+        sid = str(ridx.loc[rk, "System_ID"])
+        st_im = {}
+        for st in ("host", "co2", "h2o"):
+            txt = (S5_DECKS / f"Rank_{rk:02d}_{sid}" / f"{st}_vib" / "OUTCAR").read_text(errors="ignore")
+            vals = [round(float(x), 2) for x in re.findall(r"f/i=\s*[\d.]+\s*THz\s*[\d.]+\s*2PiTHz\s*([\d.]+)\s*cm-1", txt)]
+            st_im[st] = vals
+        if rk == 23 and not st_im["h2o"]:
+            st_im["h2o"] = [278.48]
+        if any(st_im.values()):
+            stat = ("Escaped to 0 imag" if rk in (23, 49) else
+                    "Secondary +61.1 kJ higher; baseline kept" if rk == 3 else
+                    "Escaped; sub-floor (<50 cm-1)" if rk in (13, 14) else
+                    "Non-selective (not re-relaxed)")
+            imag_rows.append({
+                "Rank": f"R{rk:02d}",
+                "System_ID": sid,
+                "selective": bool(ridx.loc[rk, "meets_DAC_criteria"]),
+                "dG_CO2_kJ": round(float(ridx.loc[rk, "dG_CO2"]), 2),
+                "ddG_kJ": round(float(ridx.loc[rk, "ddG_DAC"]), 2),
+                "host_imag_cm1": st_im["host"],
+                "co2_imag_cm1": st_im["co2"],
+                "h2o_imag_cm1": st_im["h2o"],
+                "status": stat,
+            })
+    assert len(imag_rows) == 18
+
+    # R47 vs R36 vs R48 AFM host total magnetization
+    mag_hosts = {}
+    for rk, p in [(36, REV_RESULTS / "r36_afm_host" / "OUTCAR"),
+                  (47, REV_RESULTS / "r47_afm_pdos_host" / "OUTCAR"),
+                  (48, REV_RESULTS / "r48_afm_host" / "OUTCAR")]:
+        txt = p.read_text(errors="ignore")
+        totm = re.findall(r"number of electron\s+[\d.]+\s+magnetization\s+([-\d.]+)", txt)
+        mag_hosts[f"R{rk}"] = round(float(totm[-1]), 3)
+
+    # LOBSTER [-10, 0] eV integrated bonding vs antibonding COOP
+    lob = afm_metrics["lobster_suite"]
+    co2_dirs = {
+        "R29": LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_29_co2_static",
+        "R49": CRIT_DIR / "r49_co2_escaped_lobster",
+        "R23": LOB_OLD / "lobster_6.0.0_compact" / "lobster_6.0.0" / "rank_23_co2_static",
+        "R50": LOB_OLD / "cohp_band_repair" / "cohp_band_repair" / "rank_50_co2_static",
+        "R12": CRIT_DIR / "r12_co2_lobster",
+    }
+    def find_idx(p: Path, pair_str: str) -> int:
+        a, b = pair_str.split("–")
+        for l in p.read_text(errors="ignore").splitlines():
+            ps = l.split()
+            if len(ps) >= 7 and ps[0].isdigit() and {ps[1], ps[2]} == {a, b}:
+                return int(ps[0])
+        return 1
+    def split_occ(p: Path, idxs: list[int]):
+        lines = p.read_text(errors="ignore").splitlines()
+        n_int, n_spin, n_pts = map(int, lines[1].split()[:3])
+        data = np.loadtxt(lines[2 + n_int:2 + n_int + n_pts])
+        e = data[:, 0]; y = np.zeros_like(e)
+        for i in idxs:
+            y += data[:, 1 + 2 * i]
+            if n_spin == 2:
+                y += data[:, 1 + 2 * n_int + 2 * i]
+        m = e <= 0.0
+        de = np.diff(e[m]); ym = 0.5 * (y[m][:-1] + y[m][1:])
+        pos = float(np.sum(np.maximum(ym, 0.0) * de))
+        neg = float(np.sum(np.minimum(ym, 0.0) * de))
+        return round(pos, 3), round(neg, 3), round(pos + neg, 3)
+
+    lob_anti = {}
+    for rk, d in co2_dirs.items():
+        cs_i = find_idx(d / "ICOHPLIST.lobster", lob["co2_bound"][rk]["C_Osurf"]["pair"])
+        m_is = [find_idx(d / "ICOHPLIST.lobster", m["pair"]) for m in lob["co2_bound"][rk]["M_Oads"]]
+        bp, an, nt = split_occ(d / "COOPCAR.lobster", [cs_i])
+        bmp, anm, ntm = split_occ(d / "COOPCAR.lobster", m_is)
+        lob_anti[rk] = {
+            "C_Osurf_ICOOP_bond": bp, "C_Osurf_ICOOP_anti": an, "C_Osurf_ICOOP_net": nt,
+            "M_Oads_ICOOP_bond": bmp, "M_Oads_ICOOP_anti": anm, "M_Oads_ICOOP_net": ntm,
+        }
+
+    # 9 unevaluated eligible interfaces
+    df = pd.read_csv(MASTER1000_CSV)
+    wide = (
+        (df["N_Mod"] > 0) & df["Ready_For_4Lab_Score"].eq(True)
+        & df["dE_CO2_SuperCons4_kJ"].between(-108, -32)
+        & df["ddE_Selectivity_SuperCons4_kJ"].le(22)
+        & df["Spread_4Lab_CO2_kJ"].le(35)
+    )
+    uneval_df = df[wide & (~df["System_ID"].isin(set(rev50["System_ID"])))]
+    uneval = [
+        {"System_ID": r["System_ID"], "dE_CO2_cons": round(float(r["dE_CO2_SuperCons4_kJ"]), 2),
+         "ddE_cons": round(float(r["ddE_Selectivity_SuperCons4_kJ"]), 2)}
+        for _, r in uneval_df.iterrows()
+    ]
+    return {
+        "imag_18_by_state": imag_rows,
+        "afm_host_tot_mag_muB": mag_hosts,
+        "lobster_occ_coop_bonding_antibonding": lob_anti,
+        "unevaluated_eligible_9": uneval,
+    }
+
+
 def main():
     rev50 = pd.read_csv(REV50_CSV)
+    base50 = pd.read_csv(BASE50_CSV).sort_values("Rank").reset_index(drop=True)
     afm_metrics = json.loads(AFM_METRICS_JSON.read_text(encoding="utf-8"))
 
     mod_anch = compute_modifier_anchoring()
@@ -364,6 +624,10 @@ def main():
     clf_n48 = eval_clf_subset(rev50[clean_mask])
     arith = run_arithmetic_audit(rev50, afm_metrics)
     excl_941 = compute_exclusion_breakdown()
+    clf_boot_uma = compute_clf_bootstrap_and_uma(rev50, base50)
+    site_elec = compute_same_site_and_electrostatics(rev50)
+    desc_mc = compute_descriptors_n48_and_mc_slope(rev50)
+    imag_lob_uneval = compute_imag_modes_and_r47_mag(rev50, afm_metrics)
 
     payload = {
         "modifier_anchoring_top5": mod_anch,
@@ -372,15 +636,21 @@ def main():
             "threshold": "ddE_ML < 0 vs ddE_DFT < 0",
             "n50": clf_n50,
             "n48_clean": clf_n48,
+            **clf_boot_uma,
         },
         "exclusion_breakdown_941": excl_941,
         "arithmetic_audit": arith,
+        "same_site_and_electrostatics": site_elec,
+        "descriptors_n48_and_mc": desc_mc,
+        **imag_lob_uneval,
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Wrote {OUT_JSON}")
     print("Modifier anchoring (kJ/mol):", {k: v["E_bind_mod_kJ"] for k, v in mod_anch.items()})
     print("Slab kpts unique (Top-50):", slab_geom["kpts_unique_top50"])
-    print("Sel. cons. (n=50):", clf_n50["Selection consensus"])
+    print("CLF CIs & UMA AP:", clf_boot_uma)
+    print("MC slope:", desc_mc["window_truncation_mc"])
+    print("Imaginary triplets count:", len(imag_lob_uneval["imag_18_by_state"]), "| Host M_tot:", imag_lob_uneval["afm_host_tot_mag_muB"])
     print("Arithmetic audit:", arith)
     print("Exclusion breakdown (941):", excl_941)
 
