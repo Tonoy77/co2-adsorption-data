@@ -55,6 +55,151 @@
       ]
     }
   },
+  "imaginary_mode_accounting": {
+    "total_triplets": 50,
+    "clean_initial": 32,
+    "initial_with_imag": 18,
+    "dac_hits_initial_imag": 5,
+    "dac_hits_escaped_to_zero_imag": [
+      "R23 (H2O: 278.48i -> 0 imag; ddG -49.48 -> -26.63 kJ/mol)",
+      "R49 (CO2: 44.05i -> 0 imag; ddG -26.39 -> -29.58 kJ/mol)"
+    ],
+    "dac_hits_residual_or_baseline": [
+      "R03 (H2O: +0.15 A -> 0 imag at +61.12 kJ/mol higher secondary basin; lower baseline retained)",
+      "R14 (CO2: 39.52i, 30.10i -> 19.56i cm-1 <50 cm-1 floor; dE = -0.08 kJ/mol)",
+      "R13 (CO2: 59.99i -> 47.54i cm-1 <50 cm-1 floor; dE = +0.06 kJ/mol)"
+    ],
+    "non_hits_with_imag": 13
+  },
+  "bare_oxide_thermochemistry": {
+    "bare_zno": {
+      "label": "Bare ZnO(10-10)",
+      "dE_CO2_kJ": -96.41,
+      "dG_CO2_kJ": -23.2,
+      "dE_H2O_kJ": -68.88,
+      "dG_H2O_kJ": -10.44,
+      "ddE_kJ": -27.53,
+      "ddG_kJ": -12.76,
+      "imag_counts": {
+        "host": 0,
+        "co2": 0,
+        "h2o": 0
+      },
+      "is_dac_hit": true
+    },
+    "bare_zro2": {
+      "label": "Bare t-ZrO2(101)",
+      "dE_CO2_kJ": -73.87,
+      "dG_CO2_kJ": -1.95,
+      "dE_H2O_kJ": -63.53,
+      "dG_H2O_kJ": -2.79,
+      "ddE_kJ": -10.34,
+      "ddG_kJ": 0.84,
+      "imag_counts": {
+        "host": 0,
+        "co2": 0,
+        "h2o": 0
+      },
+      "is_dac_hit": false
+    }
+  },
+  "top5_contacts_and_tcross": {
+    "R29": {
+      "min_co2_mod_dist_A": 2.717,
+      "min_co2_mod_pair": "O50\u2013H61",
+      "top3_contacts": [
+        {
+          "pair": "O50\u2013H61",
+          "dist_A": 2.717
+        },
+        {
+          "pair": "O50\u2013C54",
+          "dist_A": 3.604
+        },
+        {
+          "pair": "O50\u2013H64",
+          "dist_A": 3.773
+        }
+      ],
+      "T_cross_400ppm_K": 487.0
+    },
+    "R49": {
+      "min_co2_mod_dist_A": 3.85,
+      "min_co2_mod_pair": "O35\u2013H56",
+      "top3_contacts": [
+        {
+          "pair": "O35\u2013H56",
+          "dist_A": 3.85
+        },
+        {
+          "pair": "O35\u2013H58",
+          "dist_A": 4.295
+        },
+        {
+          "pair": "O35\u2013H62",
+          "dist_A": 4.35
+        }
+      ],
+      "T_cross_400ppm_K": 440.5
+    },
+    "R23": {
+      "min_co2_mod_dist_A": 2.355,
+      "min_co2_mod_pair": "O50\u2013H60",
+      "top3_contacts": [
+        {
+          "pair": "O50\u2013H60",
+          "dist_A": 2.355
+        },
+        {
+          "pair": "O50\u2013C54",
+          "dist_A": 3.374
+        },
+        {
+          "pair": "C57\u2013H60",
+          "dist_A": 3.392
+        }
+      ],
+      "T_cross_400ppm_K": 468.0
+    },
+    "R50": {
+      "min_co2_mod_dist_A": 3.909,
+      "min_co2_mod_pair": "O34\u2013H63",
+      "top3_contacts": [
+        {
+          "pair": "O34\u2013H63",
+          "dist_A": 3.909
+        },
+        {
+          "pair": "O34\u2013H61",
+          "dist_A": 4.233
+        },
+        {
+          "pair": "O34\u2013H60",
+          "dist_A": 4.355
+        }
+      ],
+      "T_cross_400ppm_K": 423.5
+    },
+    "R12": {
+      "min_co2_mod_dist_A": 4.359,
+      "min_co2_mod_pair": "O34\u2013H61",
+      "top3_contacts": [
+        {
+          "pair": "O34\u2013H61",
+          "dist_A": 4.359
+        },
+        {
+          "pair": "O34\u2013H56",
+          "dist_A": 4.377
+        },
+        {
+          "pair": "O34\u2013H58",
+          "dist_A": 4.541
+        }
+      ],
+      "T_cross_400ppm_K": 417.5
+    }
+  },
   "revised_dac_hits_count": 16,
   "revised_top5_ids": [
     "R29",
@@ -382,9 +527,165 @@
         "DOS_total_at_EF": 0.0
       }
     },
+    "layer_resolved_pdos": {
+      "host": [
+        {
+          "atom": "Cr2",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 3.044,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr6",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 1.43,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr10",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 2.318,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr5",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.05,
+          "gap_eV": 0.78
+        },
+        {
+          "atom": "Cr9",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.182,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr1",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.239,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr7",
+          "z_A": 10.55,
+          "DOS_d_at_EF": 0.368,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr11",
+          "z_A": 10.55,
+          "DOS_d_at_EF": 0.271,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr3",
+          "z_A": 10.56,
+          "DOS_d_at_EF": 0.42,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr4",
+          "z_A": 11.81,
+          "DOS_d_at_EF": 0.062,
+          "gap_eV": 0.0
+        },
+        {
+          "atom": "Cr12",
+          "z_A": 11.93,
+          "DOS_d_at_EF": 0.024,
+          "gap_eV": 1.72
+        },
+        {
+          "atom": "Cr8",
+          "z_A": 11.94,
+          "DOS_d_at_EF": 0.03,
+          "gap_eV": 1.7
+        }
+      ],
+      "co2": [
+        {
+          "atom": "Cr2",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.68
+        },
+        {
+          "atom": "Cr6",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.68
+        },
+        {
+          "atom": "Cr10",
+          "z_A": 8.5,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.52
+        },
+        {
+          "atom": "Cr5",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.51
+        },
+        {
+          "atom": "Cr9",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.54
+        },
+        {
+          "atom": "Cr1",
+          "z_A": 10.26,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.54
+        },
+        {
+          "atom": "Cr3",
+          "z_A": 10.54,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.57
+        },
+        {
+          "atom": "Cr7",
+          "z_A": 10.54,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.54
+        },
+        {
+          "atom": "Cr11",
+          "z_A": 10.59,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.57
+        },
+        {
+          "atom": "Cr4",
+          "z_A": 12.11,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.54
+        },
+        {
+          "atom": "Cr12",
+          "z_A": 12.21,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 0.62
+        },
+        {
+          "atom": "Cr8",
+          "z_A": 12.44,
+          "DOS_d_at_EF": 0.0,
+          "gap_eV": 1.46
+        }
+      ]
+    },
     "slab": "alpha-Cr2O3(0001) Cr-terminated 4-Cr-layer (Cr12O18, 3.46-3.60 A thickness)"
   },
   "lobster_suite": {
+    "protocol": {
+      "software": "LOBSTER 6.0.0",
+      "definition": "spin-summed per-bond ICOHP(E_F) and ICOOP(E_F)",
+      "basis": "useRecommendedBasisFunctions (C/N/O: 2s 2p; H: 1s; Zn: 3d 4s; Zr: 4s 4p 4d 5s)",
+      "gas_co2_total_ICOHP_eV": 36.715
+    },
     "gas_co2": {
       "spilling_pct": 1.74,
       "bonds": [
@@ -904,61 +1205,182 @@
           }
         ]
       }
+    },
+    "net_icohp_balance": {
+      "R29": {
+        "co2_formed_eV": 12.37,
+        "co2_internal_weakened_eV": 9.67,
+        "co2_net_balance_eV": 2.7,
+        "h2o_surface_eV": 1.96
+      },
+      "R49": {
+        "co2_formed_eV": 14.57,
+        "co2_internal_weakened_eV": 9.38,
+        "co2_net_balance_eV": 5.19,
+        "h2o_surface_eV": 2.98
+      },
+      "R23": {
+        "co2_formed_eV": 12.41,
+        "co2_internal_weakened_eV": 9.63,
+        "co2_net_balance_eV": 2.78,
+        "h2o_surface_eV": 2.02
+      },
+      "R50": {
+        "co2_formed_eV": 14.69,
+        "co2_internal_weakened_eV": 9.19,
+        "co2_net_balance_eV": 5.5,
+        "h2o_surface_eV": 2.64
+      },
+      "R12": {
+        "co2_formed_eV": 14.69,
+        "co2_internal_weakened_eV": 9.37,
+        "co2_net_balance_eV": 5.32,
+        "h2o_surface_eV": 2.6
+      }
     }
   },
   "bootstrap_cis": {
     "n": 50,
+    "n_clean_afm": 48,
+    "n_clean_no_r07": 47,
+    "positive_ddE_count": 25,
     "n_boot": 10000,
+    "target_protocol": "uniform AFM Cr2O3 (R36, R46 U=3.5 eV, R47, R48) + escaped R49",
+    "models": {
+      "Selection consensus": {
+        "MAE_CO2": 13.17,
+        "MAE_H2O": 13.4,
+        "MAE_ddE": 14.43,
+        "MAE_joint_n50": 13.67,
+        "MAE_joint_n48": 11.9,
+        "MAE_joint_n47": 9.97,
+        "MaxAE_CO2": 126.91,
+        "MaxAE_H2O": 137.49,
+        "MaxAE_ddE": 153.56,
+        "AP": 0.954
+      },
+      "3-model mean": {
+        "MAE_CO2": 11.22,
+        "MAE_H2O": 13.09,
+        "MAE_ddE": 12.79,
+        "MAE_joint_n50": 12.37,
+        "MAE_joint_n48": 10.83,
+        "MAE_joint_n47": 9.0,
+        "MaxAE_CO2": 126.63,
+        "MaxAE_H2O": 138.43,
+        "MaxAE_ddE": 144.87,
+        "AP": 0.962
+      },
+      "MACE r2SCAN": {
+        "MAE_CO2": 14.14,
+        "MAE_H2O": 12.11,
+        "MAE_ddE": 15.06,
+        "MAE_joint_n50": 13.77,
+        "MAE_joint_n48": 11.91,
+        "MAE_joint_n47": 10.18,
+        "MaxAE_CO2": 128.53,
+        "MaxAE_H2O": 139.85,
+        "MaxAE_ddE": 136.84,
+        "AP": 0.953
+      },
+      "SevenNet ODAC23": {
+        "MAE_CO2": 13.82,
+        "MAE_H2O": 14.92,
+        "MAE_ddE": 13.85,
+        "MAE_joint_n50": 14.2,
+        "MAE_joint_n48": 12.89,
+        "MAE_joint_n47": 11.26,
+        "MaxAE_CO2": 115.43,
+        "MaxAE_H2O": 123.34,
+        "MaxAE_ddE": 134.08,
+        "AP": 0.955
+      },
+      "Orb-v3": {
+        "MAE_CO2": 11.96,
+        "MAE_H2O": 15.99,
+        "MAE_ddE": 16.13,
+        "MAE_joint_n50": 14.69,
+        "MAE_joint_n48": 13.39,
+        "MAE_joint_n47": 11.35,
+        "MaxAE_CO2": 135.92,
+        "MaxAE_H2O": 152.1,
+        "MaxAE_ddE": 163.7,
+        "AP": 0.93
+      },
+      "UMA OMat24": {
+        "MAE_CO2": 20.7,
+        "MAE_H2O": 17.69,
+        "MAE_ddE": 17.59,
+        "MAE_joint_n50": 18.66,
+        "MAE_joint_n48": 16.51,
+        "MAE_joint_n47": 14.83,
+        "MaxAE_CO2": 134.21,
+        "MaxAE_H2O": 141.08,
+        "MaxAE_ddE": 147.2,
+        "AP": 0.873
+      }
+    },
     "recorded_consensus": {
-      "MAE_CO2": 13.44,
-      "MAE_H2O": 13.36,
-      "MAE_ddE": 14.88,
-      "MAE_joint": 13.89,
+      "MAE_CO2": 13.17,
+      "MAE_H2O": 13.4,
+      "MAE_ddE": 14.43,
+      "MAE_joint": 13.67,
       "AP": 0.954
     },
     "three_model_mean": {
-      "MAE_CO2": 11.82,
-      "MAE_H2O": 13.27,
-      "MAE_ddE": 13.25,
-      "MAE_joint": 12.78,
+      "MAE_CO2": 11.22,
+      "MAE_H2O": 13.09,
+      "MAE_ddE": 12.79,
+      "MAE_joint": 12.37,
       "AP": 0.962
     },
-    "paired_diff_recorded_minus_3model": {
+    "paired_diff_selection_minus_3model": {
       "dMAE_CO2": {
-        "mean_diff": 1.613,
+        "mean_diff": 1.948,
         "ci95": [
-          0.077,
-          3.239
+          0.396,
+          3.551
         ]
       },
       "dMAE_H2O": {
-        "mean_diff": 0.089,
+        "mean_diff": 0.306,
         "ci95": [
-          -0.706,
-          0.897
+          -0.494,
+          1.088
         ]
       },
       "dMAE_ddE": {
-        "mean_diff": 1.635,
+        "mean_diff": 1.644,
         "ci95": [
-          -0.315,
-          3.441
+          -0.254,
+          3.407
         ]
       },
       "dMAE_joint": {
-        "mean_diff": 1.113,
+        "mean_diff": 1.299,
         "ci95": [
-          0.101,
-          2.148
+          0.324,
+          2.318
         ]
       },
       "dAP": {
-        "mean_diff": 0.009,
+        "mean_diff": -0.009,
         "ci95": [
-          -0.016,
-          0.039
+          -0.039,
+          0.016
         ]
       }
+    },
+    "co2_residual_slopes": {
+      "ols_all50": -0.503,
+      "intercept_all50": -32.49,
+      "ols_excl_R20": -0.292,
+      "intercept_excl_R20": -15.8,
+      "theil_sen_all50": -0.283,
+      "r47_afm_res_kJ": 25.9,
+      "r20_res_kJ": -126.91,
+      "r06_res_kJ": 41.64,
+      "r48_afm_res_kJ": 38.15
     }
   },
   "table3_and_descriptors": {
@@ -1772,12 +2194,12 @@
     },
     {
       "rank_id": "R49",
-      "k1_ddG": -27.39,
-      "k2_ddG": -26.68,
-      "k3_ddG": -26.4,
+      "k1_ddG": -30.58,
+      "k2_ddG": -29.87,
+      "k3_ddG": -29.59,
       "k1_rank": 2,
-      "k2_rank": 3,
-      "k3cap_rank": 3,
+      "k2_rank": 2,
+      "k3cap_rank": 2,
       "span_kJ": 0.99
     },
     {
@@ -1786,8 +2208,8 @@
       "k2_ddG": -27.26,
       "k3_ddG": -26.63,
       "k1_rank": 4,
-      "k2_rank": 2,
-      "k3cap_rank": 2,
+      "k2_rank": 3,
+      "k3cap_rank": 3,
       "span_kJ": 0.63
     },
     {

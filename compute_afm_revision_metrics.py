@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from ase.io import read as read_atoms
-from scipy.stats import spearmanr
+from scipy.stats import spearmanr, theilslopes
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -250,10 +250,12 @@ def compute_cr2o3_afm_vs_fm():
             }
         out[f"R{rk}"] = row
 
-    # Check DOSCAR at E_F for r47_afm_pdos_host and r47_afm_pdos_co2
+    # Check DOSCAR at E_F and layer-resolved Cr 3d PDOS for r47_afm_pdos_host and r47_afm_pdos_co2
     pdos_ef = {}
+    layer_pdos = {}
     for st in ("host", "co2"):
-        dcar = REV / "results" / f"r47_afm_pdos_{st}" / "DOSCAR"
+        fdir = REV / "results" / f"r47_afm_pdos_{st}"
+        dcar = fdir / "DOSCAR"
         lines = dcar.read_text().splitlines()
         hdr = lines[5].split()
         nedos, efermi = int(hdr[2]), float(hdr[3])
@@ -265,7 +267,34 @@ def compute_cr2o3_afm_vs_fm():
             "DOS_dn_at_EF": round(best[2], 3),
             "DOS_total_at_EF": round(best[1] + best[2], 3),
         }
-    return {"afm_vs_fm": out, "r47_afm_dos_at_ef": pdos_ef, "slab": "alpha-Cr2O3(0001) Cr-terminated 4-Cr-layer (Cr12O18, 3.46-3.60 A thickness)"}
+        atoms = read_atoms(str(fdir / "CONTCAR"))
+        ns = 2 if len(lines[6].split()) == 5 else 1
+        e_arr = np.loadtxt(lines[6:6 + nedos])[:, 0] - efermi
+        ef_i = int(np.argmin(np.abs(e_arr)))
+        cr_idx = [i for i, a in enumerate(atoms) if a.symbol == "Cr"]
+        order = np.argsort([atoms.positions[i, 2] for i in cr_idx])
+        cr_rows = []
+        for idx_pos in order:
+            ci = cr_idx[idx_pos]
+            st_l = 6 + nedos + ci * (nedos + 1) + 1
+            arr = np.loadtxt(lines[st_l:st_l + nedos])[:, 1:].reshape(nedos, -1, ns)
+            d_tot = arr[:, 4:9, :].sum(axis=(1, 2))
+            occ = e_arr[(e_arr < 0) & (d_tot > 0.05)]
+            unocc = e_arr[(e_arr > 0) & (d_tot > 0.05)]
+            gap = float(unocc.min() - occ.max()) if (len(occ) and len(unocc) and d_tot[ef_i] < 0.05) else 0.0
+            cr_rows.append({
+                "atom": f"Cr{ci+1}",
+                "z_A": round(float(atoms.positions[ci, 2]), 2),
+                "DOS_d_at_EF": round(float(d_tot[ef_i]), 3),
+                "gap_eV": round(gap, 2),
+            })
+        layer_pdos[st] = cr_rows
+    return {
+        "afm_vs_fm": out,
+        "r47_afm_dos_at_ef": pdos_ef,
+        "layer_resolved_pdos": layer_pdos,
+        "slab": "alpha-Cr2O3(0001) Cr-terminated 4-Cr-layer (Cr12O18, 3.46-3.60 A thickness)",
+    }
 
 
 def parse_lobster_pair_table(path: Path):
@@ -417,78 +446,256 @@ def extract_lobster_suite():
             "N_M_anchor": [{"pair": f"{x['a']}–{x['b']}", "dist_A": round(x["dist"], 4), "ICOOP": round(x["icoop"], 4), "ICOHP": round(x["icohp"], 4)} for x in nm],
         }
 
-    return {"gas_co2": gas_rec, "co2_bound": co2_summary, "h2o_bound": h2o_summary}
+    # Compute net |ICOHP| balance (formed surface bonds minus weakened internal CO2 C-O bonds)
+    gas_co2_sum = sum(abs(b["ICOHP_eV"]) for b in gas_rec["bonds"])
+    net_balance = {}
+    for rk in ("R29", "R49", "R23", "R50", "R12"):
+        c = co2_summary[rk]
+        w = h2o_summary[rk]
+        formed = abs(c["C_Osurf"]["ICOHP"]) + sum(abs(x["ICOHP"]) for x in c["M_Oads"])
+        co_ads_sum = abs(c["C_Oads_1"]["ICOHP"]) + abs(c["C_Oads_2"]["ICOHP"])
+        weakened = gas_co2_sum - co_ads_sum
+        w_surf = sum(abs(x["ICOHP"]) for x in w["M_Oh2o_lobster"]) + sum(abs(x["ICOHP"]) for x in w["H_bonds"])
+        net_balance[rk] = {
+            "co2_formed_eV": round(formed, 2),
+            "co2_internal_weakened_eV": round(weakened, 2),
+            "co2_net_balance_eV": round(formed - weakened, 2),
+            "h2o_surface_eV": round(w_surf, 2),
+        }
+
+    return {
+        "protocol": {
+            "software": "LOBSTER 6.0.0",
+            "definition": "spin-summed per-bond ICOHP(E_F) and ICOOP(E_F)",
+            "basis": "useRecommendedBasisFunctions (C/N/O: 2s 2p; H: 1s; Zn: 3d 4s; Zr: 4s 4p 4d 5s)",
+            "gas_co2_total_ICOHP_eV": round(gas_co2_sum, 3),
+        },
+        "gas_co2": gas_rec,
+        "co2_bound": co2_summary,
+        "h2o_bound": h2o_summary,
+        "net_icohp_balance": net_balance,
+    }
 
 
-def compute_bootstrap_cis(baseline_df: pd.DataFrame):
+def compute_bootstrap_cis(rev_df: pd.DataFrame, baseline_df: pd.DataFrame):
+    """Evaluate all MLIPs and paired bootstrap CIs against UNIFORM AFM DFT targets (rev_df)."""
     pred_csv = REV / "consensus_development_20261130" / "three_model_consensus_selected50.csv"
-    df = pd.read_csv(pred_csv).set_index("Rank").loc[1:50]
-    # Also attach Original consensus from baseline_df
-    y_co2 = df["DFT_CO2_kJ_mol"].to_numpy()
-    y_h2o = df["DFT_H2O_kJ_mol"].to_numpy()
-    y_dde = df["DFT_selectivity_kJ_mol"].to_numpy()
+    df3 = pd.read_csv(pred_csv).set_index("Rank").loc[1:50]
 
-    p3_co2 = df["consensus_CO2_kJ_mol"].to_numpy()
-    p3_h2o = df["consensus_H2O_kJ_mol"].to_numpy()
-    p3_dde = df["consensus_selectivity_kJ_mol"].to_numpy()
+    y_co2 = rev_df.loc[1:50, "dE_CO2_Stage4_kJ"].to_numpy()
+    y_h2o = rev_df.loc[1:50, "dE_H2O_Stage4_kJ"].to_numpy()
+    y_dde = rev_df.loc[1:50, "ddE_Selectivity_Stage4_kJ"].to_numpy()
+    dft = np.column_stack([y_co2, y_h2o, y_dde])
 
-    prec_co2 = baseline_df.loc[1:50, "dE_CO2_SuperCons4_kJ"].to_numpy()
-    prec_h2o = baseline_df.loc[1:50, "dE_H2O_SuperCons4_kJ"].to_numpy()
-    prec_dde = baseline_df.loc[1:50, "ddE_Selectivity_SuperCons4_kJ"].to_numpy()
+    models = {
+        "Selection consensus": np.column_stack([
+            baseline_df.loc[1:50, "dE_CO2_SuperCons4_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "dE_H2O_SuperCons4_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "ddE_Selectivity_SuperCons4_kJ"].to_numpy(),
+        ]),
+        "3-model mean": np.column_stack([
+            df3["consensus_CO2_kJ_mol"].to_numpy(),
+            df3["consensus_H2O_kJ_mol"].to_numpy(),
+            df3["consensus_selectivity_kJ_mol"].to_numpy(),
+        ]),
+        "MACE r2SCAN": np.column_stack([
+            baseline_df.loc[1:50, "dE_CO2_MH1_r2scan_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "dE_H2O_MH1_r2scan_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "ddE_MH1_r2scan_kJ"].to_numpy(),
+        ]),
+        "SevenNet ODAC23": np.column_stack([
+            baseline_df.loc[1:50, "dE_CO2_7Net_i12_odac23_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "dE_H2O_7Net_i12_odac23_kJ"].to_numpy(),
+            (baseline_df.loc[1:50, "dE_CO2_7Net_i12_odac23_kJ"] - baseline_df.loc[1:50, "dE_H2O_7Net_i12_odac23_kJ"]).to_numpy(),
+        ]),
+        "Orb-v3": np.column_stack([
+            baseline_df.loc[1:50, "dE_CO2_Orb_v3_D3_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "dE_H2O_Orb_v3_noD3_kJ"].to_numpy(),
+            (baseline_df.loc[1:50, "dE_CO2_Orb_v3_D3_kJ"] - baseline_df.loc[1:50, "dE_H2O_Orb_v3_noD3_kJ"]).to_numpy(),
+        ]),
+        "UMA OMat24": np.column_stack([
+            baseline_df.loc[1:50, "dE_CO2_UMA_omat_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "dE_H2O_UMA_omat_kJ"].to_numpy(),
+            baseline_df.loc[1:50, "ddE_UMA_omatD3_kJ"].to_numpy(),
+        ]),
+    }
 
     def avg_precision(scores_neg, y_true_neg):
-        # Precision-recall positive class is ddE_DFT < 0, ranked by most negative predicted ddE
         pos = y_true_neg < 0
         order = np.argsort(scores_neg)
         tp = np.cumsum(pos[order])
         prec = tp / np.arange(1, len(order) + 1)
         return float(np.sum(prec * pos[order]) / np.sum(pos))
 
+    idx48 = rev_df.index[rev_df["Clean_Hamiltonian"]].to_numpy() - 1
+    idx47 = rev_df.index[rev_df["Clean_Hamiltonian"] & (rev_df.index != 7)].to_numpy() - 1
+
+    model_summary = {}
+    for mname, arr in models.items():
+        err = np.abs(arr - dft)
+        model_summary[mname] = {
+            "MAE_CO2": round(float(err[:, 0].mean()), 2),
+            "MAE_H2O": round(float(err[:, 1].mean()), 2),
+            "MAE_ddE": round(float(err[:, 2].mean()), 2),
+            "MAE_joint_n50": round(float(err.mean()), 2),
+            "MAE_joint_n48": round(float(err[idx48].mean()), 2),
+            "MAE_joint_n47": round(float(err[idx47].mean()), 2),
+            "MaxAE_CO2": round(float(err[:, 0].max()), 2),
+            "MaxAE_H2O": round(float(err[:, 1].max()), 2),
+            "MaxAE_ddE": round(float(err[:, 2].max()), 2),
+            "AP": round(avg_precision(arr[:, 2], y_dde), 3),
+        }
+
+    prec = models["Selection consensus"]
+    p3 = models["3-model mean"]
     rng = np.random.default_rng(42)
     n = 50
     B = 10000
+    # Consistent sign convention: Selection consensus MINUS 3-model mean for ALL metrics (MAE and AP)
     diffs = {"dMAE_CO2": [], "dMAE_H2O": [], "dMAE_ddE": [], "dMAE_joint": [], "dAP": []}
     for _ in range(B):
         idx = rng.integers(0, n, size=n)
-        m_r_co2 = np.mean(np.abs(prec_co2[idx] - y_co2[idx]))
-        m_3_co2 = np.mean(np.abs(p3_co2[idx] - y_co2[idx]))
-        m_r_h2o = np.mean(np.abs(prec_h2o[idx] - y_h2o[idx]))
-        m_3_h2o = np.mean(np.abs(p3_h2o[idx] - y_h2o[idx]))
-        m_r_dde = np.mean(np.abs(prec_dde[idx] - y_dde[idx]))
-        m_3_dde = np.mean(np.abs(p3_dde[idx] - y_dde[idx]))
-        m_r_j = (m_r_co2 + m_r_h2o + m_r_dde) / 3.0
-        m_3_j = (m_3_co2 + m_3_h2o + m_3_dde) / 3.0
+        m_r_co2 = np.mean(np.abs(prec[idx, 0] - y_co2[idx]))
+        m_3_co2 = np.mean(np.abs(p3[idx, 0] - y_co2[idx]))
+        m_r_h2o = np.mean(np.abs(prec[idx, 1] - y_h2o[idx]))
+        m_3_h2o = np.mean(np.abs(p3[idx, 1] - y_h2o[idx]))
+        m_r_dde = np.mean(np.abs(prec[idx, 2] - y_dde[idx]))
+        m_3_dde = np.mean(np.abs(p3[idx, 2] - y_dde[idx]))
         diffs["dMAE_CO2"].append(m_r_co2 - m_3_co2)
         diffs["dMAE_H2O"].append(m_r_h2o - m_3_h2o)
         diffs["dMAE_ddE"].append(m_r_dde - m_3_dde)
-        diffs["dMAE_joint"].append(m_r_j - m_3_j)
+        diffs["dMAE_joint"].append(((m_r_co2 + m_r_h2o + m_r_dde) - (m_3_co2 + m_3_h2o + m_3_dde)) / 3.0)
         if np.sum(y_dde[idx] < 0) > 0:
-            diffs["dAP"].append(avg_precision(p3_dde[idx], y_dde[idx]) - avg_precision(prec_dde[idx], y_dde[idx]))
-
-    # Point estimates
-    rec_co2 = float(np.mean(np.abs(prec_co2 - y_co2)))
-    rec_h2o = float(np.mean(np.abs(prec_h2o - y_h2o)))
-    rec_dde = float(np.mean(np.abs(prec_dde - y_dde)))
-    rec_j = (rec_co2 + rec_h2o + rec_dde) / 3.0
-    m3_co2 = float(np.mean(np.abs(p3_co2 - y_co2)))
-    m3_h2o = float(np.mean(np.abs(p3_h2o - y_h2o)))
-    m3_dde = float(np.mean(np.abs(p3_dde - y_dde)))
-    m3_j = (m3_co2 + m3_h2o + m3_dde) / 3.0
-    ap_rec = avg_precision(prec_dde, y_dde)
-    ap_3 = avg_precision(p3_dde, y_dde)
+            diffs["dAP"].append(avg_precision(prec[idx, 2], y_dde[idx]) - avg_precision(p3[idx, 2], y_dde[idx]))
 
     ci_out = {}
     for k, arr in diffs.items():
         lo, hi = np.percentile(arr, [2.5, 97.5])
         ci_out[k] = {"mean_diff": round(float(np.mean(arr)), 3), "ci95": [round(float(lo), 3), round(float(hi), 3)]}
 
+    # CO2 residual vs DFT slopes (selection artifact & robust exclusion of R20)
+    res_co2 = prec[:, 0] - y_co2
+    ols_all, int_all = np.polyfit(y_co2, res_co2, 1)
+    m_no20 = np.arange(50) != 19
+    ols_no20, int_no20 = np.polyfit(y_co2[m_no20], res_co2[m_no20], 1)
+    ts = theilslopes(res_co2, y_co2)
+
     return {
         "n": n,
+        "n_clean_afm": int(len(idx48)),
+        "n_clean_no_r07": int(len(idx47)),
+        "positive_ddE_count": int(np.sum(y_dde < 0)),
         "n_boot": B,
-        "recorded_consensus": {"MAE_CO2": round(rec_co2, 2), "MAE_H2O": round(rec_h2o, 2), "MAE_ddE": round(rec_dde, 2), "MAE_joint": round(rec_j, 2), "AP": round(ap_rec, 3)},
-        "three_model_mean": {"MAE_CO2": round(m3_co2, 2), "MAE_H2O": round(m3_h2o, 2), "MAE_ddE": round(m3_dde, 2), "MAE_joint": round(m3_j, 2), "AP": round(ap_3, 3)},
-        "paired_diff_recorded_minus_3model": ci_out,
+        "target_protocol": "uniform AFM Cr2O3 (R36, R46 U=3.5 eV, R47, R48) + escaped R49",
+        "models": model_summary,
+        "recorded_consensus": {
+            "MAE_CO2": model_summary["Selection consensus"]["MAE_CO2"],
+            "MAE_H2O": model_summary["Selection consensus"]["MAE_H2O"],
+            "MAE_ddE": model_summary["Selection consensus"]["MAE_ddE"],
+            "MAE_joint": model_summary["Selection consensus"]["MAE_joint_n50"],
+            "AP": model_summary["Selection consensus"]["AP"],
+        },
+        "three_model_mean": {
+            "MAE_CO2": model_summary["3-model mean"]["MAE_CO2"],
+            "MAE_H2O": model_summary["3-model mean"]["MAE_H2O"],
+            "MAE_ddE": model_summary["3-model mean"]["MAE_ddE"],
+            "MAE_joint": model_summary["3-model mean"]["MAE_joint_n50"],
+            "AP": model_summary["3-model mean"]["AP"],
+        },
+        "paired_diff_selection_minus_3model": ci_out,
+        "co2_residual_slopes": {
+            "ols_all50": round(float(ols_all), 3),
+            "intercept_all50": round(float(int_all), 2),
+            "ols_excl_R20": round(float(ols_no20), 3),
+            "intercept_excl_R20": round(float(int_no20), 2),
+            "theil_sen_all50": round(float(ts.slope), 3),
+            "r47_afm_res_kJ": round(float(res_co2[46]), 2),
+            "r20_res_kJ": round(float(res_co2[19]), 2),
+            "r06_res_kJ": round(float(res_co2[5]), 2),
+            "r48_afm_res_kJ": round(float(res_co2[47]), 2),
+        },
     }
+
+
+def compute_bare_oxide_thermo():
+    """Exact bare ZnO(10-10) and bare t-ZrO2(101) dG and ddG from completed VASP vibrational decks."""
+    _, e_gc, _ = final_energy_e0_or_toten(S4 / "Gas_CO2" / "OUTCAR")
+    _, e_gw, _ = final_energy_e0_or_toten(S4 / "Gas_H2O" / "OUTCAR")
+    gc_th = ideal_gas_thermo(parse_poscar(S4 / "Gas_CO2" / "CONTCAR"), parse_vib_outcar(S5_DECKS / "Gas_CO2_vib" / "OUTCAR")["real_cm1"], "linear", 2, p_bar=0.0004)
+    gw_th = ideal_gas_thermo(parse_poscar(S4 / "Gas_H2O" / "CONTCAR"), parse_vib_outcar(S5_DECKS / "Gas_H2O_vib" / "OUTCAR")["real_cm1"], "nonlinear", 2, p_bar=0.015845)
+    f12 = REV / "followup_12h_20261129" / "results"
+    vmaps = {
+        "bare_zno": {
+            "label": "Bare ZnO(10-10)",
+            "host": f12 / "azure_canadacentral_8c" / "runs" / "bare_zno_host_vib" / "OUTCAR",
+            "co2": f12 / "azure_canadacentral_8c" / "runs" / "bare_zno_co2_vib" / "OUTCAR",
+            "h2o": f12 / "azure_eastus2_8c" / "runs" / "bare_zno_h2o_vib" / "OUTCAR",
+        },
+        "bare_zro2": {
+            "label": "Bare t-ZrO2(101)",
+            "host": f12 / "azure_canadacentral_8c" / "runs" / "bare_zro2_host_vib" / "OUTCAR",
+            "co2": f12 / "azure_eastus2_8c" / "runs" / "bare_zro2_co2_vib" / "OUTCAR",
+            "h2o": f12 / "azure_eastus2_8c" / "runs" / "bare_zro2_h2o_vib" / "OUTCAR",
+        },
+    }
+    out = {}
+    for key, vm in vmaps.items():
+        _, eh, _ = final_energy_e0_or_toten(REV / "results" / f"{key}_host" / "OUTCAR")
+        _, ec, _ = final_energy_e0_or_toten(REV / "results" / f"{key}_co2" / "OUTCAR")
+        _, ew, _ = final_energy_e0_or_toten(REV / "results" / f"{key}_h2o" / "OUTCAR")
+        vh = parse_vib_outcar(vm["host"])
+        vc = parse_vib_outcar(vm["co2"])
+        vw = parse_vib_outcar(vm["h2o"])
+        th_c = compute_dac_free_energy(ec, eh, e_gc, vc["real_cm1"], vh["real_cm1"], gc_th)
+        th_w = compute_dac_free_energy(ew, eh, e_gw, vw["real_cm1"], vh["real_cm1"], gw_th)
+        out[key] = {
+            "label": vm["label"],
+            "dE_CO2_kJ": round(th_c["dE_elec_kJ"], 2),
+            "dG_CO2_kJ": round(th_c["dG_ads_kJ"], 2),
+            "dE_H2O_kJ": round(th_w["dE_elec_kJ"], 2),
+            "dG_H2O_kJ": round(th_w["dG_ads_kJ"], 2),
+            "ddE_kJ": round(th_c["dE_elec_kJ"] - th_w["dE_elec_kJ"], 2),
+            "ddG_kJ": round(th_c["dG_ads_kJ"] - th_w["dG_ads_kJ"], 2),
+            "imag_counts": {"host": len(vh["imag_cm1"]), "co2": len(vc["imag_cm1"]), "h2o": len(vw["imag_cm1"])},
+            "is_dac_hit": bool((th_c["dG_ads_kJ"] < 0) and (th_c["dG_ads_kJ"] - th_w["dG_ads_kJ"] < 0)),
+        }
+    return out
+
+
+def compute_top5_contacts_and_tcross(rev_df: pd.DataFrame):
+    """Minimum CO2-modifier distances and exact 400 ppm dG(CO2)=0 crossover temperatures."""
+    _, e_gc, _ = final_energy_e0_or_toten(S4 / "Gas_CO2" / "OUTCAR")
+    gc_p = parse_poscar(S4 / "Gas_CO2" / "CONTCAR")
+    gc_f = parse_vib_outcar(S5_DECKS / "Gas_CO2_vib" / "OUTCAR")["real_cm1"]
+    out = {}
+    for rk in (29, 49, 23, 50, 12):
+        sid = rev_df.loc[rk, "System_ID"]
+        co2_pos = (CRIT / "r49_co2_escape_relax" / "CONTCAR") if rk == 49 else (S4 / f"Rank_{rk:02d}_{sid}" / "co2" / "CONTCAR")
+        atoms = read_atoms(str(co2_pos))
+        syms = np.array(atoms.get_chemical_symbols())
+        c_ads = int(np.where(syms == "C")[0][-1])
+        o_ads = [int(x) for x in np.where(syms == "O")[0][-2:]]
+        co2_idx = [c_ads] + o_ads
+        dmat = atoms.get_all_distances(mic=True)
+        mod_non_o = [i for i, s in enumerate(syms) if s in ("C", "N", "H") and i != c_ads]
+        mod_o = [i for i, s in enumerate(syms) if s == "O" and i not in o_ads and any(dmat[i, j] < 1.6 for j in mod_non_o)]
+        mod_idx = sorted(set(mod_non_o + mod_o))
+        pairs = sorted((float(dmat[i, j]), f"{syms[i]}{i+1}–{syms[j]}{j+1}") for i in co2_idx for j in mod_idx)
+
+        _, eh, _ = final_energy_e0_or_toten(S4 / f"Rank_{rk:02d}_{sid}" / "host" / "OUTCAR")
+        _, ec, _ = final_energy_e0_or_toten((CRIT / "r49_co2_escape_relax" / "OUTCAR") if rk == 49 else (S4 / f"Rank_{rk:02d}_{sid}" / "co2" / "OUTCAR"))
+        fh = parse_vib_outcar(S5_DECKS / f"Rank_{rk:02d}_{sid}" / "host_vib" / "OUTCAR")["real_cm1"]
+        fc = parse_vib_outcar((CRIT / "r49_co2_escape_vib" / "OUTCAR") if rk == 49 else (S5_DECKS / f"Rank_{rk:02d}_{sid}" / "co2_vib" / "OUTCAR"))["real_cm1"]
+        Ts = np.linspace(380, 540, 321)
+        dgs = [compute_dac_free_energy(ec, eh, e_gc, fc, fh, ideal_gas_thermo(gc_p, gc_f, "linear", 2, T=float(T), p_bar=0.0004), T=float(T))["dG_ads_kJ"] for T in Ts]
+        t_cross = float(Ts[int(np.argmin(np.abs(dgs)))])
+        out[f"R{rk}"] = {
+            "min_co2_mod_dist_A": round(pairs[0][0], 3),
+            "min_co2_mod_pair": pairs[0][1],
+            "top3_contacts": [{"pair": lbl, "dist_A": round(d, 3)} for d, lbl in pairs[:3]],
+            "T_cross_400ppm_K": round(t_cross, 1),
+        }
+    return out
 
 
 def compute_table3_and_nm_and_host_atoms(rev_df: pd.DataFrame):
@@ -573,12 +780,15 @@ def compute_table3_and_nm_and_host_atoms(rev_df: pd.DataFrame):
     return {"motifs": motifs, "carbamate_r07_effect": carb_note, "host_atom_audit": host_atom_audit, "nm_distances": nm_dists, "descriptor_spearman_n47": corr_out}
 
 
-def compute_rank_vs_k(rev_df: pd.DataFrame):
+def compute_rank_vs_k(rev_df: pd.DataFrame, r49_ddg_shift: float):
     hs = pd.read_csv(ANALYSIS / "hessian_subspace_by_candidate.csv")
     hits = rev_df[rev_df["meets_DAC_criteria"]].sort_values("ddG_DAC")
     non_cr_hits = [int(r) for r in hits.index if r not in (36, 46, 47, 48)]
     sub = hs[hs["Rank"].isin(non_cr_hits)].copy()
     piv_ddg = sub.pivot(index="Rank", columns="k_host", values="ddG").loc[non_cr_hits]
+    # Apply the escaped-R49 CO2 shift consistently across k = 1, 2, 3 so ordering matches Table 4
+    if 49 in piv_ddg.index:
+        piv_ddg.loc[49] = piv_ddg.loc[49] + r49_ddg_shift
     # Note R03 only has k_host=1,2 (2 shared host atoms); for k<=3 capped ranking, use k=3 if available else max available (k=2 for R03)
     k3_capped = piv_ddg[3].fillna(piv_ddg[2]) if 3 in piv_ddg.columns else piv_ddg[2]
     r_k1 = piv_ddg[1].rank(method="min", ascending=True).astype(int)
@@ -612,21 +822,40 @@ def main():
 
     hits_sorted = rev_df[rev_df["meets_DAC_criteria"]].sort_values("ddG_DAC")
     top5_ids = [f"R{int(r):02d}" for r in hits_sorted.index[:5]]
-    print("Revised DAC hits:", len(hits_sorted), "Top-5:", top5_ids)
+    print("DAC hits:", len(hits_sorted), "Top-5:", top5_ids)
     print("R49 escaped dG_CO2:", r49_r03["r49"]["dG_CO2_esc_kJ"], "ddG:", r49_r03["r49"]["ddG_esc_kJ"])
 
     cr2o3 = compute_cr2o3_afm_vs_fm()
     lob = extract_lobster_suite()
-    boot = compute_bootstrap_cis(baseline)
+    boot = compute_bootstrap_cis(rev_df, baseline)
+    bare_th = compute_bare_oxide_thermo()
+    top5_ct = compute_top5_contacts_and_tcross(rev_df)
     t3_nm_host = compute_table3_and_nm_and_host_atoms(rev_df)
-    k_ranks = compute_rank_vs_k(rev_df)
+    k_ranks = compute_rank_vs_k(rev_df, r49_r03["r49"]["ddG_shift_kJ"])
 
-    # Save revised 50 CSV alongside JSON
+    imag_accounting = {
+        "total_triplets": 50,
+        "clean_initial": 32,
+        "initial_with_imag": 18,
+        "dac_hits_initial_imag": 5,
+        "dac_hits_escaped_to_zero_imag": ["R23 (H2O: 278.48i -> 0 imag; ddG -49.48 -> -26.63 kJ/mol)", "R49 (CO2: 44.05i -> 0 imag; ddG -26.39 -> -29.58 kJ/mol)"],
+        "dac_hits_residual_or_baseline": [
+            "R03 (H2O: +0.15 A -> 0 imag at +61.12 kJ/mol higher secondary basin; lower baseline retained)",
+            "R14 (CO2: 39.52i, 30.10i -> 19.56i cm-1 <50 cm-1 floor; dE = -0.08 kJ/mol)",
+            "R13 (CO2: 59.99i -> 47.54i cm-1 <50 cm-1 floor; dE = +0.06 kJ/mol)",
+        ],
+        "non_hits_with_imag": 13,
+    }
+
+    # Save 50-case CSV alongside JSON
     rev_csv = ROOT / "revised_50_afm_and_escaped_r49.csv"
     rev_df.to_csv(rev_csv)
 
     payload = {
         "r49_escaped_and_r03_control": r49_r03,
+        "imaginary_mode_accounting": imag_accounting,
+        "bare_oxide_thermochemistry": bare_th,
+        "top5_contacts_and_tcross": top5_ct,
         "revised_dac_hits_count": int(len(hits_sorted)),
         "revised_top5_ids": top5_ids,
         "revised_dac_hits": [
