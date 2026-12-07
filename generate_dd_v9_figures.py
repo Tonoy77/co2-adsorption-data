@@ -60,10 +60,15 @@ W_CM = 17.0  # Fixed 17 cm canvas width
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans", "Arial"],
+    "font.sans-serif": ["Arial"],
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial",
+    "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold",
+    "mathtext.default": "regular",
     "font.size": 8.0,
     "axes.labelsize": 10.0,
-    "axes.labelweight": "bold",
+    "axes.labelweight": "normal",
     "xtick.labelsize": 8.0,
     "ytick.labelsize": 8.0,
     "legend.fontsize": 7.0,
@@ -138,7 +143,7 @@ def build_models_and_afm_dft(rev50, base50, preds3):
     models = {
         "Sel. cons.": np.column_stack([base50.dE_CO2_SuperCons4_kJ, base50.dE_H2O_SuperCons4_kJ, base50.ddE_Selectivity_SuperCons4_kJ]),
         "3-mod. mean": np.column_stack([preds3.consensus_CO2_kJ_mol, preds3.consensus_H2O_kJ_mol, preds3.consensus_selectivity_kJ_mol]),
-        "MACE r²SCAN": np.column_stack([base50.dE_CO2_MH1_r2scan_kJ, base50.dE_H2O_MH1_r2scan_kJ, base50.ddE_MH1_r2scan_kJ]),
+        "MACE r$^2$SCAN": np.column_stack([base50.dE_CO2_MH1_r2scan_kJ, base50.dE_H2O_MH1_r2scan_kJ, base50.ddE_MH1_r2scan_kJ]),
         "SevenNet": np.column_stack([base50.dE_CO2_7Net_i12_odac23_kJ, base50.dE_H2O_7Net_i12_odac23_kJ, base50.dE_CO2_7Net_i12_odac23_kJ - base50.dE_H2O_7Net_i12_odac23_kJ]),
         "Orb-v3": np.column_stack([base50.dE_CO2_Orb_v3_D3_kJ, base50.dE_H2O_Orb_v3_noD3_kJ, base50.dE_CO2_Orb_v3_D3_kJ - base50.dE_H2O_Orb_v3_noD3_kJ]),
         "UMA OMat24": np.column_stack([base50.dE_CO2_UMA_omat_kJ, base50.dE_H2O_UMA_omat_kJ, base50.ddE_UMA_omatD3_kJ]),
@@ -176,15 +181,15 @@ def make_scheme_1(metrics):
 
     boxes = [
         (1.0,  14.5, 14.8, 19.5, "#EFF6FF", "#1D4ED8", "1. Library",
-         "20 oxide slabs\n× 50 modifiers\n= 1,000 interfaces\nMACE r²SCAN\ninitial screen"),
+         "20 oxide slabs\n× 50 modifiers\n= 1,000 interfaces\nMACE r$^2$SCAN\ninitial screen"),
         (17.7, 14.5, 14.8, 19.5, "#F0FDF4", "#15803D", "2. uMLIP Screen",
-         "884 H₂O eval.\n409 4-MLIP scored\n253 ready\nStrict (47) →\nWidened (59)"),
+         "884 H$_2$O eval.\n409 4-MLIP scored\n253 ready\nStrict (47) →\nWidened (59)"),
         (34.4, 14.5, 14.8, 19.5, "#FFF7ED", "#C2410C", "3. DFT (n=50)",
          "Diversity cap\n(4 / 6 per family)\nPBE-D3(BJ)+U\n500 eV, 150 slab\n+ 2 gas triplets"),
         (51.1, 14.5, 14.8, 19.5, "#FAF5FF", "#7E22CE", "4. RRHO Vib.",
-         "Site-matched\nHessians (50)\n50 cm⁻¹ floor\nSaddle escapes:\nR23, R49 (0 imag)"),
+         "Site-matched\nHessians (50)\n50 cm$^{-1}$ floor\nSaddle escapes:\nR23, R49 (0 imag)"),
         (67.8, 14.5, 14.8, 19.5, "#FEF2F2", "#B91C1C", "5. Spin & COOP",
-         "AFM Cr₂O₃ (all 4)\nBare ZnO/ZrO₂ ΔG\nLOBSTER 6.0.0\nCO₂, H₂O & gas CO₂\n(spill ≤ 1.74%)"),
+         "AFM Cr$_2$O$_3$ (all 4)\nBare ZnO/ZrO$_2$ ΔG\nLOBSTER 6.0.0\nCO$_2$, H$_2$O & gas CO$_2$\n(spill ≤ 1.74%)"),
         (84.5, 14.5, 14.5, 19.5, "#ECFEFF", "#0E7490", "6. Shortlist",
          "16 DAC hits\n(298.15 K, 400 ppm,\n50% RH)\nTop-5 non-mag.:\nR29, R49, R23,\nR50, R12"),
     ]
@@ -202,7 +207,7 @@ def make_scheme_1(metrics):
     ax.add_patch(FancyBboxPatch((1.0, 1.5), 98.0, 9.8, boxstyle="round,pad=0.25,rounding_size=0.7",
                                 fc="#F8FAFC", ec="#94A3B8", lw=0.8, ls="--"))
     ax.text(50.0, 6.4,
-            "Scope: 50/59 eligible interfaces evaluated by DFT (ZrO₂ right-censored at 6/6 cap). uMLIP comparisons carry 10,000-resample\n"
+            "Scope: 50/59 eligible interfaces evaluated by DFT (ZrO$_2$ right-censored at 6/6 cap). uMLIP comparisons carry 10,000-resample\n"
             "paired bootstrap CIs on the uniform AFM DFT cohort (n = 50 / 48 clean). Single-site 400 ppm / 50% RH equilibrium ranking;\n"
             "Top-5 are 0-imaginary-mode non-magnetic minima (3 lower hits carry R03 baseline or sub-floor R13/R14 modes).",
             ha="center", va="center", fontsize=5.8, color="#334155", linespacing=1.34)
@@ -235,7 +240,7 @@ def _sankey_ribbon(ax, x0, y0_bot, y0_top, x1, y1_bot, y1_top, color, alpha=0.38
 
 def make_fig_1(m1000, m409, rev50):
     fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
-    gs = fig.add_gridspec(4, 1, height_ratios=[1.05, 1.38, 0.98, 0.70], hspace=0.44)
+    gs = fig.add_gridspec(4, 1, height_ratios=[1.05, 1.38, 0.98, 0.72], hspace=0.56)
 
     # (a) 4-stage Alluvial / Sankey library coverage & uniform-AFM DFT outcomes (1,000 interfaces)
     ax = fig.add_subplot(gs[0, 0])
@@ -247,14 +252,14 @@ def make_fig_1(m1000, m409, rev50):
     df_s = m1000.copy()
     def ox_grp(s):
         if any(s.startswith(p) for p in ("ZnO", "ZrO2", "Cr2O3")):
-            return "ZnO/ZrO₂/Cr₂O₃"
+            return "ZnO/ZrO$_2$/Cr$_2$O$_3$"
         if s.startswith("CeO2"):
-            return "CeO₂"
+            return "CeO$_2$"
         if s.startswith("TiO2"):
-            return "TiO₂"
+            return "TiO$_2$"
         if any(s.startswith(p) for p in ("MgO", "Al2O3")):
-            return "MgO/Al₂O₃"
-        return "SiO₂/SnO₂/Fe/Ni"
+            return "MgO/Al$_2$O$_3$"
+        return "SiO$_2$/SnO$_2$/Fe/Ni"
 
     def ch_grp(r):
         if r == "Class4_Terrace_Carbonate":
@@ -275,8 +280,8 @@ def make_fig_1(m1000, m409, rev50):
 
     stages = [
         ("c1", 0.23, "1. Oxide\nfamily",
-         [("ZnO/ZrO₂/Cr₂O₃", "#1E824C"), ("CeO₂", "#D9820B"), ("TiO₂", "#2E86C1"),
-          ("MgO/Al₂O₃", "#4B5D6B"), ("SiO₂/SnO₂/Fe/Ni", "#7D3C98")], 0.042),
+         [("ZnO/ZrO$_2$/Cr$_2$O$_3$", "#1E824C"), ("CeO$_2$", "#D9820B"), ("TiO$_2$", "#2E86C1"),
+          ("MgO/Al$_2$O$_3$", "#4B5D6B"), ("SiO$_2$/SnO$_2$/Fe/Ni", "#7D3C98")], 0.042),
         ("c2", 0.45, "2. MLIP\nchannel",
          [("Terrace carb.", "#1B9E77"), ("Carbamate", "#2471A3"),
           ("Other", "#D95F02"), ("Physisorbed", "#94A3B8")], 0.048),
@@ -349,7 +354,12 @@ def make_fig_1(m1000, m409, rev50):
                 bbox=dict(fc="#FFFFFF", ec="none", alpha=0.86, pad=1.0), zorder=6)
     for name, _ in stages[3][3]:
         x, yb, yt, _, cnt = node_boxes[(3, name)]
-        ax.text(x + bar_w / 2 + 0.012, 0.5 * (yb + yt), f"{name} ({cnt})", ha="left", va="center",
+        yc = 0.5 * (yb + yt)
+        if name == "DAC Hits":
+            yc += 0.048
+        elif name == "Other DFT":
+            yc -= 0.035
+        ax.text(x + bar_w / 2 + 0.012, yc, f"{name} ({cnt})", ha="left", va="center",
                 fontsize=7.8, fontweight="bold" if name == "DAC Hits" else "normal",
                 color="#14532D" if name == "DAC Hits" else INK)
 
@@ -390,7 +400,7 @@ def make_fig_1(m1000, m409, rev50):
                    [mat.index.get_loc(k) for k in sub_f.Slab_ID],
                    s=18 if mk == "o" else 42, marker=mk, fc=fc, ec="#111827", lw=0.7, label=lbl, zorder=5)
     cb = fig.colorbar(im, ax=ax, pad=0.015, extend="both")
-    cb.set_label("ΔΔE(mod) − ΔΔE(F01) (kJ mol⁻¹)", fontsize=9.5, fontweight="bold")
+    cb.set_label("ΔΔE(mod) − ΔΔE(F01) (kJ mol$^{-1}$)", fontsize=9.5, fontweight="normal")
     cb.ax.tick_params(labelsize=8.0)
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
@@ -414,19 +424,32 @@ def make_fig_1(m1000, m409, rev50):
     ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=1.0, zorder=2)
     ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.1, zorder=2)
     ax.set(xlim=(-160, 85), ylim=(-110, 128),
-           xlabel="Consensus CO₂ ΔE (kJ mol⁻¹)", ylabel="Cons. ΔΔE (kJ mol⁻¹)")
+           xlabel="Consensus CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="Cons. ΔΔE (kJ mol$^{-1}$)")
     style_ax(ax)
     ax.legend(loc="upper right", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    # (d) Full-width initial MACE CO2 distribution
-    ax = fig.add_subplot(gs[3, 0])
-    panel_tag(ax, "d", dx=0.0, dy=1.06)
-    bins = np.arange(-290, 101, 20)
-    ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins, weights=np.ones(len(m1000)) * 100 / len(m1000),
+    # (d) & (e) Side-by-side initial MACE CO2 and H2O binding distributions
+    gs_r3 = gs[3, 0].subgridspec(1, 2, wspace=0.34)
+    ax = fig.add_subplot(gs_r3[0, 0])
+    panel_tag(ax, "d", dx=-0.18, dy=1.05)
+    bins_c = np.arange(-290, 101, 20)
+    ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(m1000)) * 100 / len(m1000),
             histtype="stepfilled", alpha=0.35, color=PURPLE, label="All (1,000)")
-    ax.hist(rev50.dE_CO2_MH1_r2scan_kJ, bins=bins, weights=np.ones(len(rev50)) * 100 / len(rev50),
+    ax.hist(rev50.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(rev50)) * 100 / len(rev50),
             histtype="step", lw=1.6, color=BLUE, label="DFT (50)")
-    ax.set(xlabel="MACE CO₂ ΔE (kJ mol⁻¹)", ylabel="Share (%)")
+    ax.set(xlabel="MACE CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
+    style_ax(ax, "y")
+    ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
+
+    ax = fig.add_subplot(gs_r3[0, 1])
+    panel_tag(ax, "e", dx=-0.18, dy=1.05)
+    h2o_all = m1000.dE_H2O_MH1_r2scan_kJ.dropna()
+    bins_w = np.arange(-240, 61, 15)
+    ax.hist(h2o_all, bins=bins_w, weights=np.ones(len(h2o_all)) * 100 / len(h2o_all),
+            histtype="stepfilled", alpha=0.35, color=TEAL, label=f"Eval. ({len(h2o_all)})")
+    ax.hist(rev50.dE_H2O_MH1_r2scan_kJ, bins=bins_w, weights=np.ones(len(rev50)) * 100 / len(rev50),
+            histtype="step", lw=1.6, color=ORANGE, label="DFT (50)")
+    ax.set(xlabel="MACE H$_2$O ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
     style_ax(ax, "y")
     ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
 
@@ -457,7 +480,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
         x, y = dft_dde[rk - 1], est[rk - 1]
         ax.scatter(x, y, s=34, marker="D", c=RED, ec="white", lw=0.45, zorder=4)
         ax.annotate(f"R{rk:02d}", (x, y), xytext=off, textcoords="offset points", fontsize=8.0, fontweight="bold")
-    ax.set(xlim=(-95, 170), ylim=(-95, 170), xlabel="DFT ΔΔE (kJ mol⁻¹)", ylabel="ML ΔΔE (kJ mol⁻¹)")
+    ax.set(xlim=(-95, 170), ylim=(-95, 170), xlabel="DFT ΔΔE (kJ mol$^{-1}$)", ylabel="ML ΔΔE (kJ mol$^{-1}$)")
     style_ax(ax)
 
     # (b) Separated MaxAE by target
@@ -465,11 +488,11 @@ def make_fig_2(metrics, rev50, base50, preds3):
     panel_tag(ax, "b", dx=0.0, dy=1.04)
     xx = np.arange(len(keys))
     w = 0.25
-    for j, (tname, c) in enumerate(zip(["CO₂", "H₂O", "ΔΔE"], [BLUE, TEAL, RED])):
+    for j, (tname, c) in enumerate(zip(["CO$_2$", "H$_2$O", "ΔΔE"], [BLUE, TEAL, RED])):
         maxes = [np.abs(models[k][:, j] - dft[:, j]).max() for k in keys]
         ax.bar(xx + (j - 1) * w, maxes, w, color=c, label=tname, alpha=0.9)
     ax.set_xticks(xx, mnames, fontsize=7.5, rotation=20, ha="right")
-    ax.set(ylabel="MaxAE (kJ mol⁻¹)", ylim=(0, 200))
+    ax.set(ylabel="MaxAE (kJ mol$^{-1}$)", ylim=(0, 200))
     ax.legend(loc="upper left", ncol=3, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
@@ -488,7 +511,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
     ax.annotate("R20 (−127)", (dft_co2[19], res_co2[19]), xytext=(-52, 6), textcoords="offset points", fontsize=8.0, fontweight="bold", color=RED)
     ax.scatter(dft_co2[46], res_co2[46], s=34, marker="D", c=ORANGE, ec="white", zorder=4)
     ax.annotate("R47 (+26)", (dft_co2[46], res_co2[46]), xytext=(6, 6), textcoords="offset points", fontsize=8.0, fontweight="bold", color=ORANGE)
-    ax.set(xlim=(-155, 55), ylim=(-145, 65), xlabel="DFT CO₂ ΔE (kJ mol⁻¹)", ylabel="ML − DFT (kJ mol⁻¹)")
+    ax.set(xlim=(-155, 55), ylim=(-145, 65), xlabel="DFT CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="ML − DFT (kJ mol$^{-1}$)")
     ax.legend(loc="lower left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
@@ -501,15 +524,15 @@ def make_fig_2(metrics, rev50, base50, preds3):
         jmaes = [np.mean(np.abs(models[k][sidx] - dft[sidx])) for k in keys]
         ax.bar(xx + (s_i - 1) * 0.25, jmaes, 0.24, color=c, label=slbl)
     ax.set_xticks(xx, mnames, fontsize=7.5, rotation=20, ha="right")
-    ax.set(ylabel="Joint MAE (kJ mol⁻¹)", ylim=(0, 26.5))
+    ax.set(ylabel="Joint MAE (kJ mol$^{-1}$)", ylim=(0, 26.5))
     ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
     # (e) FULL-WIDTH ENLARGED metallic 3D ball-and-stick failure structures (R07 & R20)
     gs_e = gs[2, :].subgridspec(1, 4, wspace=0.04)
     e_specs = [
-        (7, "h2o", "MLIP", "R07 H₂O (ML)"),
-        (7, "h2o", "DFT", "R07 H₂O (DFT)"),
+        (7, "h2o", "MLIP", "R07 H$_2$O (ML)"),
+        (7, "h2o", "DFT", "R07 H$_2$O (DFT)"),
         (20, "host", "MLIP", "R20 Host (ML)"),
         (20, "host", "DFT", "R20 Host (DFT)"),
     ]
@@ -569,7 +592,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
             ax.vlines(i_ox, max(0.0, lo), hi, colors=RED, lw=1.1, zorder=4)
     lbls_ox = [f"{ox}\n(n={int((df_ox.Oxide==ox).sum())})" for ox in order_ox]
     ax.set_xticks(xx_ox, lbls_ox, fontsize=7.5)
-    ax.set(ylim=(-3, 138), ylabel="CO₂ |Error| (kJ mol⁻¹)")
+    ax.set(ylim=(-3, 138), ylabel="CO$_2$ |Error| (kJ mol$^{-1}$)")
     ax.annotate("R20 (127)", (order_ox.index("CeO2"), 126.9), xytext=(8, -6), textcoords="offset points",
                 fontsize=7.8, fontweight="bold", color=RED)
     handles = [
@@ -602,7 +625,7 @@ def make_fig_3(metrics, rev50, base50, preds3):
     rng = np.random.default_rng(123)
     xx = np.arange(len(keys))
     w = 0.25
-    for j, (tname, c) in enumerate(zip(["CO₂", "H₂O", "ΔΔE"], [BLUE, TEAL, ORANGE])):
+    for j, (tname, c) in enumerate(zip(["CO$_2$", "H$_2$O", "ΔΔE"], [BLUE, TEAL, ORANGE])):
         means, lo_e, hi_e = [], [], []
         for k in keys:
             ae = np.abs(models[k][:, j] - dft[:, j])
@@ -613,7 +636,7 @@ def make_fig_3(metrics, rev50, base50, preds3):
         ax.bar(xx + (j - 1) * w, means, w, yerr=[lo_e, hi_e], capsize=2, color=c, alpha=0.88,
                error_kw={"lw": 0.75}, label=tname)
     ax.set_xticks(xx, mnames, fontsize=7.5, rotation=20, ha="right")
-    ax.set(ylim=(0, 31), ylabel="MAE (kJ mol⁻¹)")
+    ax.set(ylim=(0, 31), ylabel="MAE (kJ mol$^{-1}$)")
     ax.legend(loc="upper left", ncol=3, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
@@ -621,14 +644,14 @@ def make_fig_3(metrics, rev50, base50, preds3):
     ax = fig.add_subplot(gs[0, 1])
     panel_tag(ax, "b", dx=-0.22, dy=1.05)
     pos = dft_dde < 0
-    for k, c, ls in [("Sel. cons.", BLUE, "-"), ("3-mod. mean", TEAL, "--"), ("MACE r²SCAN", PURPLE, "-."),
+    for k, c, ls in [("Sel. cons.", BLUE, "-"), ("3-mod. mean", TEAL, "--"), ("MACE r$^2$SCAN", PURPLE, "-."),
                      ("SevenNet", ORANGE, ":"), ("Orb-v3", "#0EA5E9", "-"), ("UMA OMat24", RED, "-")]:
         ord_i = np.argsort(models[k][:, 2])
         tp = np.cumsum(pos[ord_i])
         rec = tp / pos.sum()
         prec = tp / np.arange(1, 51)
         ap = float(np.sum(prec * pos[ord_i]) / pos.sum())
-        short = k.replace(" mean", "").replace(" OMat24", "").replace(" r²SCAN", "")
+        short = k.replace(" mean", "").replace(" OMat24", "").replace(" r$^2$SCAN", "")
         ax.step(rec, prec, where="post", lw=1.35, c=c, ls=ls, label=f"{short} ({ap:.3f})")
     ax.axhline(pos.mean(), c=GRAY, ls=":", lw=0.8)
     ax.set(xlim=(0, 1.02), ylim=(0.45, 1.04), xlabel="Recall", ylabel="Precision")
@@ -640,8 +663,8 @@ def make_fig_3(metrics, rev50, base50, preds3):
     panel_tag(ax, "c", dx=-0.26, dy=1.05)
     pd_ci = boot["paired_diff_selection_minus_3model"]
     items = [
-        ("ΔMAE CO₂", pd_ci["dMAE_CO2"]),
-        ("ΔMAE H₂O", pd_ci["dMAE_H2O"]),
+        ("ΔMAE CO$_2$", pd_ci["dMAE_CO2"]),
+        ("ΔMAE H$_2$O", pd_ci["dMAE_H2O"]),
         ("ΔMAE ΔΔE", pd_ci["dMAE_ddE"]),
         ("ΔJoint MAE", pd_ci["dMAE_joint"]),
         ("100×ΔAP", {"mean_diff": pd_ci["dAP"]["mean_diff"] * 100, "ci95": [x * 100 for x in pd_ci["dAP"]["ci95"]]}),
@@ -668,7 +691,7 @@ def make_fig_3(metrics, rev50, base50, preds3):
         ax.scatter(sig[rk - 1], abs_err[rk - 1], s=36, marker="D", c=RED, ec="white", zorder=4)
         ax.annotate(f"R{rk:02d}", (sig[rk - 1], abs_err[rk - 1]), xytext=off, textcoords="offset points",
                     fontsize=8.0, fontweight="bold", color=RED)
-    ax.set(xlabel="Spread σ (kJ mol⁻¹)", ylabel="|ΔΔE error| (kJ mol⁻¹)", ylim=(-5, 175))
+    ax.set(xlabel="Spread σ (kJ mol$^{-1}$)", ylabel="|ΔΔE error| (kJ mol$^{-1}$)", ylim=(-5, 175))
     style_ax(ax)
 
     fig.savefig(OUT / "Fig_3_benchmark_ranking.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
@@ -696,7 +719,7 @@ def make_fig_4(metrics, rev50):
     ax.scatter(rev50.loc[top5, "dG_CO2"], rev50.loc[top5, "dG_H2O"], s=58, marker="*", c="#FACC15", ec=INK, lw=0.6, label="Top-5", zorder=4)
     ax.annotate("R07 (+154)", (rev50.loc[7, "dG_CO2"], rev50.loc[7, "dG_H2O"]), xytext=(-44, 6),
                 textcoords="offset points", fontsize=7.5, fontweight="bold", color=RED)
-    ax.set(xlim=(-72, 120), ylim=(-95, 38), xlabel="CO₂ ΔG (kJ mol⁻¹)", ylabel="H₂O ΔG (kJ mol⁻¹)")
+    ax.set(xlim=(-72, 120), ylim=(-95, 38), xlabel="CO$_2$ ΔG (kJ mol$^{-1}$)", ylabel="H$_2$O ΔG (kJ mol$^{-1}$)")
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
@@ -710,10 +733,10 @@ def make_fig_4(metrics, rev50):
     ax.axvline(0, c=INK, lw=0.8)
     ax.set_yticks(ys, [f"R{r:02d}{'*' if r in (36,46,47,48) else ''}" for r in hs.index], fontsize=7.2)
     ax.invert_yaxis()
-    ax.set(xlim=(-38, 1.5), xlabel="ΔΔG (kJ mol⁻¹)")
+    ax.set(xlim=(-38, 1.5), xlabel="ΔΔG (kJ mol$^{-1}$)")
     ax.legend(handles=[
         Line2D([0], [0], color=BLUE, lw=4.5, label="Top-5"),
-        Line2D([0], [0], color=RED, lw=4.5, label="Cr₂O₃ AFM*"),
+        Line2D([0], [0], color=RED, lw=4.5, label="Cr$_2$O$_3$ AFM*"),
         Line2D([0], [0], color=TEAL, lw=4.5, label="Other hits"),
     ], loc="lower left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "x")
@@ -734,7 +757,7 @@ def make_fig_4(metrics, rev50):
     ax.axhline(0, c=GRAY, ls="--", lw=0.8)
     ax.annotate("R07 (+154)", (2.0, 154), xytext=(-46, -12), textcoords="offset points", fontsize=7.5, fontweight="bold", color=RED)
     ax.set_xticks(range(4), short_m, fontsize=7.5)
-    ax.set(ylim=(-42, 168), ylabel="ΔΔG (kJ mol⁻¹)")
+    ax.set(ylim=(-42, 168), ylabel="ΔΔG (kJ mol$^{-1}$)")
     style_ax(ax, "y")
 
     # (d) Modifier classes: individual points + median line ONLY when n>=3 (mark n=1 explicitly)
@@ -756,7 +779,7 @@ def make_fig_4(metrics, rev50):
     lbls_c = [f"{c} ({int((ctrl.mc==c).sum())})" for c in order_c]
     ax.set_yticks(range(len(order_c)), lbls_c, fontsize=7.0)
     ax.invert_yaxis()
-    ax.set(xlim=(-40, 82), xlabel="ΔΔG (kJ mol⁻¹)")
+    ax.set(xlim=(-40, 82), xlabel="ΔΔG (kJ mol$^{-1}$)")
     ax.legend(handles=[Line2D([0], [0], color=INK, lw=1.8, label="Median (n≥3)")],
               loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "x")
@@ -769,14 +792,14 @@ def make_fig_4(metrics, rev50):
     co2_v = [r29.dE_CO2_Stage4_kJ, r29.dZPE_CO2, r29.dH_corr_CO2 - r29.dZPE_CO2, r29.dG_corr_CO2 - r29.dH_corr_CO2, r29.dG_CO2]
     h2o_v = [r29.dE_H2O_Stage4_kJ, r29.dZPE_H2O, r29.dH_corr_H2O - r29.dZPE_H2O, r29.dG_corr_H2O - r29.dH_corr_H2O, r29.dG_H2O]
     x_w = np.arange(len(terms))
-    ax.bar(x_w - 0.18, co2_v, 0.34, color=BLUE, label="R29 CO₂")
-    ax.bar(x_w + 0.18, h2o_v, 0.34, color=TEAL, label="R29 H₂O")
+    ax.bar(x_w - 0.18, co2_v, 0.34, color=BLUE, label="R29 CO$_2$")
+    ax.bar(x_w + 0.18, h2o_v, 0.34, color=TEAL, label="R29 H$_2$O")
     for xi, (vc, vw) in enumerate(zip(co2_v, h2o_v)):
         ax.text(xi - 0.18, vc + (4 if vc >= 0 else -11), f"{vc:+.1f}", ha="center", fontsize=7.2, fontweight="bold", color=BLUE)
         ax.text(xi + 0.18, vw + (4 if vw >= 0 else -11), f"{vw:+.1f}", ha="center", fontsize=7.2, fontweight="bold", color=TEAL)
     ax.axhline(0, c=INK, lw=0.8)
     ax.set_xticks(x_w, terms, fontsize=8.0)
-    ax.set(ylim=(-138, 86), ylabel="Energy (kJ mol⁻¹)")
+    ax.set(ylim=(-138, 86), ylabel="Energy (kJ mol$^{-1}$)")
     ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
@@ -793,10 +816,10 @@ def make_fig_5(metrics, rev50):
 
     top5 = [
         (29, "R29  ZnO / DBN",        [0.92, 0.39, 0.0],  [-0.14, 0.33, 0.93]),
-        (49, "R49  ZrO₂ / MEA",       [0.82, 0.57, 0.0],  [-0.18, 0.26, 0.95]),
+        (49, "R49  ZrO$_2$ / MEA",       [0.82, 0.57, 0.0],  [-0.18, 0.26, 0.95]),
         (23, "R23  ZnO / Piperazine", [0.45, 0.89, 0.0],  [-0.31, 0.16, 0.94]),
-        (50, "R50  ZrO₂ / DETA",      [0.72, 0.69, 0.0],  [-0.22, 0.23, 0.95]),
-        (12, "R12  ZrO₂ / EDA",       [0.55, 0.84, 0.0],  [-0.28, 0.18, 0.94]),
+        (50, "R50  ZrO$_2$ / DETA",      [0.72, 0.69, 0.0],  [-0.22, 0.23, 0.95]),
+        (12, "R12  ZrO$_2$ / EDA",       [0.55, 0.84, 0.0],  [-0.28, 0.18, 0.94]),
     ]
     ct = metrics["top5_contacts_and_tcross"]
 
@@ -840,7 +863,7 @@ def make_fig_5(metrics, rev50):
                 fontsize=8.0, fontweight="bold", color=INK,
                 bbox=dict(fc="#FFFFFF", ec="#CBD5E1", lw=0.6, pad=1.6, alpha=0.92), zorder=1100)
         dist_val = ct[f"R{rk}"]["min_co2_mod_dist_A"]
-        ax.text(0.5, 0.02, f"CO₂···mod: {dist_val:.2f} Å", transform=ax.transAxes, ha="center", va="bottom",
+        ax.text(0.5, 0.02, f"CO$_2$···mod: {dist_val:.2f} Å", transform=ax.transAxes, ha="center", va="bottom",
                 fontsize=7.5, fontweight="bold", color="#92400E" if dist_val < 3.0 else "#334155",
                 bbox=dict(fc="#FFFBEB" if dist_val < 3.0 else "#F8FAFC", ec="#CBD5E1", lw=0.5, pad=1.3, alpha=0.92), zorder=1100)
 
@@ -850,8 +873,8 @@ def make_fig_5(metrics, rev50):
     ax_k.add_patch(FancyBboxPatch((0.5, 0.5), 9.0, 9.0, boxstyle="round,pad=0.2,rounding_size=0.5",
                                   fc="#F8FAFC", ec="#CBD5E1", lw=0.8))
     ax_k.text(5.0, 8.9, "Atomic Key", ha="center", va="top", fontsize=9.0, fontweight="bold", color=INK)
-    elem_list = [("Zn", "Zn (slab)"), ("Zr", "Zr (slab)"), ("O", "O (slab / CO₂)"),
-                 ("C", "C (CO₂ / mod.)"), ("N", "N (amine)"), ("H", "H (modifier)")]
+    elem_list = [("Zn", "Zn (slab)"), ("Zr", "Zr (slab)"), ("O", "O (slab / CO$_2$)"),
+                 ("C", "C (CO$_2$ / mod.)"), ("N", "N (amine)"), ("H", "H (modifier)")]
     for idx_e, (el, desc) in enumerate(elem_list):
         col, rad = ELEMENTS[el]
         yy = 7.7 - idx_e * 1.05
@@ -859,7 +882,7 @@ def make_fig_5(metrics, rev50):
         ax_k.imshow(sphere(col), extent=(1.7 - r_d, 1.7 + r_d, yy - r_d, yy + r_d), interpolation="bilinear", zorder=5)
         ax_k.text(2.55, yy, desc, va="center", ha="left", fontsize=7.8, color=INK)
     ax_k.plot([1.2, 2.2], [1.25, 1.25], ls="--", color="#B45309", lw=1.2)
-    ax_k.text(2.55, 1.25, "Min CO₂···mod", va="center", ha="left", fontsize=7.5, color="#92400E", fontweight="bold")
+    ax_k.text(2.55, 1.25, "Min CO$_2$···mod", va="center", ha="left", fontsize=7.5, color="#92400E", fontweight="bold")
 
     # Bottom row with generous wspace so 12 pt y-labels never collide
     gs_bot = gs[2, :].subgridspec(1, 3, wspace=0.52)
@@ -869,11 +892,11 @@ def make_fig_5(metrics, rev50):
     panel_tag(ax, "b", dx=-0.28, dy=1.06)
     t5_ids = [29, 49, 23, 50, 12]
     xx = np.arange(5)
-    ax.bar(xx - 0.19, rev50.loc[t5_ids, "dG_CO2"], 0.36, color=BLUE, label="CO₂ ΔG")
-    ax.bar(xx + 0.19, rev50.loc[t5_ids, "dG_H2O"], 0.36, color=TEAL, label="H₂O ΔG")
+    ax.bar(xx - 0.19, rev50.loc[t5_ids, "dG_CO2"], 0.36, color=BLUE, label="CO$_2$ ΔG")
+    ax.bar(xx + 0.19, rev50.loc[t5_ids, "dG_H2O"], 0.36, color=TEAL, label="H$_2$O ΔG")
     ax.axhline(0, c=INK, lw=0.75)
     ax.set_xticks(xx, [f"R{r}" for r in t5_ids], fontsize=7.8)
-    ax.set(ylim=(-52, 4), ylabel="ΔG (kJ mol⁻¹)")
+    ax.set(ylim=(-52, 4), ylabel="ΔG (kJ mol$^{-1}$)")
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
@@ -895,7 +918,7 @@ def make_fig_5(metrics, rev50):
         ax.plot(Ts, dgs, lw=1.4, c=col, label=f"R{rk} ({ct[f'R{rk}']['T_cross_400ppm_K']:.0f}K)")
     ax.axhline(0, c=INK, ls="--", lw=0.85)
     ax.axvline(298.15, c=GRAY, ls=":", lw=0.8)
-    ax.set(xlim=(275, 515), ylim=(-50, 22), xlabel="T (K)", ylabel="CO₂ ΔG (kJ mol⁻¹)")
+    ax.set(xlim=(275, 515), ylim=(-50, 22), xlabel="T (K)", ylabel="CO$_2$ ΔG (kJ mol$^{-1}$)")
     ax.legend(loc="lower right", ncol=1, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
@@ -903,14 +926,14 @@ def make_fig_5(metrics, rev50):
     ax = fig.add_subplot(gs_bot[0, 2])
     panel_tag(ax, "d", dx=-0.28, dy=1.06)
     bare = metrics["bare_oxide_thermochemistry"]
-    lbls_d = ["Bare ZnO", "R29", "R23", "Bare ZrO₂", "R49", "R50", "R12"]
+    lbls_d = ["Bare ZnO", "R29", "R23", "Bare ZrO$_2$", "R49", "R50", "R12"]
     vals_d = [bare["bare_zno"]["ddG_kJ"], rev50.loc[29, "ddG_DAC"], rev50.loc[23, "ddG_DAC"],
               bare["bare_zro2"]["ddG_kJ"], rev50.loc[49, "ddG_DAC"], rev50.loc[50, "ddG_DAC"], rev50.loc[12, "ddG_DAC"]]
     cols_d = ["#94A3B8", BLUE, BLUE, "#94A3B8", TEAL, TEAL, TEAL]
     ax.bar(range(len(vals_d)), vals_d, color=cols_d, width=0.62)
     ax.axhline(0, c=INK, lw=0.8)
     ax.set_xticks(range(len(vals_d)), lbls_d, fontsize=7.0, rotation=32, ha="right")
-    ax.set(ylim=(-38, 6), ylabel="ΔΔG (kJ mol⁻¹)")
+    ax.set(ylim=(-38, 6), ylabel="ΔΔG (kJ mol$^{-1}$)")
     style_ax(ax, "y")
 
     fig.savefig(OUT / "Fig_5_top5_structures_thermo.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
@@ -981,7 +1004,7 @@ def make_fig_6(metrics):
 
         ax.plot(y_cs, e, c=BLUE, lw=1.2, label="C–O_s")
         ax.plot(y_m, e, c=TEAL, lw=1.0, label="M–O")
-        ax.plot(y_w, ew, c=ORANGE, lw=0.95, ls="-.", label="H₂O")
+        ax.plot(y_w, ew, c=ORANGE, lw=0.95, ls="-.", label="H$_2$O")
         ax.plot(c_gas * 0.2, e_gas, c=GRAY, lw=0.85, ls="--", label="Gas×0.2")
         ax.axhline(0, c=INK, ls=":", lw=0.7)
         ax.axvline(0, c=GRAY, lw=0.6)
@@ -1005,7 +1028,7 @@ def make_fig_6(metrics):
     co1 = [abs(lob["co2_bound"][rk]["C_Oads_1"]["ICOHP"]) for rk in top5]
     co2 = [abs(lob["co2_bound"][rk]["C_Oads_2"]["ICOHP"]) for rk in top5]
     csurf = [abs(lob["co2_bound"][rk]["C_Osurf"]["ICOHP"]) for rk in top5]
-    ax.axhline(gas_co, c=RED, ls="--", lw=1.1, label=f"Gas CO₂ ({gas_co:.2f})")
+    ax.axhline(gas_co, c=RED, ls="--", lw=1.1, label=f"Gas CO$_2$ ({gas_co:.2f})")
     ax.bar(xx - 0.24, co1, 0.22, color=ORANGE, label="C–O_ads1")
     ax.bar(xx, co2, 0.22, color="#F59E0B", label="C–O_ads2")
     ax.bar(xx + 0.24, csurf, 0.22, color=BLUE, label="C–O_surf")
@@ -1022,9 +1045,9 @@ def make_fig_6(metrics):
     weak = [nb[rk]["co2_internal_weakened_eV"] for rk in top5]
     net_v = [nb[rk]["co2_net_balance_eV"] for rk in top5]
     h2o_v = [nb[rk]["h2o_surface_eV"] for rk in top5]
-    ax.bar(xx - 0.24, formed, 0.22, color="#93C5FD", ec=BLUE, lw=0.6, label="CO₂ formed")
-    ax.bar(xx, net_v, 0.22, color=BLUE, label="CO₂ net (Δ)")
-    ax.bar(xx + 0.24, h2o_v, 0.22, color="#94A3B8", label="H₂O surf.")
+    ax.bar(xx - 0.24, formed, 0.22, color="#93C5FD", ec=BLUE, lw=0.6, label="CO$_2$ formed")
+    ax.bar(xx, net_v, 0.22, color=BLUE, label="CO$_2$ net (Δ)")
+    ax.bar(xx + 0.24, h2o_v, 0.22, color="#94A3B8", label="H$_2$O surf.")
     for xi, (nv, hv) in enumerate(zip(net_v, h2o_v)):
         ax.text(xi, nv + 0.35, f"+{nv:.1f}", ha="center", fontsize=6.8, fontweight="bold", color=BLUE)
         ax.text(xi + 0.24, hv + 0.35, f"{hv:.1f}", ha="center", fontsize=6.8, color="#475569")
@@ -1065,7 +1088,7 @@ def make_fig_7(metrics, rev50):
         ax.text(c, r, str(val), ha="center", va="center", fontsize=7.0, fontweight="bold", color="white" if val <= 5 else INK)
     ax.set_xticks(range(4), ["25", "50", "75", "100"], fontsize=8.0)
     ax.set_yticks(range(len(hits)), [f"R{r:02d}{'*' if r in (36,46,47,48) else ''}" for r in hits.index], fontsize=7.0)
-    ax.set(xlabel="Floor ν_min (cm⁻¹)", ylabel="DAC hit (*AFM)")
+    ax.set(xlabel="Floor ν_min (cm$^{-1}$)", ylabel="DAC hit (*AFM)")
 
     # (b) Rank-vs-k (post-escape R49 consistent with Table 4!)
     ax = fig.add_subplot(gs[0, 1])
@@ -1108,15 +1131,15 @@ def make_fig_7(metrics, rev50):
     e_fm, y_fm = vasp_dos_cr(fm_dir)
     e_ah, y_ah = vasp_dos_cr(REV / "results" / "r47_afm_pdos_host")
     e_ac, y_ac = vasp_dos_cr(REV / "results" / "r47_afm_pdos_co2")
-    ax.plot(e_fm, y_fm[:, 0], c=RED, lw=1.0, alpha=0.85, label="FM CO₂")
+    ax.plot(e_fm, y_fm[:, 0], c=RED, lw=1.0, alpha=0.85, label="FM CO$_2$")
     ax.plot(e_fm, -y_fm[:, 1], c=RED, lw=0.85, ls="--", alpha=0.85)
     ax.plot(e_ah, y_ah[:, 0], c=ORANGE, lw=1.1, label="AFM host")
     ax.plot(e_ah, -y_ah[:, 1], c=ORANGE, lw=0.9, ls="--")
-    ax.plot(e_ac, y_ac[:, 0], c=BLUE, lw=1.2, label="AFM CO₂")
+    ax.plot(e_ac, y_ac[:, 0], c=BLUE, lw=1.2, label="AFM CO$_2$")
     ax.plot(e_ac, -y_ac[:, 1], c=BLUE, lw=0.95, ls="--")
     ax.axvline(0, c=INK, ls=":", lw=0.85)
     ax.axhline(0, c=GRAY, lw=0.6)
-    ax.set(xlim=(-7, 3), xlabel="E − E_F (eV)", ylabel="Cr 3d PDOS (eV⁻¹)")
+    ax.set(xlim=(-7, 3), xlabel="E − E_F (eV)", ylabel="Cr 3d PDOS (eV$^{-1}$)")
     ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "x")
 
@@ -1159,7 +1182,7 @@ def make_fig_s1(rev50, base50):
     panel_tag(ax, "a", dx=-0.24, dy=1.05)
     ax.scatter(base50.dG_CO2 - base50.dG_H2O, rev50.ddG_DAC, s=18, c=BLUE, ec="white", lw=0.3)
     ax.plot([-55, 165], [-55, 165], "--", c=GRAY, lw=0.8)
-    ax.set(xlabel="Baseline ΔΔG (kJ mol⁻¹)", ylabel="Final ΔΔG (kJ mol⁻¹)")
+    ax.set(xlabel="Baseline ΔΔG (kJ mol$^{-1}$)", ylabel="Final ΔΔG (kJ mol$^{-1}$)")
     style_ax(ax)
 
     # (b) Floor shift relative to 50 cm^-1
@@ -1171,7 +1194,7 @@ def make_fig_s1(rev50, base50):
     ax.boxplot(deltas, positions=[1, 2, 3], widths=0.42)
     ax.axhline(0, c=GRAY, ls="--", lw=0.8)
     ax.set_xticks([1, 2, 3], ["25−50", "75−50", "100−50"], fontsize=8.0)
-    ax.set(xlabel="Floor pair (cm⁻¹)", ylabel="ΔΔG shift (kJ mol⁻¹)")
+    ax.set(xlabel="Floor pair (cm$^{-1}$)", ylabel="ΔΔG shift (kJ mol$^{-1}$)")
     style_ax(ax, "y")
 
     # (c) Complete 18-triplet imaginary-mode resolution breakdown (sum = 50!)
@@ -1216,7 +1239,7 @@ def make_fig_s1(rev50, base50):
     cf = ax.contourf(TT, RR, Z, levels=14, cmap=DIV_CMAP)
     ax.scatter([298.15], [50], s=50, marker="*", c="#FACC15", ec=INK, lw=0.7, zorder=5)
     cb = fig.colorbar(cf, ax=ax, pad=0.02)
-    cb.set_label("ΔΔG (kJ mol⁻¹)", fontsize=9.5, fontweight="bold")
+    cb.set_label("ΔΔG (kJ mol$^{-1}$)", fontsize=9.5, fontweight="normal")
     cb.ax.tick_params(labelsize=8.0)
     ax.set(xlabel="T (K)", ylabel="RH (%)")
     style_ax(ax, grid_axis=None)
@@ -1243,7 +1266,7 @@ def make_fig_s2(metrics, rev50):
         short = cname.split("/")[0][:5] + "."
         ax.scatter(sub.dE_CO2_Stage4_kJ, sub.q_CO2_e, s=20, c=col, ec="white", lw=0.3, label=f"{short} ({len(sub)})")
     ax.scatter(flag.dE_CO2_Stage4_kJ, flag.q_CO2_e, s=34, marker="D", c=RED, ec="white", lw=0.4, label=f"Excl. ({len(flag)})")
-    ax.set(xlim=(-145, 58), ylim=(-0.51, 0.05), xlabel="CO₂ ΔE (kJ mol⁻¹)", ylabel="q(CO₂) (e)")
+    ax.set(xlim=(-145, 58), ylim=(-0.51, 0.05), xlabel="CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="q(CO$_2$) (e)")
     ax.legend(loc="lower right", ncol=1, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
@@ -1253,13 +1276,13 @@ def make_fig_s2(metrics, rev50):
         sub = ctrl[ctrl.co2_class == cname]
         ax.scatter(sub.delta_dCO_A, sub.angle_OCO_deg, s=20, c=col, ec="white", lw=0.3)
     ax.scatter(flag.delta_dCO_A, flag.angle_OCO_deg, s=34, marker="D", c=RED, ec="white", lw=0.4)
-    ax.set(xlabel="Δd(C–O) (Å)", ylabel="∠OCO (°)")
+    ax.set(xlabel="Δd(C–O) (Å)", ylabel="$\\angle$OCO (°)")
     style_ax(ax)
 
     ax = fig.add_subplot(gs[1, 0])
     panel_tag(ax, "c", dx=-0.24, dy=1.05)
     sp = metrics["table3_and_descriptors"]["descriptor_spearman_n47"]
-    names = ["q(CO₂)", "∠OCO", "ε_p", "ΔE_F"]
+    names = ["q(CO$_2$)", "$\\angle$OCO", "ε_p", "ΔE_F"]
     keys_sp = list(sp.keys())
     r_g = [sp[k]["vs_dG_CO2"]["rho"] for k in keys_sp]
     r_d = [sp[k]["vs_ddG"]["rho"] for k in keys_sp]
@@ -1276,7 +1299,7 @@ def make_fig_s2(metrics, rev50):
     ax = fig.add_subplot(gs[1, 1])
     panel_tag(ax, "d", dx=-0.24, dy=1.05)
     cols_m = ["dE_CO2_Stage4_kJ", "dG_CO2", "ddG_DAC", "q_CO2_e", "angle_OCO_deg", "delta_dCO_A", "occupied_adsorbate_p_centroid_eV", "CO2_minus_host_Fermi_shift_eV"]
-    lbls_m = ["ΔE", "ΔG", "ΔΔG", "q", "∠OCO", "Δd", "ε_p", "ΔE_F"]
+    lbls_m = ["ΔE", "ΔG", "ΔΔG", "q", "$\\angle$OCO", "Δd", "ε_p", "ΔE_F"]
     corr = ctrl[cols_m].corr(method="spearman").to_numpy()
     im = ax.imshow(corr, cmap=CORR_CMAP, vmin=-1, vmax=1)
     for (r, c), v in np.ndenumerate(corr):
@@ -1284,7 +1307,7 @@ def make_fig_s2(metrics, rev50):
     ax.set_xticks(range(len(lbls_m)), lbls_m, rotation=40, ha="right", fontsize=7.5)
     ax.set_yticks(range(len(lbls_m)), lbls_m, fontsize=7.5)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    cb.set_label("Spearman ρ", fontsize=9.5, fontweight="bold")
+    cb.set_label("Spearman ρ", fontsize=9.5, fontweight="normal")
     cb.ax.tick_params(labelsize=8.0)
 
     fig.savefig(OUT / "Fig_S2_electronic_descriptors.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
@@ -1317,7 +1340,7 @@ def make_fig_s3(metrics, rev50):
         off_map = {29: (5, -8), 49: (5, -8), 2: (-22, -4), 3: (6, -6), 9: (-24, 4)}
         off = off_map.get(int(rk), (5, 3))
         ax.annotate(f"R{rk:02d}", (x_p[i], y_p[i]), xytext=off, textcoords="offset points", fontsize=7.2, fontweight="bold")
-    ax.set(xlim=(-68, 4), ylim=(-36, -1), xlabel="CO₂ ΔG (kJ mol⁻¹)", ylabel="ΔΔG (kJ mol⁻¹)")
+    ax.set(xlim=(-68, 4), ylim=(-36, -1), xlabel="CO$_2$ ΔG (kJ mol$^{-1}$)", ylabel="ΔΔG (kJ mol$^{-1}$)")
     ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
 
@@ -1330,13 +1353,13 @@ def make_fig_s3(metrics, rev50):
     dc = [r["DOS_d_at_EF"] for r in lp["co2"]]
     gc = [r["gap_eV"] for r in lp["co2"]]
     ax.scatter(zh, dh, s=34, c=ORANGE, marker="o", label="AFM host DOS(E_F)")
-    ax.scatter(zh, dc, s=34, c=BLUE, marker="s", label="AFM CO₂ DOS(E_F)")
+    ax.scatter(zh, dc, s=34, c=BLUE, marker="s", label="AFM CO$_2$ DOS(E_F)")
     ax2 = ax.twinx()
-    ax2.scatter(zh, gc, s=30, c=TEAL, marker="^", label="AFM CO₂ gap (eV)")
-    ax2.set_ylabel("Local gap (eV)", fontsize=10.0, fontweight="bold", color=TEAL)
+    ax2.scatter(zh, gc, s=30, c=TEAL, marker="^", label="AFM CO$_2$ gap (eV)")
+    ax2.set_ylabel("Local gap (eV)", fontsize=10.0, fontweight="normal", color=TEAL)
     ax2.tick_params(axis="y", labelcolor=TEAL, labelsize=8.0)
     ax2.set_ylim(-0.1, 2.0)
-    ax.set(xlim=(8.0, 12.6), ylim=(-0.2, 3.5), xlabel="Cr z-coordinate (Å)", ylabel="Cr 3d DOS(E_F) (eV⁻¹)")
+    ax.set(xlim=(8.0, 12.6), ylim=(-0.2, 3.5), xlabel="Cr z-coordinate (Å)", ylabel="Cr 3d DOS(E_F) (eV$^{-1}$)")
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
