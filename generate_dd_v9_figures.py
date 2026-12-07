@@ -14,7 +14,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.lines import Line2D
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, PathPatch, Rectangle
+from matplotlib.path import Path as MplPath
 import numpy as np
 import pandas as pd
 from ase.io import read as read_atoms
@@ -212,34 +213,145 @@ def make_scheme_1(metrics):
 # ============================================================
 # FIGURE 1: SCREENING LANDSCAPE & F01 SHIFT (17 x 21 cm)
 # ============================================================
+def _sankey_ribbon(ax, x0, y0_bot, y0_top, x1, y1_bot, y1_top, color, alpha=0.38, zorder=2):
+    """Draw a smooth cubic Bezier alluvial flow ribbon connecting two vertical intervals."""
+    xm = 0.5 * (x0 + x1)
+    verts = [
+        (x0, y0_bot),
+        (xm, y0_bot), (xm, y1_bot), (x1, y1_bot),
+        (x1, y1_top),
+        (xm, y1_top), (xm, y0_top), (x0, y0_top),
+        (x0, y0_bot),
+    ]
+    codes = [
+        MplPath.MOVETO,
+        MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4,
+        MplPath.LINETO,
+        MplPath.CURVE4, MplPath.CURVE4, MplPath.CURVE4,
+        MplPath.CLOSEPOLY,
+    ]
+    ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=color, edgecolor="none", alpha=alpha, zorder=zorder))
+
+
 def make_fig_1(m1000, m409, rev50):
-    fig = plt.figure(figsize=(W_CM * CM, 21.0 * CM), dpi=300)
-    gs = fig.add_gridspec(3, 2, height_ratios=[0.95, 1.50, 0.95], hspace=0.38, wspace=0.36)
+    fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.12, 1.48, 0.92], hspace=0.40, wspace=0.36)
 
-    # (a) 409 scored landscape
+    # (a) 4-stage Alluvial / Sankey library coverage & uniform-AFM DFT outcomes (1,000 interfaces)
     ax = fig.add_subplot(gs[0, :])
-    panel_tag(ax, "a", dx=0.0, dy=1.04)
-    scored = m1000.dE_CO2_SuperCons4_kJ.notna()
-    base_mask = (m1000.N_Mod > 0) & m1000.Ready_For_4Lab_Score.eq(True) & scored
-    strict = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-105, -34) & m1000.ddE_Selectivity_SuperCons4_kJ.le(18) & m1000.Spread_4Lab_CO2_kJ.le(28)
-    wide = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-108, -32) & m1000.ddE_Selectivity_SuperCons4_kJ.le(22) & m1000.Spread_4Lab_CO2_kJ.le(35)
+    panel_tag(ax, "a", dx=-0.02, dy=1.06)
+    ax.set_xlim(0.0, 1.09)
+    ax.set_ylim(-0.04, 1.32)
+    ax.axis("off")
 
-    for mask, col, mk, sz, alpha, lbl in [
-        (scored & ~wide, "#94A3B8", "o", 14, 0.72, "Other (350)"),
-        (strict, BLUE, "o", 26, 0.95, "Strict (47)"),
-        (wide & ~strict, ORANGE, "D", 28, 0.95, "Widened (+12)"),
-    ]:
-        sub = m1000[mask]
-        ax.scatter(sub.dE_CO2_SuperCons4_kJ, sub.ddE_Selectivity_SuperCons4_kJ,
-                   s=sz, marker=mk, c=col, alpha=alpha, edgecolors="none", label=lbl, zorder=3)
-    ax.scatter(rev50.dE_CO2_SuperCons4_kJ, rev50.ddE_Selectivity_SuperCons4_kJ,
-               s=66, fc="none", ec=INK, lw=1.0, label="DFT (50)", zorder=4)
-    ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=1.0, zorder=2)
-    ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.1, zorder=2)
-    ax.set(xlim=(-160, 85), ylim=(-110, 125),
-           xlabel="Consensus CO₂ ΔE (kJ mol⁻¹)", ylabel="Consensus ΔΔE (kJ mol⁻¹)")
-    style_ax(ax)
-    ax.legend(loc="upper right", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
+    df_s = m1000.copy()
+    def ox_grp(s):
+        if any(s.startswith(p) for p in ("ZnO", "ZrO2", "Cr2O3")):
+            return "ZnO/ZrO₂/Cr₂O₃"
+        if s.startswith("CeO2"):
+            return "CeO₂"
+        if s.startswith("TiO2"):
+            return "TiO₂"
+        if any(s.startswith(p) for p in ("MgO", "Al2O3")):
+            return "MgO/Al₂O₃"
+        return "SiO₂/SnO₂/Fe/Ni"
+
+    def ch_grp(r):
+        if r == "Class4_Terrace_Carbonate":
+            return "Terrace carb."
+        if r == "Class3_Covalent_Carbamate":
+            return "Carbamate"
+        if r == "Class1_Physisorbed":
+            return "Physisorbed"
+        return "Other"
+
+    dft_set = set(rev50.System_ID)
+    hit_set = set(rev50[rev50.meets_DAC_criteria].System_ID)
+    df_s["c1"] = df_s["Slab_ID"].map(ox_grp)
+    df_s["c2"] = df_s["Rxn_Class_Win"].map(ch_grp)
+    df_s["c3"] = np.where(df_s["dE_CO2_SuperCons4_kJ"].notna(), "4-MLIP scored", "Not cross-scored")
+    df_s["c4"] = np.where(df_s["System_ID"].isin(hit_set), "DAC Hits",
+                          np.where(df_s["System_ID"].isin(dft_set), "Other DFT", "MLIP-Only"))
+
+    stages = [
+        ("c1", 0.23, "1. Oxide\nfamily",
+         [("ZnO/ZrO₂/Cr₂O₃", "#1E824C"), ("CeO₂", "#D9820B"), ("TiO₂", "#2E86C1"),
+          ("MgO/Al₂O₃", "#4B5D6B"), ("SiO₂/SnO₂/Fe/Ni", "#7D3C98")], 0.042),
+        ("c2", 0.45, "2. MLIP\nchannel",
+         [("Terrace carb.", "#1B9E77"), ("Carbamate", "#2471A3"),
+          ("Other", "#D95F02"), ("Physisorbed", "#94A3B8")], 0.048),
+        ("c3", 0.67, "3. Model\nscoring",
+         [("4-MLIP scored", "#1B4F72"), ("Not cross-scored", "#AEB6BF")], 0.065),
+        ("c4", 0.87, "4. DFT\noutcome",
+         [("DAC Hits", "#1E824C"), ("Other DFT", "#D9820B"), ("MLIP-Only", "#D5DBDB")], 0.045),
+    ]
+    bar_w = 0.017
+    node_boxes = {}  # (stage_idx, name) -> (x, y_bot, y_top, color, count)
+    total_n = len(df_s)
+
+    for si, (col, xpos, hdr, spec, gap) in enumerate(stages):
+        ax.text(xpos, 1.29, hdr, ha="center", va="top", fontsize=8.0, fontweight="bold", color="#1E3A5F", linespacing=1.15)
+        counts = df_s[col].value_counts().to_dict()
+        usable = 0.96 - gap * (len(spec) - 1)
+        y_top = 0.98
+        for name, color in spec:
+            cnt = int(counts.get(name, 0))
+            h = max(0.012, usable * cnt / total_n) if cnt > 0 else 0.0
+            y_bot = y_top - h
+            node_boxes[(si, name)] = (xpos, y_bot, y_top, color, cnt)
+            ax.add_patch(Rectangle((xpos - bar_w / 2, y_bot), bar_w, h, fc=color, ec="#1E293B", lw=0.75, zorder=4))
+            y_top = y_bot - gap
+
+    # Draw smooth cubic Bezier ribbons between adjacent stages
+    for si in range(len(stages) - 1):
+        c_left, _, _, spec_l, _ = stages[si]
+        c_right, _, _, spec_r, _ = stages[si + 1]
+        # Track running cursor from top down for each left & right node
+        l_cur = {name: node_boxes[(si, name)][2] for name, _ in spec_l}
+        r_cur = {name: node_boxes[(si + 1, name)][2] for name, _ in spec_r}
+        l_scale = {name: (node_boxes[(si, name)][2] - node_boxes[(si, name)][1]) / max(1, node_boxes[(si, name)][4]) for name, _ in spec_l}
+        r_scale = {name: (node_boxes[(si + 1, name)][2] - node_boxes[(si + 1, name)][1]) / max(1, node_boxes[(si + 1, name)][4]) for name, _ in spec_r}
+        ctab = pd.crosstab(df_s[c_left], df_s[c_right])
+        for nl, col_l in spec_l:
+            for nr, col_r in spec_r:
+                n_flow = int(ctab.loc[nl, nr]) if (nl in ctab.index and nr in ctab.columns) else 0
+                if n_flow == 0:
+                    continue
+                x0 = node_boxes[(si, nl)][0] + bar_w / 2
+                x1 = node_boxes[(si + 1, nr)][0] - bar_w / 2
+                dy0 = n_flow * l_scale[nl]
+                dy1 = n_flow * r_scale[nr]
+                r_col = col_r if (si == 2 and nr in ("DAC Hits", "Other DFT")) else col_l
+                r_alp = 0.65 if (si == 2 and nr == "DAC Hits") else 0.34
+                _sankey_ribbon(ax, x0, l_cur[nl] - dy0, l_cur[nl], x1, r_cur[nr] - dy1, r_cur[nr], r_col, alpha=r_alp)
+                l_cur[nl] -= dy0
+                r_cur[nr] -= dy1
+
+    # Crisp non-overlapping node labels (8 pt)
+    for name, _ in stages[0][3]:
+        x, yb, yt, _, cnt = node_boxes[(0, name)]
+        ax.text(x - bar_w / 2 - 0.012, 0.5 * (yb + yt), f"{name} ({cnt})", ha="right", va="center", fontsize=7.6, color=INK)
+    for name, _ in stages[1][3]:
+        x, yb, yt, _, cnt = node_boxes[(1, name)]
+        if name == "Other":
+            ax.text(x + bar_w / 2 + 0.012, 0.5 * (yb + yt), f"{name} ({cnt})", ha="left", va="center",
+                    fontsize=7.2, color="#9A3412", fontweight="bold",
+                    bbox=dict(fc="#FFFFFF", ec="none", alpha=0.88, pad=0.8), zorder=7)
+        elif name == "Physisorbed":
+            ax.text(x, 0.5 * (yb + yt), f"{name} ({cnt})", ha="center", va="center", fontsize=7.3, color=INK,
+                    bbox=dict(fc="#FFFFFF", ec="none", alpha=0.88, pad=1.0), zorder=6)
+        else:
+            ax.text(x, yt + 0.018, f"{name} ({cnt})", ha="center", va="bottom", fontsize=7.3, color=INK,
+                    bbox=dict(fc="#FFFFFF", ec="none", alpha=0.88, pad=1.0), zorder=6)
+    for name, _ in stages[2][3]:
+        x, yb, yt, _, cnt = node_boxes[(2, name)]
+        ax.text(x, yt + 0.016, f"{name} ({cnt})", ha="center", va="bottom", fontsize=7.3, color=INK,
+                bbox=dict(fc="#FFFFFF", ec="none", alpha=0.86, pad=1.0), zorder=6)
+    for name, _ in stages[3][3]:
+        x, yb, yt, _, cnt = node_boxes[(3, name)]
+        ax.text(x + bar_w / 2 + 0.012, 0.5 * (yb + yt), f"{name} ({cnt})", ha="left", va="center",
+                fontsize=7.8, fontweight="bold" if name == "DAC Hits" else "normal",
+                color="#14532D" if name == "DAC Hits" else INK)
 
     # (b) 20x49 bare-vs-modifier shift heatmap
     ax = fig.add_subplot(gs[1, :])
@@ -282,36 +394,33 @@ def make_fig_1(m1000, m409, rev50):
     cb.ax.tick_params(labelsize=8.0)
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    # (c) Mutually exclusive coverage categories summing to 1,000
+    # (c) 409-scored consensus screening window (strict 47 / widened +12 / DFT 50)
     ax = fig.add_subplot(gs[2, 0])
-    panel_tag(ax, "c", dx=-0.34, dy=1.06)
-    h2o_ok = m1000.H2O_Evaluated.fillna(False).astype(bool)
-    c4_ok = m1000.dE_CO2_SuperCons4_kJ.notna()
-    rdy_ok = m1000.Ready_For_4Lab_Score.fillna(False).astype(bool)
-    raw_cats = [
-        ("H₂O + 4-MLIP + Ready", int((h2o_ok & c4_ok & rdy_ok).sum()), BLUE),
-        ("H₂O + 4-MLIP only", int((h2o_ok & c4_ok & ~rdy_ok).sum()), PURPLE),
-        ("H₂O only (no 4-MLIP)", int((h2o_ok & ~c4_ok & ~rdy_ok).sum()), TEAL),
-        ("H₂O + Ready only", int((h2o_ok & ~c4_ok & rdy_ok).sum()), "#0EA5E9"),
-        ("CO₂ MACE only", int((~h2o_ok & ~c4_ok & ~rdy_ok).sum()), ORANGE),
-        ("4-MLIP, no H₂O", int((~h2o_ok & c4_ok).sum()), RED),
-        ("Ready, no H₂O/4-MLIP", int((~h2o_ok & ~c4_ok & rdy_ok).sum()), GRAY),
-    ]
-    cats = [c for c in raw_cats if c[1] > 0]
-    assert sum(c[1] for c in cats) == len(m1000), f"Coverage categories must sum to 1000, got {cats}"
-    cats.sort(key=lambda x: -x[1])
-    ys = np.arange(len(cats))
-    ax.barh(ys, [c[1] for c in cats], color=[c[2] for c in cats], height=0.58)
-    for y, (_, n_val, _) in enumerate(cats):
-        ax.text(n_val + 10, y, str(n_val), va="center", fontsize=8.0, fontweight="bold")
-    ax.set_yticks(ys, [c[0] for c in cats], fontsize=7.0)
-    ax.invert_yaxis()
-    ax.set(xlim=(0, 560), xlabel="Exclusive count (Σ = 1,000)")
-    style_ax(ax, "x")
+    panel_tag(ax, "c", dx=-0.22, dy=1.06)
+    scored = m1000.dE_CO2_SuperCons4_kJ.notna()
+    base_mask = (m1000.N_Mod > 0) & m1000.Ready_For_4Lab_Score.eq(True) & scored
+    strict = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-105, -34) & m1000.ddE_Selectivity_SuperCons4_kJ.le(18) & m1000.Spread_4Lab_CO2_kJ.le(28)
+    wide = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-108, -32) & m1000.ddE_Selectivity_SuperCons4_kJ.le(22) & m1000.Spread_4Lab_CO2_kJ.le(35)
+    for mask, col, mk, sz, alpha, lbl in [
+        (scored & ~wide, "#94A3B8", "o", 11, 0.70, "Other (350)"),
+        (strict, BLUE, "o", 20, 0.95, "Strict (47)"),
+        (wide & ~strict, ORANGE, "D", 22, 0.95, "Wide (+12)"),
+    ]:
+        sub = m1000[mask]
+        ax.scatter(sub.dE_CO2_SuperCons4_kJ, sub.ddE_Selectivity_SuperCons4_kJ,
+                   s=sz, marker=mk, c=col, alpha=alpha, edgecolors="none", label=lbl, zorder=3)
+    ax.scatter(rev50.dE_CO2_SuperCons4_kJ, rev50.ddE_Selectivity_SuperCons4_kJ,
+               s=46, fc="none", ec=INK, lw=0.85, label="DFT (50)", zorder=4)
+    ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=0.9, zorder=2)
+    ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.0, zorder=2)
+    ax.set(xlim=(-160, 85), ylim=(-110, 130),
+           xlabel="Cons. CO₂ ΔE (kJ mol⁻¹)", ylabel="Cons. ΔΔE (kJ mol⁻¹)")
+    style_ax(ax)
+    ax.legend(loc="upper left", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
     # (d) Initial MACE CO2 distribution
     ax = fig.add_subplot(gs[2, 1])
-    panel_tag(ax, "d", dx=-0.20, dy=1.05)
+    panel_tag(ax, "d", dx=-0.20, dy=1.06)
     bins = np.arange(-290, 101, 20)
     ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins, weights=np.ones(len(m1000)) * 100 / len(m1000),
             histtype="stepfilled", alpha=0.35, color=PURPLE, label="All (1,000)")
