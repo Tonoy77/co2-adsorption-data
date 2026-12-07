@@ -525,7 +525,7 @@ def make_fig_2(metrics, rev50, base50, preds3):
     ax.scatter(dft_co2[19], res_co2[19], s=36, marker="D", c=RED, ec="white", zorder=4)
     ax.annotate("R20 (−127)", (dft_co2[19], res_co2[19]), xytext=(-52, 6), textcoords="offset points", fontsize=8.0, fontweight="bold", color=RED)
     ax.scatter(dft_co2[46], res_co2[46], s=34, marker="D", c=ORANGE, ec="white", zorder=4)
-    ax.annotate("R47 (+26)", (dft_co2[46], res_co2[46]), xytext=(6, 6), textcoords="offset points", fontsize=8.0, fontweight="bold", color=ORANGE)
+    ax.annotate("R47 (+26)", (dft_co2[46], res_co2[46]), xytext=(10, 12), textcoords="offset points", fontsize=8.0, fontweight="bold", color=ORANGE)
     ax.set(xlim=(-155, 55), ylim=(-145, 65), xlabel="DFT CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="ML − DFT (kJ mol$^{-1}$)")
     ax.legend(loc="lower left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax)
@@ -651,7 +651,7 @@ def make_fig_3(metrics, rev50, base50, preds3):
         ax.bar(xx + (j - 1) * w, means, w, yerr=[lo_e, hi_e], capsize=2, color=c, alpha=0.88,
                error_kw={"lw": 0.75}, label=tname)
     ax.set_xticks(xx, mnames, fontsize=7.5, rotation=20, ha="right")
-    ax.set(ylim=(0, 31), ylabel="MAE (kJ mol$^{-1}$)")
+    ax.set(ylim=(0, 34.5), ylabel="MAE (kJ mol$^{-1}$)")
     ax.legend(loc="upper left", ncol=3, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
 
@@ -702,10 +702,11 @@ def make_fig_3(metrics, rev50, base50, preds3):
     abs_err = np.abs(models["Sel. cons."][:, 2] - dft_dde)
     sig = base50.Spread_4Lab_CO2_kJ.to_numpy()
     ax.scatter(sig, abs_err, s=22, c=BLUE, alpha=0.85, ec="white", lw=0.35, zorder=3)
-    for rk, off in [(7, (-28, -10)), (20, (6, -4)), (37, (6, 4))]:
+    for rk, off in [(7, (-28, -10)), (20, (-14, 32)), (37, (6, 4))]:
         ax.scatter(sig[rk - 1], abs_err[rk - 1], s=36, marker="D", c=RED, ec="white", zorder=4)
+        ap = dict(arrowstyle="-", color=RED, lw=0.7) if rk == 20 else None
         ax.annotate(f"R{rk:02d}", (sig[rk - 1], abs_err[rk - 1]), xytext=off, textcoords="offset points",
-                    fontsize=8.0, fontweight="bold", color=RED)
+                    fontsize=8.0, fontweight="bold", color=RED, arrowprops=ap)
     ax.set(xlabel="Spread σ (kJ mol$^{-1}$)", ylabel="|ΔΔE error| (kJ mol$^{-1}$)", ylim=(-5, 175))
     style_ax(ax)
 
@@ -900,35 +901,32 @@ def make_fig_5(metrics, rev50):
     ax_k.text(2.55, 1.25, "Min CO$_2$···mod", va="center", ha="left", fontsize=7.5, color="#92400E", fontweight="bold")
 
     # Bottom row with generous wspace so 10 pt y-labels never collide
-    gs_bot = gs[2, :].subgridspec(1, 3, width_ratios=[1.22, 1.02, 0.90], wspace=0.45)
+    gs_bot = gs[2, :].subgridspec(1, 3, width_ratios=[1.18, 1.02, 0.90], wspace=0.44)
 
-    # (b) Competitive capture free-energy step profile (* + gas -> H2O* -> CO2* -> * + gas)
+    # (b) Branched competitive adsorption free-energy levels (H2O* <- * + gases -> CO2*)
     ax = fig.add_subplot(gs_bot[0, 0])
     panel_tag(ax, "b", dx=-0.26, dy=1.06)
     t5_ids = [29, 49, 23, 50, 12]
     lead_cols = [BLUE, ORANGE, TEAL, PURPLE, RED]
-    step_x = np.array([0.0, 1.0, 2.0, 3.0])
-    w_plat = 0.26
+    step_x = np.array([0.0, 1.0, 2.0])
+    w_plat = 0.25
     ax.axhline(0, c=GRAY, ls=":", lw=0.75)
-    # Initial & desorbed shared reference plateaus at 0 kJ/mol
-    for sx in (0.0, 3.0):
-        ax.plot([sx - w_plat, sx + w_plat], [0.0, 0.0], c=INK, lw=2.0, zorder=5)
+    # Shared gas + bare/functionalized host reference plateau at center (0.0 kJ/mol)
+    ax.plot([1.0 - w_plat, 1.0 + w_plat], [0.0, 0.0], c=INK, lw=2.2, zorder=5)
     for rk, col in zip(t5_ids, lead_cols):
         gh = float(rev50.loc[rk, "dG_H2O"])
         gc = float(rev50.loc[rk, "dG_CO2"])
         ddg = float(rev50.loc[rk, "ddG_DAC"])
-        ys_s = [0.0, gh, gc, 0.0]
-        # Dashed transitions between plateaus
-        for i_s in range(3):
-            ax.plot([step_x[i_s] + w_plat, step_x[i_s + 1] - w_plat], [ys_s[i_s], ys_s[i_s + 1]],
-                    ls="--", lw=0.80, c=col, alpha=0.72, zorder=2)
-        # Solid intermediate plateaus
-        ax.plot([1.0 - w_plat, 1.0 + w_plat], [gh, gh], c=col, lw=2.1, zorder=4)
+        # Branched dashed connectors from * + gases (0.0) left to H2O* and right to CO2*
+        ax.plot([1.0 - w_plat, 0.0 + w_plat], [0.0, gh], ls="--", lw=0.80, c=col, alpha=0.75, zorder=2)
+        ax.plot([1.0 + w_plat, 2.0 - w_plat], [0.0, gc], ls="--", lw=0.80, c=col, alpha=0.75, zorder=2)
+        # Solid equilibrium adsorption plateaus
+        ax.plot([0.0 - w_plat, 0.0 + w_plat], [gh, gh], c=col, lw=2.1, zorder=4)
         ax.plot([2.0 - w_plat, 2.0 + w_plat], [gc, gc], c=col, lw=2.1, zorder=4,
                 label=f"R{rk} ({ddg:.1f})")
-    ax.set_xticks(step_x, ["* + gases", "H$_2$O*", "CO$_2$*", "* + gases"], fontsize=6.8, rotation=14, ha="right")
-    ax.set(xlim=(-0.42, 3.42), ylim=(-50, 24), xlabel="Capture coordinate", ylabel="Relative ΔG (kJ mol$^{-1}$)")
-    ax.legend(loc="upper center", ncol=3, fontsize=5.8, columnspacing=0.9, handlelength=1.0,
+    ax.set_xticks(step_x, ["H$_2$O*", "* + gases", "CO$_2$*"], fontsize=7.6)
+    ax.set(xlim=(-0.44, 2.44), ylim=(-50, 27), xlabel="Adsorption state", ylabel="Relative ΔG (kJ mol$^{-1}$)")
+    ax.legend(loc="upper center", ncol=2, fontsize=5.8, columnspacing=0.9, handlelength=1.0,
               title="Lead (ΔΔG, kJ mol$^{-1}$)", title_fontsize=6.0,
               frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
     style_ax(ax, "y")
@@ -1127,39 +1125,34 @@ def load_elec_system(rk: int, sid: str, lob_co2_dir: Path, metrics: dict) -> dic
 
 
 def draw_elec_bonding_row(fig, gs_row, panel_letter: str, title_pill: str, metal_lbl: str, d: dict, view_d1, view_d2):
-    """Render 3-column electronic structure & bonding row matching Fig. 6 reference layout."""
+    """Render adsorption-native 3-column electronic structure & bonding row."""
     gs_c = gs_row.subgridspec(1, 3, width_ratios=[1.00, 1.24, 1.00], wspace=0.38)
-    rk = d["rk"]
     m_sym = "Zn" if "Zn" in metal_lbl else "Zr"
 
-    # ---- Column 0: Closed-shell spin-resolved PDOS (1/2 per spin channel) ----
+    # ---- Column 0: Closed-shell positive-only PDOS (no artificial spin-mirror) ----
     ax0 = fig.add_subplot(gs_c[0, 0])
     panel_tag(ax0, panel_letter, dx=-0.30, dy=1.03)
-    mc = (d["Ec"] >= -10.5) & (d["Ec"] <= 3.0)
-    mh = (d["Eh"] >= -10.5) & (d["Eh"] <= 3.0)
+    mc = (d["Ec"] >= -10.5) & (d["Ec"] <= 4.4)
+    mh = (d["Eh"] >= -10.5) & (d["Eh"] <= 4.4)
     ec, eh = d["Ec"][mc], d["Eh"][mh]
-    oc_up = 0.5 * d["o_surf_clean"][mh]
-    oa_up = 0.5 * d["o_surf_ads"][mc]
-    c2_up = 0.5 * 0.5 * d["co2_2p"][mc]  # scaled x0.5 to sit cleanly beside O_surf 2p
+    oc = d["o_surf_clean"][mh]
+    oa = d["o_surf_ads"][mc]
+    c2 = 0.5 * d["co2_2p"][mc]  # scaled x0.5 to sit cleanly beside O_surf 2p
 
-    ax0.plot(oc_up, eh, c=GRAY, ls="--", lw=0.80, label="Clean O$_{\\mathrm{surf}}$ 2p")
-    ax0.plot(-oc_up, eh, c=GRAY, ls="--", lw=0.80)
-    ax0.plot(oa_up, ec, c=BLUE, lw=1.05, label="CO$_2$* O$_{\\mathrm{surf}}$ 2p")
-    ax0.plot(-oa_up, ec, c=BLUE, lw=1.05)
-    ax0.plot(c2_up, ec, c=ORANGE, lw=0.95, label="CO$_2$* CO$_2$ 2p")
-    ax0.plot(-c2_up, ec, c=ORANGE, lw=0.95)
+    ax0.plot(oc, eh, c=GRAY, ls="--", lw=0.85, label="Clean O$_{\\mathrm{surf}}$ 2p")
+    ax0.plot(oa, ec, c=BLUE, lw=1.05, label="CO$_2$* O$_{\\mathrm{surf}}$ 2p")
+    ax0.fill_betweenx(ec, 0.0, oa, color=BLUE, alpha=0.11, lw=0)
+    ax0.plot(c2, ec, c=ORANGE, lw=0.95, label="CO$_2$* CO$_2$ 2p")
+    ax0.fill_betweenx(ec, 0.0, c2, color=ORANGE, alpha=0.11, lw=0)
     ax0.axhline(0, c=INK, ls=":", lw=0.75)
-    ax0.axvline(0, c=GRAY, lw=0.60)
-    xmax = max(4.2, float(np.ceil(max(oc_up.max(), oa_up.max(), c2_up.max()) * 1.15 * 2) / 2))
-    ax0.set(xlim=(-xmax, xmax), ylim=(-10.5, 3.0), xlabel="PDOS (states eV$^{-1}$)", ylabel="E − E$_{\\mathrm{F}}$ (eV)")
-    ax0.text(0.05, 0.96, "↓", transform=ax0.transAxes, fontsize=8.5, fontweight="bold", va="top", ha="left")
-    ax0.text(0.95, 0.96, "↑", transform=ax0.transAxes, fontsize=8.5, fontweight="bold", va="top", ha="right")
-    ax0.text(0.50, 0.96, title_pill, transform=ax0.transAxes, fontsize=6.8, fontweight="bold", color=INK,
-             ha="center", va="top", bbox=dict(fc="#F8FAFC", ec="#CBD5E1", lw=0.5, pad=1.2))
+    xmax = max(6.8, float(np.ceil(max(oc.max(), oa.max(), c2.max()) * 1.15)))
+    ax0.set(xlim=(0.0, xmax), ylim=(-10.5, 4.4), xlabel="PDOS (states eV$^{-1}$)", ylabel="E − E$_{\\mathrm{F}}$ (eV)")
     ax0.text(0.96, 0.03, "CO$_2$ 2p ×0.5", transform=ax0.transAxes, fontsize=6.0, color=ORANGE,
-             ha="right", va="bottom", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.82, pad=0.4))
-    ax0.legend(loc="center left", bbox_to_anchor=(0.01, 0.61), fontsize=5.4, frameon=True,
-               facecolor="#FFFFFF", edgecolor="#CBD5E1", handlelength=1.0, borderpad=0.22)
+             ha="right", va="bottom", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.84, pad=0.4))
+    leg0 = ax0.legend(title=title_pill, title_fontsize=6.0, loc="upper center", bbox_to_anchor=(0.50, 0.985),
+                      fontsize=5.3, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1",
+                      handlelength=1.1, borderpad=0.25, labelspacing=0.22)
+    leg0.get_title().set_fontweight("bold")
     style_ax(ax0, "y")
 
     # ---- Column 1: 10-90% occ. bands + metallic 3D local cluster + real Bader Δn_e + CO2 2p trace ----
@@ -1194,8 +1187,10 @@ def draw_elec_bonding_row(fig, gs_row, panel_letter: str, title_pill: str, metal
     ax1.text(3.00, 0.98, metal_lbl, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=INK)
 
     # Normalized CO2 2p vertical trace on right side in [-10.5, 3.0] eV
-    c2_norm = d["co2_2p"][mc] / max(float(d["co2_2p"][mc].max()), 1e-9)
-    ax1.plot(4.95 + 1.40 * c2_norm, ec, c=ORANGE, lw=0.85, zorder=3)
+    mc_tr = (d["Ec"] >= -10.5) & (d["Ec"] <= 3.0)
+    ec_tr = d["Ec"][mc_tr]
+    c2_norm = d["co2_2p"][mc_tr] / max(float(d["co2_2p"][mc_tr].max()), 1e-9)
+    ax1.plot(4.95 + 1.40 * c2_norm, ec_tr, c=ORANGE, lw=0.85, zorder=3)
     ax1.text(5.72, 2.00, "CO$_2$ 2p", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color=ORANGE)
 
     # Top-left inset: local active-site metallic 3D cluster
@@ -1236,30 +1231,30 @@ def draw_elec_bonding_row(fig, gs_row, panel_letter: str, title_pill: str, metal
         ax_bot.add_patch(Circle((xyz_b[ai, 0], xyz_b[ai, 1]), hr, fc=hcol, ec=hcol, lw=0.6, alpha=0.32, zorder=900))
     # Explicit Bader Δn_e legend beside bottom inset
     ax1.add_patch(Rectangle((3.62, -11.45), 0.25, 0.42, fc="#06B6D4", ec="#0891B2", lw=0.5, alpha=0.75))
-    ax1.text(3.98, -11.24, "Gain (Δn$_e$ > 0)", fontsize=5.8, va="center", color=INK)
+    ax1.text(3.98, -11.24, "Gain (Δn$_{\\mathrm{e}}$ > 0)", fontsize=5.8, va="center", color=INK)
     ax1.add_patch(Rectangle((3.62, -12.45), 0.25, 0.42, fc="#EAB308", ec="#CA8A04", lw=0.5, alpha=0.75))
-    ax1.text(3.98, -12.24, "Loss (Δn$_e$ < 0)", fontsize=5.8, va="center", color=INK)
+    ax1.text(3.98, -12.24, "Loss (Δn$_{\\mathrm{e}}$ < 0)", fontsize=5.8, va="center", color=INK)
     ax1.text(3.62, -13.40, f"Bader q(CO$_2$) = −{abs(d['q_co2']):.2f} e", fontsize=5.7, fontweight="bold", va="center", color=INK)
 
     # ---- Column 2: Spin-summed LOBSTER pCOOP ----
     ax2 = fig.add_subplot(gs_c[0, 2])
-    m_cp = (d["ecoop"] >= -10.5) & (d["ecoop"] <= 3.0)
-    m_w = (d["ew"] >= -10.5) & (d["ew"] <= 3.0)
+    m_cp = (d["ecoop"] >= -10.5) & (d["ecoop"] <= 4.4)
+    m_w = (d["ew"] >= -10.5) & (d["ew"] <= 4.4)
     ax2.plot(d["y_cs"][m_cp], d["ecoop"][m_cp], c=RED, lw=1.10, label="C–O$_{\\mathrm{surf}}$")
     ax2.plot(d["y_m"][m_cp], d["ecoop"][m_cp], c=BLUE, lw=1.00, label=f"{m_sym}–O$_{{\\mathrm{{ads}}}}$")
     ax2.plot(d["y_w"][m_w], d["ew"][m_w], c="#15803D", lw=0.90, ls="--", label="H$_2$O surf.")
     ax2.axhline(0, c=INK, ls="--", lw=0.75)
     ax2.axvline(0, c=GRAY, lw=0.65)
-    ax2.text(0.04, 0.96, "Antibonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
+    ax2.text(0.04, 0.97, "Antibonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
              va="top", ha="left", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.84, pad=0.5))
-    ax2.text(0.96, 0.96, "Bonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
+    ax2.text(0.96, 0.97, "Bonding", transform=ax2.transAxes, fontsize=6.4, color="#475569",
              va="top", ha="right", bbox=dict(fc="#FFFFFF", ec="none", alpha=0.84, pad=0.5))
     cxmin = float(min(d["y_cs"][m_cp].min(), d["y_m"][m_cp].min(), d["y_w"][m_w].min()))
     cxmax = float(max(d["y_cs"][m_cp].max(), d["y_m"][m_cp].max(), d["y_w"][m_w].max()))
-    ax2.set(xlim=(min(-0.18, cxmin * 1.15), max(0.28, cxmax * 1.12)), ylim=(-10.5, 3.0),
+    ax2.set(xlim=(min(-0.18, cxmin * 1.15), max(0.30, cxmax * 1.12)), ylim=(-10.5, 4.4),
             xlabel="Spin-summed COOP", ylabel="E − E$_{\\mathrm{F}}$ (eV)")
-    ax2.legend(loc="lower right", fontsize=5.8, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1",
-               handlelength=1.1, borderpad=0.22)
+    ax2.legend(loc="upper right", bbox_to_anchor=(0.98, 0.89), fontsize=5.6, frameon=True,
+               facecolor="#FFFFFF", edgecolor="#CBD5E1", handlelength=1.1, borderpad=0.22)
     style_ax(ax2, "y")
 
 
