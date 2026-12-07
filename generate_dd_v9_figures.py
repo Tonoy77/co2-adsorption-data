@@ -240,13 +240,38 @@ def _sankey_ribbon(ax, x0, y0_bot, y0_top, x1, y1_bot, y1_top, color, alpha=0.38
 
 def make_fig_1(m1000, m409, rev50):
     fig = plt.figure(figsize=(W_CM * CM, 22.0 * CM), dpi=300)
-    gs = fig.add_gridspec(4, 1, height_ratios=[1.05, 1.38, 0.98, 0.72], hspace=0.56)
+    gs = fig.add_gridspec(4, 1, height_ratios=[0.66, 1.05, 1.30, 1.30], hspace=0.46)
 
-    # (a) 4-stage Alluvial / Sankey library coverage & uniform-AFM DFT outcomes (1,000 interfaces)
-    ax = fig.add_subplot(gs[0, 0])
-    panel_tag(ax, "a", dx=-0.02, dy=1.06)
+    # (a) & (b) Side-by-side initial MACE CO2 and H2O binding distributions (top row)
+    gs_r0 = gs[0, 0].subgridspec(1, 2, wspace=0.34)
+    ax = fig.add_subplot(gs_r0[0, 0])
+    panel_tag(ax, "a", dx=-0.18, dy=1.06)
+    bins_c = np.arange(-290, 101, 20)
+    ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(m1000)) * 100 / len(m1000),
+            histtype="stepfilled", alpha=0.35, color=PURPLE, label="All (1,000)")
+    ax.hist(rev50.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(rev50)) * 100 / len(rev50),
+            histtype="step", lw=1.6, color=BLUE, label="DFT (50)")
+    ax.set(xlabel="MACE CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
+    style_ax(ax, "y")
+    ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
+
+    ax = fig.add_subplot(gs_r0[0, 1])
+    panel_tag(ax, "b", dx=-0.18, dy=1.06)
+    h2o_all = m1000.dE_H2O_MH1_r2scan_kJ.dropna()
+    bins_w = np.arange(-240, 61, 15)
+    ax.hist(h2o_all, bins=bins_w, weights=np.ones(len(h2o_all)) * 100 / len(h2o_all),
+            histtype="stepfilled", alpha=0.35, color=TEAL, label=f"Eval. ({len(h2o_all)})")
+    ax.hist(rev50.dE_H2O_MH1_r2scan_kJ, bins=bins_w, weights=np.ones(len(rev50)) * 100 / len(rev50),
+            histtype="step", lw=1.6, color=ORANGE, label="DFT (50)")
+    ax.set(xlabel="MACE H$_2$O ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
+    style_ax(ax, "y")
+    ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
+
+    # (c) 4-stage Alluvial / Sankey library coverage & uniform-AFM DFT outcomes (1,000 interfaces)
+    ax = fig.add_subplot(gs[1, 0])
+    panel_tag(ax, "c", dx=-0.02, dy=1.03)
     ax.set_xlim(0.0, 1.09)
-    ax.set_ylim(-0.04, 1.44)
+    ax.set_ylim(-0.04, 1.54)
     ax.axis("off")
 
     df_s = m1000.copy()
@@ -275,7 +300,7 @@ def make_fig_1(m1000, m409, rev50):
     df_s["c1"] = df_s["Slab_ID"].map(ox_grp)
     df_s["c2"] = df_s["Rxn_Class_Win"].map(ch_grp)
     df_s["c3"] = np.where(df_s["dE_CO2_SuperCons4_kJ"].notna(), "4-MLIP scored", "Not cross-scored")
-    df_s["c4"] = np.where(df_s["System_ID"].isin(hit_set), "DAC Hits",
+    df_s["c4"] = np.where(df_s["System_ID"].isin(hit_set), "Selective",
                           np.where(df_s["System_ID"].isin(dft_set), "Other DFT", "MLIP-Only"))
 
     stages = [
@@ -288,14 +313,14 @@ def make_fig_1(m1000, m409, rev50):
         ("c3", 0.67, "3. Model\nscoring",
          [("4-MLIP scored", "#1B4F72"), ("Not cross-scored", "#AEB6BF")], 0.065),
         ("c4", 0.87, "4. DFT\noutcome",
-         [("DAC Hits", "#1E824C"), ("Other DFT", "#D9820B"), ("MLIP-Only", "#D5DBDB")], 0.045),
+         [("Selective", "#1E824C"), ("Other DFT", "#D9820B"), ("MLIP-Only", "#D5DBDB")], 0.045),
     ]
     bar_w = 0.017
     node_boxes = {}  # (stage_idx, name) -> (x, y_bot, y_top, color, count)
     total_n = len(df_s)
 
     for si, (col, xpos, hdr, spec, gap) in enumerate(stages):
-        ax.text(xpos, 1.40, hdr, ha="center", va="top", fontsize=8.0, fontweight="bold", color="#1E3A5F", linespacing=1.15)
+        ax.text(xpos, 1.50, hdr, ha="center", va="top", fontsize=8.0, fontweight="bold", color="#1E3A5F", linespacing=1.08)
         counts = df_s[col].value_counts().to_dict()
         usable = 0.96 - gap * (len(spec) - 1)
         y_top = 0.98
@@ -311,7 +336,6 @@ def make_fig_1(m1000, m409, rev50):
     for si in range(len(stages) - 1):
         c_left, _, _, spec_l, _ = stages[si]
         c_right, _, _, spec_r, _ = stages[si + 1]
-        # Track running cursor from top down for each left & right node
         l_cur = {name: node_boxes[(si, name)][2] for name, _ in spec_l}
         r_cur = {name: node_boxes[(si + 1, name)][2] for name, _ in spec_r}
         l_scale = {name: (node_boxes[(si, name)][2] - node_boxes[(si, name)][1]) / max(1, node_boxes[(si, name)][4]) for name, _ in spec_l}
@@ -326,8 +350,8 @@ def make_fig_1(m1000, m409, rev50):
                 x1 = node_boxes[(si + 1, nr)][0] - bar_w / 2
                 dy0 = n_flow * l_scale[nl]
                 dy1 = n_flow * r_scale[nr]
-                r_col = col_r if (si == 2 and nr in ("DAC Hits", "Other DFT")) else col_l
-                r_alp = 0.65 if (si == 2 and nr == "DAC Hits") else 0.34
+                r_col = col_r if (si == 2 and nr in ("Selective", "Other DFT")) else col_l
+                r_alp = 0.65 if (si == 2 and nr == "Selective") else 0.34
                 _sankey_ribbon(ax, x0, l_cur[nl] - dy0, l_cur[nl], x1, r_cur[nr] - dy1, r_cur[nr], r_col, alpha=r_alp)
                 l_cur[nl] -= dy0
                 r_cur[nr] -= dy1
@@ -355,17 +379,17 @@ def make_fig_1(m1000, m409, rev50):
     for name, _ in stages[3][3]:
         x, yb, yt, _, cnt = node_boxes[(3, name)]
         yc = 0.5 * (yb + yt)
-        if name == "DAC Hits":
+        if name == "Selective":
             yc += 0.048
         elif name == "Other DFT":
             yc -= 0.035
         ax.text(x + bar_w / 2 + 0.012, yc, f"{name} ({cnt})", ha="left", va="center",
-                fontsize=7.8, fontweight="bold" if name == "DAC Hits" else "normal",
-                color="#14532D" if name == "DAC Hits" else INK)
+                fontsize=7.8, fontweight="bold" if name == "Selective" else "normal",
+                color="#14532D" if name == "Selective" else INK)
 
-    # (b) 20x49 bare-vs-modifier shift heatmap
-    ax = fig.add_subplot(gs[1, 0])
-    panel_tag(ax, "b", dx=-0.10, dy=1.06)
+    # (d) 20x49 bare-vs-modifier shift heatmap (equal height to panel e)
+    ax = fig.add_subplot(gs[2, 0])
+    panel_tag(ax, "d", dx=-0.10, dy=1.06)
     f01 = m1000[m1000.Modifier_ID == "F01_Bare"].set_index("Slab_ID")["ddE_MH1_r2scan_kJ"]
     non_bare = m1000[m1000.Modifier_ID != "F01_Bare"].copy()
     non_bare["ddE_gain_vs_bare"] = non_bare["ddE_MH1_r2scan_kJ"] - non_bare["Slab_ID"].map(f01)
@@ -394,19 +418,18 @@ def make_fig_1(m1000, m409, rev50):
     ax.set(xlabel="Modifier ID (F02–F50)", ylabel="Oxide slab")
 
     hits = rev50[(rev50.dG_CO2 < 0) & (rev50.ddG_DAC < 0)]
-    for sub, mk, fc, lbl in [(rev50, "o", "none", "DFT (50)"), (hits, "*", "#FACC15", "DAC hits (16)")]:
-        sub_f = sub[sub.Modifier_ID.isin(mat.columns)]
-        ax.scatter([mat.columns.get_loc(k) for k in sub_f.Modifier_ID],
-                   [mat.index.get_loc(k) for k in sub_f.Slab_ID],
-                   s=18 if mk == "o" else 42, marker=mk, fc=fc, ec="#111827", lw=0.7, label=lbl, zorder=5)
+    hits_f = hits[hits.Modifier_ID.isin(mat.columns)]
+    ax.scatter([mat.columns.get_loc(k) for k in hits_f.Modifier_ID],
+               [mat.index.get_loc(k) for k in hits_f.Slab_ID],
+               s=42, marker="*", fc="#FACC15", ec="#111827", lw=0.7, label="Selective (16)", zorder=5)
     cb = fig.colorbar(im, ax=ax, pad=0.015, extend="both")
     cb.set_label("ΔΔE(mod) − ΔΔE(F01) (kJ mol$^{-1}$)", fontsize=9.5, fontweight="normal")
     cb.ax.tick_params(labelsize=8.0)
     ax.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
-    # (c) FULL-WIDTH 409-scored consensus screening window (strict 47 / widened +12 / DFT 50)
-    ax = fig.add_subplot(gs[2, 0])
-    panel_tag(ax, "c", dx=0.0, dy=1.05)
+    # (e) FULL-WIDTH 409-scored consensus screening window (strict 47 / widened +12; equal height to heatmap)
+    ax = fig.add_subplot(gs[3, 0])
+    panel_tag(ax, "e", dx=-0.10, dy=1.05)
     scored = m1000.dE_CO2_SuperCons4_kJ.notna()
     base_mask = (m1000.N_Mod > 0) & m1000.Ready_For_4Lab_Score.eq(True) & scored
     strict = base_mask & m1000.dE_CO2_SuperCons4_kJ.between(-105, -34) & m1000.ddE_Selectivity_SuperCons4_kJ.le(18) & m1000.Spread_4Lab_CO2_kJ.le(28)
@@ -419,39 +442,12 @@ def make_fig_1(m1000, m409, rev50):
         sub = m1000[mask]
         ax.scatter(sub.dE_CO2_SuperCons4_kJ, sub.ddE_Selectivity_SuperCons4_kJ,
                    s=sz, marker=mk, c=col, alpha=alpha, edgecolors="none", label=lbl, zorder=3)
-    ax.scatter(rev50.dE_CO2_SuperCons4_kJ, rev50.ddE_Selectivity_SuperCons4_kJ,
-               s=64, fc="none", ec=INK, lw=1.0, label="DFT (50)", zorder=4)
     ax.plot([-108, -108, -32, -32], [-110, 22, 22, -110], c=ORANGE, ls="--", lw=1.0, zorder=2)
     ax.plot([-105, -105, -34, -34], [-110, 18, 18, -110], c=BLUE, ls=":", lw=1.1, zorder=2)
     ax.set(xlim=(-160, 85), ylim=(-110, 128),
            xlabel="Consensus CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="Cons. ΔΔE (kJ mol$^{-1}$)")
     style_ax(ax)
-    ax.legend(loc="upper right", ncol=2, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
-
-    # (d) & (e) Side-by-side initial MACE CO2 and H2O binding distributions
-    gs_r3 = gs[3, 0].subgridspec(1, 2, wspace=0.34)
-    ax = fig.add_subplot(gs_r3[0, 0])
-    panel_tag(ax, "d", dx=-0.18, dy=1.05)
-    bins_c = np.arange(-290, 101, 20)
-    ax.hist(m1000.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(m1000)) * 100 / len(m1000),
-            histtype="stepfilled", alpha=0.35, color=PURPLE, label="All (1,000)")
-    ax.hist(rev50.dE_CO2_MH1_r2scan_kJ, bins=bins_c, weights=np.ones(len(rev50)) * 100 / len(rev50),
-            histtype="step", lw=1.6, color=BLUE, label="DFT (50)")
-    ax.set(xlabel="MACE CO$_2$ ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
-    style_ax(ax, "y")
-    ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
-
-    ax = fig.add_subplot(gs_r3[0, 1])
-    panel_tag(ax, "e", dx=-0.18, dy=1.05)
-    h2o_all = m1000.dE_H2O_MH1_r2scan_kJ.dropna()
-    bins_w = np.arange(-240, 61, 15)
-    ax.hist(h2o_all, bins=bins_w, weights=np.ones(len(h2o_all)) * 100 / len(h2o_all),
-            histtype="stepfilled", alpha=0.35, color=TEAL, label=f"Eval. ({len(h2o_all)})")
-    ax.hist(rev50.dE_H2O_MH1_r2scan_kJ, bins=bins_w, weights=np.ones(len(rev50)) * 100 / len(rev50),
-            histtype="step", lw=1.6, color=ORANGE, label="DFT (50)")
-    ax.set(xlabel="MACE H$_2$O ΔE (kJ mol$^{-1}$)", ylabel="Share (%)")
-    style_ax(ax, "y")
-    ax.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1")
+    ax.legend(loc="upper right", ncol=3, frameon=True, facecolor="#FFFFFF", framealpha=0.92, edgecolor="#CBD5E1")
 
     fig.savefig(OUT / "Fig_1_screening_landscape.png", dpi=300, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
